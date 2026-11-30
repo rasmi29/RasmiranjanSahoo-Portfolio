@@ -122,17 +122,21 @@ export default function WorksIndexPage() {
 
         <div className="mx-auto mt-32 max-w-3xl border-t border-white/10 pt-16 text-center">
           <h2 className="mb-6 text-3xl md:text-5xl font-bold tracking-tighter">
-            Have something similar in mind?
+            Want this on your team?
           </h2>
           <p className="mb-10 text-neutral-300">
-            Tell me what you&apos;re building and I&apos;ll come back with an
-            approach, a timeline and a number.
+            I&apos;m open to full-time roles. Send me the role and I&apos;ll
+            reply within 24 hours. Client projects go through{" "}
+            <a href={STUDIO.contact} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
+              Rathaworks
+            </a>
+            .
           </p>
           <Link
-            href={STUDIO.contact}
+            href="/contact"
             className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
           >
-            Start a project
+            Get in touch
           </Link>
         </div>
       </section>

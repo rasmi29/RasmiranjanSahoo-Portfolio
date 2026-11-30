@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
-import { STATS, STUDIO } from "@/lib/site";
+import { AVAILABILITY, STATS } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
 
@@ -188,7 +188,7 @@ export default function HeroSection() {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
           <span className="text-[10px] font-mono text-neutral-300 tracking-[0.2em] uppercase">
-            Available for new projects
+            {AVAILABILITY.status}
           </span>
         </div>
 
@@ -201,8 +201,7 @@ export default function HeroSection() {
         <div className="relative">
           <h1 className="text-[13vw] sm:text-[11vw] lg:text-[7.2vw] leading-[0.85] font-black tracking-tighter">
             <span className="sr-only">
-              Rasmiranjan Sahoo — Full-Stack and React Native Developer,
-              Founder of Rathaworks
+              Rasmiranjan Sahoo — Full-Stack and React Native Developer
             </span>
             {/* Letter by letter. The gradient sits on each letter, not the
                 word: background-clip:text does not reach transformed
@@ -256,15 +255,14 @@ export default function HeroSection() {
           style={delay(700)}
           className="hero-in text-base md:text-xl font-light text-neutral-300 max-w-3xl leading-relaxed mt-1"
         >
-          {/* The counts live in the stats row below, so they are not said twice. */}
-          Full-stack developer and founder of{" "}
-          <a href={STUDIO.url} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
-            Rathaworks
-          </a>{" "}
-          — marketplaces, bus booking, food delivery, EdTech and creator platforms, built with{" "}
+          {/* The counts live in the stats row below, so they are not said twice.
+              Job-first: the studio stays in About and the footer, not here. */}
+          Full-stack and React Native developer — marketplaces, bus booking, food delivery, EdTech
+          and creator platforms, built with{" "}
           <span className="text-emerald-400 font-medium">Next.js</span>,{" "}
           <span className="text-emerald-400 font-medium">React Native</span> and{" "}
-          <span className="text-emerald-400 font-medium">Node.js</span>. Available worldwide.
+          <span className="text-emerald-400 font-medium">Node.js</span>. Looking for my next
+          full-time role.
         </p>
 
         <div
@@ -274,9 +272,8 @@ export default function HeroSection() {
           <MagneticButton href="#works" primary>
             View Case Studies
           </MagneticButton>
-          {/* Previously labelled "Get In Touch" but linked to a Google Drive PDF. */}
-          {/* Client projects go to the studio, which has the full brief form. */}
-          <MagneticButton href={STUDIO.contact}>Start a Project</MagneticButton>
+          {/* The résumé is in the header; this goes to the contact form. */}
+          <MagneticButton href="#contact">Hire Me</MagneticButton>
         </div>
 
         {/* The numbers that used to wait deep in About. */}

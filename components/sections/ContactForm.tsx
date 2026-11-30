@@ -6,22 +6,8 @@ import { AUTHOR, WEB3FORMS_KEY } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const PROJECT_TYPES = [
-  "Web application",
-  "Mobile app (React Native)",
-  "E-commerce / marketplace",
-  "Something else",
-];
-
-const BUDGETS = [
-  "Under ₹1,00,000",
-  "₹1,00,000 – ₹5,00,000",
-  "₹5,00,000 – ₹15,00,000",
-  "₹15,00,000+",
-  "Not sure yet",
-];
-
-const TIMELINES = ["ASAP", "Within a month", "1–3 months", "Just exploring"];
+/* Job-first: client briefs (budget, timeline) go to the Rathaworks form. */
+const REASONS = ["A full-time role", "A contract role", "Something else"];
 
 const field =
   "w-full bg-white/5 border border-white/10 px-4 py-3 text-sm text-white placeholder:text-neutral-500 focus:border-emerald-500/60 focus:outline-none focus:ring-1 focus:ring-emerald-500/40 transition-colors";
@@ -54,7 +40,11 @@ export default function ContactForm() {
     }
 
     formData.append("access_key", WEB3FORMS_KEY);
-    formData.append("subject", `New project enquiry from ${formData.get("name")}`);
+    const reason = formData.get("reason");
+    formData.append(
+      "subject",
+      `New message from ${formData.get("name")}${reason ? ` — ${reason}` : ""}`,
+    );
     formData.append("from_name", "rasmiranjan.in");
 
     try {
@@ -92,7 +82,7 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-bold text-white">Message sent.</h3>
         <p className="text-neutral-300">
-          Thanks for reaching out — I read every enquiry and usually reply within 24 hours.
+          Thanks for reaching out — I read every message and usually reply within 24 hours.
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -147,48 +137,31 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label className={label} htmlFor="cf-type">
-            Project type
+          <label className={label} htmlFor="cf-company">
+            Company
           </label>
-          <select id="cf-type" name="project_type" className={field} defaultValue="">
-            <option value="" disabled>
-              Select…
-            </option>
-            {PROJECT_TYPES.map((t) => (
-              <option key={t} value={t} className="bg-neutral-900">
-                {t}
-              </option>
-            ))}
-          </select>
+          <input
+            id="cf-company"
+            name="company"
+            type="text"
+            autoComplete="organization"
+            placeholder="Where you're hiring for"
+            className={field}
+          />
         </div>
         <div>
-          <label className={label} htmlFor="cf-budget">
-            Budget
+          <label className={label} htmlFor="cf-reason">
+            About
           </label>
-          <select id="cf-budget" name="budget" className={field} defaultValue="">
+          <select id="cf-reason" name="reason" className={field} defaultValue="">
             <option value="" disabled>
               Select…
             </option>
-            {BUDGETS.map((b) => (
-              <option key={b} value={b} className="bg-neutral-900">
-                {b}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label className={label} htmlFor="cf-timeline">
-            Timeline
-          </label>
-          <select id="cf-timeline" name="timeline" className={field} defaultValue="">
-            <option value="" disabled>
-              Select…
-            </option>
-            {TIMELINES.map((t) => (
-              <option key={t} value={t} className="bg-neutral-900">
-                {t}
+            {REASONS.map((r) => (
+              <option key={r} value={r} className="bg-neutral-900">
+                {r}
               </option>
             ))}
           </select>
@@ -197,14 +170,14 @@ export default function ContactForm() {
 
       <div>
         <label className={label} htmlFor="cf-message">
-          What are you building? <span className="text-emerald-400">*</span>
+          Message <span className="text-emerald-400">*</span>
         </label>
         <textarea
           id="cf-message"
           name="message"
           required
           rows={5}
-          placeholder="A sentence or two about the project, who it's for, and what success looks like."
+          placeholder="The role, the team and a link to the job description, or anything else you'd like to ask."
           className={`${field} resize-y`}
         />
       </div>
@@ -239,7 +212,7 @@ export default function ContactForm() {
             </>
           ) : (
             <>
-              Send enquiry
+              Send message
               <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>

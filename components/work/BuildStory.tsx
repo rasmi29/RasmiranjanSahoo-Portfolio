@@ -3,7 +3,7 @@ import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import type { Project } from "@/lib/projects";
 import type { BuildStory as Story, StoryImage } from "@/lib/buildStories";
-import { STUDIO } from "@/lib/site";
+
 import Footer from "@/components/Footer";
 
 /**
@@ -189,15 +189,15 @@ export default function BuildStory({ project, story }: { project: Project; story
       <section className="mt-20 border-t border-white/5 px-6 py-20 md:mt-32 md:py-28">
         <div className="mx-auto max-w-6xl text-center">
           <h2 className="text-4xl font-bold tracking-tighter text-neutral-700 md:text-6xl">
-            Want a site <span className="text-white">that moves like this?</span>
+            Want sites <span className="text-white">that move like this?</span>
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href={STUDIO.contact}
+            <Link
+              href="/contact"
               className="inline-flex items-center justify-center bg-white px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-emerald-400"
             >
-              Start a project
-            </a>
+              Hire me
+            </Link>
             <Link
               href="/works"
               className="inline-flex items-center justify-center border border-white/20 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-white/60"

@@ -93,10 +93,10 @@ bus-booking platform, a five-app restaurant delivery system, the Zyrilo
 creator app and the Bidyasagar Classes coaching platform as lead developer.
 
 **Is Rasmiranjan Sahoo available for hire?**
-Yes. Client projects run through Rathaworks at https://work.rasmiranjan.in/contact
-(fixed-price proposals, weekly demos). Other enquiries:
-https://rasmiranjan.in/contact or rasmiranjansahoo702@gmail.com — replies
-within 24 hours.
+Yes. Open to full-time frontend, full-stack and React Native roles. Contact:
+https://rasmiranjan.in/contact or rasmiranjansahoo702@gmail.com — replies within
+24 hours. Resume: https://rasmiranjan.in/resume. Client projects run through
+Rathaworks at https://work.rasmiranjan.in/contact.
 
 **Where is Rasmiranjan Sahoo based?**
 Bhubaneswar, Odisha, India (IST, UTC+5:30). Works remotely, internationally.
@@ -111,6 +111,7 @@ Bhubaneswar, Odisha, India (IST, UTC+5:30). Works remotely, internationally.
 - Instagram: https://www.instagram.com/mr_rasmi_/ (@mr_rasmi_)
 - Resume: https://rasmiranjan.in/resume (PDF: https://rasmiranjan.in/rasmiranjan-sahoo-resume.pdf)
 - Client projects: https://work.rasmiranjan.in/contact (Rathaworks studio)
+- Open to: full-time frontend, full-stack and React Native roles
 - Typical response time: within 24 hours
 
 ## Key pages

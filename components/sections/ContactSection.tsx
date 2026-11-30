@@ -4,11 +4,12 @@ import React, { useState, useEffect } from "react";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import ContactForm from "@/components/sections/ContactForm";
-import { AUTHOR, RESUME, STUDIO } from "@/lib/site";
+import { AUTHOR, AVAILABILITY, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
 import { fadeIn, fadeUp } from "@/lib/motion";
 import { motion } from "framer-motion";
 
+/* Ordered for a recruiter: the ways to reach me and the résumé first. */
 const contactLinks = [
   {
     id: "01",
@@ -26,25 +27,25 @@ const contactLinks = [
   },
   {
     id: "03",
+    label: "Resume",
+    value: "View & download PDF",
+    href: RESUME.page,
+    external: false,
+    resume: true,
+  },
+  {
+    id: "04",
     label: "GitHub",
     value: "@rasmi29",
     href: AUTHOR.github,
     external: true,
   },
   {
-    id: "04",
+    id: "05",
     label: "Instagram",
     value: "@mr_rasmi_",
     href: "https://www.instagram.com/mr_rasmi_/",
     external: true,
-  },
-  {
-    id: "05",
-    label: "Resume",
-    value: "View & download PDF",
-    href: RESUME.page,
-    external: false,
-    resume: true,
   },
 ];
 
@@ -157,18 +158,14 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
               as={standalone ? "h1" : "h2"}
               id="contact-heading"
               className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9]"
-              lines={[{ text: "Let’s work" }, { text: "together.", className: "text-neutral-500" }]}
+              lines={[{ text: "Hiring?" }, { text: "Let’s talk.", className: "text-neutral-500" }]}
             />
           </div>
 
           <div className="mb-2">
             <p className="text-neutral-300 text-sm mb-4 max-w-xs leading-relaxed">
-              Client projects run through my studio,{" "}
-              <a href={STUDIO.contact} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
-                Rathaworks
-              </a>
-              . For roles, collaborations or anything else, write here — I reply
-              within 24 hours.
+              {AVAILABILITY.status}: {AVAILABILITY.roles}. Send me the role or
+              just say hello — I reply within 24 hours.
             </p>
             <IndiaClock />
           </div>
@@ -178,7 +175,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
           {/* The form is the point of the whole page — it used to not exist,
               and every "contact" route ejected the visitor to another site. */}
           <div className="lg:col-span-7">
-            <h3 className="mb-8 font-mono text-sm text-emerald-400">/ START_A_PROJECT</h3>
+            <h3 className="mb-8 font-mono text-sm text-emerald-400">/ SEND_A_MESSAGE</h3>
             <ContactForm />
           </div>
 
@@ -190,8 +187,11 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
               ))}
             </div>
             <p className="mt-8 text-sm leading-relaxed text-neutral-400">
-              Prefer async? Send a brief and I&apos;ll reply with an approach, a
-              timeline and a number — usually within 24 hours.
+              Have a client project instead? Those run through my studio,{" "}
+              <a href={STUDIO.contact} className="text-neutral-200 underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
+                Rathaworks
+              </a>
+              .
             </p>
           </div>
         </div>

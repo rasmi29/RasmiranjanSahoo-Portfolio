@@ -10,10 +10,21 @@ export const SITE_URL = "https://rasmiranjan.in";
 
 export const SITE_NAME = "Rasmiranjan Sahoo";
 
-export const SITE_TAGLINE = "Full-Stack Developer · Rathaworks";
+export const SITE_TAGLINE = "Full-Stack & React Native Developer";
 
 export const SITE_DESCRIPTION =
-  "Full-stack & React Native developer in Bhubaneswar, India, founder of Rathaworks. 24 websites and portals, 8 mobile apps — marketplaces, booking, delivery, EdTech.";
+  "Full-stack & React Native developer in Bhubaneswar, India, open to full-time roles. 24 websites and portals, 8 mobile apps — marketplaces, booking, delivery, EdTech.";
+
+/**
+ * What the site says you're looking for: the hero badge, footer, contact
+ * section, /about and the FAQ all read it. The site is public, so your current
+ * employer can see it too. Change it here to change it everywhere (the two
+ * description strings above and in app/contact/page.tsx say it in words).
+ */
+export const AVAILABILITY = {
+  status: "Open to full-time roles",
+  roles: "frontend, full-stack and React Native",
+} as const;
 
 /**
  * Counted from the itemised list behind /projects, so every number on the site

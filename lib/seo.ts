@@ -273,7 +273,7 @@ export const IDENTITY_FAQ = [
   {
     question: "Is Rasmiranjan Sahoo available for hire?",
     answer:
-      "Yes. Client projects — websites, apps and business software — run through Rasmiranjan Sahoo's studio, Rathaworks, at work.rasmiranjan.in, with fixed-price proposals and weekly demos. Other enquiries go through the contact form at rasmiranjan.in or rasmiranjansahoo702@gmail.com, and every enquiry gets a reply within 24 hours.",
+      "Yes. Rasmiranjan Sahoo is open to full-time frontend, full-stack and React Native roles: reach Rasmiranjan through the contact form at rasmiranjan.in/contact, by email at rasmiranjansahoo702@gmail.com or on LinkedIn, with a reply within 24 hours. The résumé is at rasmiranjan.in/resume. Client projects run through the Rathaworks studio at work.rasmiranjan.in.",
   },
   {
     question: "What technologies does Rasmiranjan Sahoo work with?",
@@ -288,7 +288,7 @@ export const IDENTITY_FAQ = [
   {
     question: "How can I contact Rasmiranjan Sahoo?",
     answer:
-      "For a project, through the Rathaworks studio at work.rasmiranjan.in/contact. Otherwise through the contact form at rasmiranjan.in, by email at rasmiranjansahoo702@gmail.com, on LinkedIn at linkedin.com/in/rasmiranjansahoo702, on GitHub at github.com/rasmi29, or on Instagram at @mr_rasmi_.",
+      "About a role or anything else, through the contact form at rasmiranjan.in/contact, by email at rasmiranjansahoo702@gmail.com, on LinkedIn at linkedin.com/in/rasmiranjansahoo702, on GitHub at github.com/rasmi29, or on Instagram at @mr_rasmi_. Client projects go through the Rathaworks studio at work.rasmiranjan.in/contact.",
   },
 ];
 

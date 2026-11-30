@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 
 const TITLE = "Contact Rasmiranjan Sahoo — Full-Stack Developer in Bhubaneswar";
 const DESCRIPTION =
-  "Get in touch with Rasmiranjan Sahoo (Rasmi), full-stack and React Native developer in Bhubaneswar, India. Projects, roles and collaborations — replies within 24 hours.";
+  "Get in touch with Rasmiranjan Sahoo (Rasmi), full-stack and React Native developer in Bhubaneswar, India, open to full-time roles. Replies within 24 hours.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

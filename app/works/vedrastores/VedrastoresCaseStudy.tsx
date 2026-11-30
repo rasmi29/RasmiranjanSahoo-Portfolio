@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
-import { AUTHOR, STUDIO, WORKS_FOR } from "@/lib/site";
+import { AUTHOR, WORKS_FOR } from "@/lib/site";
 import Footer from "@/components/Footer";
 
 const webPlatforms = [
@@ -773,13 +773,13 @@ export default function VedrastoresCaseStudy() {
       <section className="py-40 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 italic text-neutral-800">
-            Need something <span className="text-white">like this?</span>
+            Need someone <span className="text-white">who ships like this?</span>
           </h2>
           <a
-            href={STUDIO.contact}
+            href="/contact"
             className="inline-flex items-center justify-center px-10 py-5 bg-white text-black text-sm font-bold uppercase tracking-widest hover:bg-emerald-500 transition-colors"
           >
-            Discuss a similar project
+            Hire me
           </a>
           {/* Credit and ownership — same wording as the studio site's case studies. */}
           <p className="mx-auto mt-16 max-w-2xl text-sm leading-relaxed text-neutral-500">

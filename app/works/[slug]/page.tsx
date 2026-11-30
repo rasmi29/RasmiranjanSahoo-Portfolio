@@ -11,7 +11,7 @@ import {
   type Project,
 } from "@/lib/projects";
 import { articles } from "@/lib/writing";
-import { AUTHOR, SITE_URL, STUDIO } from "@/lib/site";
+import { AUTHOR, RESUME, SITE_URL, STUDIO } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
 
@@ -380,20 +380,20 @@ export default async function ProjectPage({ params }: Props) {
       <section className="mt-20 border-t border-white/5 px-6 py-20 md:mt-28 md:py-28">
         <div className="mx-auto max-w-6xl text-center">
           <h2 className="text-4xl font-bold tracking-tighter text-neutral-600 md:text-6xl">
-            Building something <span className="text-white">like this?</span>
+            Need someone who builds <span className="text-white">like this?</span>
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href={STUDIO.contact}
-              className="inline-flex items-center justify-center bg-white px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-emerald-400"
-            >
-              Start a project
-            </a>
             <Link
               href="/contact"
+              className="inline-flex items-center justify-center bg-white px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-emerald-400"
+            >
+              Hire me
+            </Link>
+            <Link
+              href={RESUME.page}
               className="inline-flex items-center justify-center border border-white/20 px-8 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-white/60"
             >
-              Contact me
+              View résumé
             </Link>
           </div>
         </div>

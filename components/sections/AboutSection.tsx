@@ -16,7 +16,7 @@ import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import ResumeLink from "@/components/resume/ResumeLink";
 import EducationScores from "@/components/ui/EducationScores";
-import { PORTRAIT, STATS, STUDIO } from "@/lib/site";
+import { AVAILABILITY, PORTRAIT, STATS, STUDIO } from "@/lib/site";
 import { EASE, fadeIn, fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
@@ -24,24 +24,25 @@ import { EASE, fadeIn, fadeUp } from "@/lib/motion";
 const inlineLink =
   "text-white underline decoration-emerald-500/30 underline-offset-8 hover:decoration-emerald-500";
 
+/* Job-first: the current job leads, the studio follows. */
 const experiences = [
   {
     id: "01",
-    title: "Founder",
-    company: "Rathaworks",
-    date: "2026 — Present",
-    description:
-      "A one-developer studio for websites, apps and business software — fixed-price proposals, weekly demos, and code the client owns from day one. work.rasmiranjan.in",
-    tags: ["Client Projects", "Full-Stack", "React Native", "Fixed Price"],
-  },
-  {
-    id: "02",
     title: "Software Development Engineer",
     company: "Gravitones",
     date: "Oct 2025 — Present",
     description:
       "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
     tags: ["Architecture", "React Native", "MERN", "Leadership"],
+  },
+  {
+    id: "02",
+    title: "Founder",
+    company: "Rathaworks",
+    date: "2026 — Present",
+    description:
+      "A one-developer studio for websites, apps and business software — fixed-price proposals, weekly demos, and code the client owns from day one. work.rasmiranjan.in",
+    tags: ["Client Projects", "Full-Stack", "React Native", "Fixed Price"],
   },
   {
     id: "03",
@@ -347,7 +348,9 @@ export default function AboutSection() {
             </div>
 
             <div className="mt-12 md:mt-20 border-t border-white/10 pt-10">
-              <p className="mb-4 text-neutral-300">Interested in working together?</p>
+              <p className="mb-4 text-neutral-300">
+                Hiring for a {AVAILABILITY.roles} role?
+              </p>
               <Link
                 href="#contact"
                 className="inline-block text-3xl font-bold text-white hover:text-emerald-400 transition-colors"
@@ -355,7 +358,7 @@ export default function AboutSection() {
                 Let&apos;s talk &rarr;
               </Link>
               <p className="mt-4 text-sm text-neutral-400">
-                Have a project to build? It runs through my studio,{" "}
+                Have a client project instead? It runs through my studio,{" "}
                 <a href={STUDIO.contact} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
                   Rathaworks
                 </a>

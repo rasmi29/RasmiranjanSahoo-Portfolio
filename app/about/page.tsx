@@ -4,10 +4,12 @@ import Image from "next/image";
 import {
   ALTERNATE_NAMES,
   AUTHOR,
+  AVAILABILITY,
   CREDENTIALS,
   NICKNAME,
   PORTRAIT,
   PROFILES,
+  RESUME,
   SITE_URL,
   STATS,
   STUDIO,
@@ -120,7 +122,7 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
     term: "Based in",
     detail: `${AUTHOR.locality}, ${AUTHOR.region}, India (IST, UTC+5:30)`,
   },
-  { term: "Works with", detail: "Clients worldwide, remotely" },
+  { term: "Looking for", detail: `Full-time ${AVAILABILITY.roles} roles` },
   {
     term: "Core stack",
     detail: "Next.js · React · TypeScript · React Native · Node.js · MongoDB",
@@ -140,20 +142,21 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
   },
 ];
 
+/* Job-first: the current job leads, the studio follows. */
 const CAREER = [
-  {
-    role: "Founder",
-    org: "Rathaworks",
-    period: "2026 — Present",
-    detail:
-      "A one-developer studio for websites, apps and business software, with fixed-price proposals, weekly demos and code the client owns. Client projects start at work.rasmiranjan.in.",
-  },
   {
     role: "Software Development Engineer",
     org: "Gravitones",
     period: "Oct 2025 — Present",
     detail:
       "Lead developer on client platforms — the Zyrilo creator app (live on Google Play and the App Store), the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+  },
+  {
+    role: "Founder",
+    org: "Rathaworks",
+    period: "2026 — Present",
+    detail:
+      "A one-developer studio for websites, apps and business software, with fixed-price proposals, weekly demos and code the client owns. Client projects start at work.rasmiranjan.in.",
   },
   {
     role: "MERN Intern",
@@ -443,18 +446,27 @@ export default function AboutPage() {
         {/* ---------- CTA ---------- */}
         <section className="border-t border-white/10 pt-16 text-center">
           <h2 className="mb-6 text-3xl font-bold tracking-tighter md:text-4xl">
-            Want to work together?
+            Hiring? Let&apos;s talk.
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-neutral-300">
-            Tell me what you&apos;re building and I&apos;ll come back with an
-            approach, a timeline and a number — usually within 24 hours.
+            I&apos;m open to full-time {AVAILABILITY.roles} roles. Send me the
+            role and I&apos;ll reply within 24 hours; the résumé has the full
+            history.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
-          >
-            Start a project
-          </Link>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
+            >
+              Get in touch
+            </Link>
+            <Link
+              href={RESUME.page}
+              className="inline-flex items-center justify-center border border-white/20 px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-white transition-colors hover:border-white/60"
+            >
+              View résumé
+            </Link>
+          </div>
         </section>
       </div>
     </main>

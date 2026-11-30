@@ -13,7 +13,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import Marquee from "@/components/ui/Marquee";
-import { AUTHOR, PROFILES, RESUME, STUDIO } from "@/lib/site";
+import { AUTHOR, AVAILABILITY, PROFILES, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
 import { EASE } from "@/lib/motion";
 
@@ -119,8 +119,8 @@ function LocalTime() {
 }
 
 /**
- * A round "Start a project" badge: the label circles the arrow, and the whole
- * thing leans toward the cursor.
+ * A round "Let's talk" badge: the label circles the arrow, and the whole
+ * thing leans toward the cursor. It goes to /contact, the job-first form.
  */
 function SpinBadge() {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -140,14 +140,14 @@ function SpinBadge() {
   return (
     <motion.a
       ref={ref}
-      href={STUDIO.contact}
+      href="/contact"
       onMouseMove={onMove}
       onMouseLeave={() => {
         x.set(0);
         y.set(0);
       }}
       style={{ x: sx, y: sy }}
-      aria-label="Start a project with Rathaworks"
+      aria-label="Contact Rasmiranjan Sahoo about a role"
       className="group relative grid h-36 w-36 shrink-0 place-items-center rounded-full md:h-44 md:w-44"
     >
       <svg
@@ -160,7 +160,7 @@ function SpinBadge() {
         </defs>
         <text className="fill-neutral-300 font-mono text-[15px] uppercase">
           <textPath href="#footer-ring" textLength="500" lengthAdjust="spacing">
-            Start a project ✦ Start a project ✦
+            Let&apos;s talk ✦ Hire me ✦ Let&apos;s talk ✦ Hire me ✦
           </textPath>
         </text>
       </svg>
@@ -303,14 +303,8 @@ export default function Footer() {
         >
           <motion.div variants={column} className="col-span-2 md:col-span-5">
             <p className="max-w-sm text-xl font-light leading-relaxed text-neutral-200 md:text-2xl">
-              Full-stack developer and founder of{" "}
-              <a
-                href={STUDIO.url}
-                className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500"
-              >
-                Rathaworks
-              </a>
-              . Marketplaces, booking and delivery platforms, mobile apps and business software.
+              Full-stack and React Native developer: marketplaces, booking and delivery platforms,
+              mobile apps and business software.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5">
@@ -319,7 +313,7 @@ export default function Footer() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-300">
-                  Available for projects
+                  {AVAILABILITY.status}
                 </span>
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-neutral-300">
