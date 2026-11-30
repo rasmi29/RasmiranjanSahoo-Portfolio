@@ -34,7 +34,8 @@ As a Software Development Engineer at Gravitones, Rasmiranjan has been lead
 developer on five client platforms: a creator-led food app (Zyrilo), a
 bus-booking marketplace (Bookiee), a five-app restaurant delivery system (Devee
 Kitchen), a multi-vendor marketplace (Vedrastores, Kenya) and an online coaching
-platform (Bidyasagar Classes).
+platform (Bidyasagar Classes) — and frontend developer on Hike Cinema, a
+micro-drama streaming app (admin portal and website, since May 2026).
 
 ## Services
 
@@ -53,6 +54,10 @@ platform (Bidyasagar Classes).
   portals on one API; Redis seat locks, Razorpay. 110+ screens, 160+ endpoints.
 - **Restaurant delivery platform** (2026, India, at Gravitones) — five apps for one
   restaurant: customer app and site, rider app, kitchen portal, owner panel.
+- **Hike Cinema** (2026, at Gravitones, frontend developer since May 2026) —
+  https://rasmiranjan.in/works/hike-cinema . React and Redux admin portal (bulk
+  episode upload with transcoding status, banners, content rails) and the Next.js
+  website with iOS and Android app deep links. Live: https://hikecinema.com
 - **Vedrastores Ecosystem** (2026, Kenya) — https://rasmiranjan.in/works/vedrastores
   Multi-vendor e-commerce infrastructure: marketing site, buyer portal, vendor
   dashboard and admin panel, plus buyer and rider mobile apps.
@@ -91,7 +96,8 @@ and the App Store), the Bookiee bus-booking platform, a five-app restaurant
 delivery system for Devee Kitchen and the Bidyasagar Classes coaching platform
 — plus the Vedrastores commerce ecosystem for the Kenyan market, four web
 platforms and two React Native apps with live M-Pesa payments, all six
-codebases built in four months as the sole developer.
+codebases built in four months as the sole developer. As frontend developer:
+the admin portal and website of Hike Cinema, a micro-drama streaming app.
 
 **Is Rasmiranjan Sahoo available for hire?**
 Yes. Open to full-time frontend, full-stack and React Native roles. Contact:
@@ -121,8 +127,9 @@ Bhubaneswar, Odisha, India (IST, UTC+5:30). Works remotely, internationally.
 - https://rasmiranjan.in/about — who he is, background, career, FAQ
 - https://rasmiranjan.in/works — all case studies
 - https://rasmiranjan.in/works/vedrastores — Vedrastores case study
-- https://rasmiranjan.in/works/bookiee, /works/restaurant-delivery, /works/zyrilo,
-  /works/bidyasagar, /works/qcs, /works/wayline-landing, /works/quickbite-landing
+- https://rasmiranjan.in/works/zyrilo, /works/bookiee, /works/restaurant-delivery,
+  /works/hike-cinema, /works/bidyasagar, /works/qcs, /works/wayline-landing,
+  /works/quickbite-landing
   — one page per project
 - https://rasmiranjan.in/writing — engineering articles
 - https://rasmiranjan.in/contact — contact form and links

@@ -57,6 +57,9 @@ export interface Project {
 
 const STUDIO_WORK = "https://work.rasmiranjan.in/work";
 
+/** True when you led the build — what "Platforms led" counts. Reads `role`. */
+export const ledByMe = (p: Pick<Project, "role">) => /^(Lead|Sole) developer/.test(p.role);
+
 export const projects: Project[] = [
   {
     slug: "zyrilo",
@@ -161,6 +164,38 @@ export const projects: Project[] = [
       src: "/Projects/restaurant-delivery/cover.webp",
       alt: "Illustration of a restaurant delivery platform: customer live tracking, rider pickup code and kitchen order board",
       illustration: true,
+    },
+    hasCaseStudy: false,
+  },
+  {
+    // Facts match the résumé's Hike Cinema entry. Not a lead role, so the
+    // hero's "Platforms led" count leaves it out (it matches on `role`).
+    slug: "hike-cinema",
+    title: "Hike Cinema",
+    tagline: "Hike Cinema — Streaming Admin Portal & Website",
+    metaDescription:
+      "Frontend developer on Hike Cinema, a micro-drama streaming app: a React and Redux admin portal for episodes and content rails, and a Next.js site with app deep links.",
+    description:
+      "The admin portal staff use to run a micro-drama streaming app — bulk episode uploads, banners and content rails — and the website that deep-links into the iOS and Android apps.",
+    year: "2026",
+    type: "Web",
+    engagement: "Gravitones",
+    status: "Live",
+    featured: false,
+    role: "Frontend developer (external, via Gravitones) — admin portal and website",
+    duration: "Since May 2026",
+    client: "Hike Cinema",
+    outcomes: [
+      { label: "Surfaces", value: "2" },
+      { label: "App deep links", value: "iOS + Android" },
+      { label: "Working on it since", value: "May 2026" },
+    ],
+    tech: ["React", "Redux", "Next.js", "TypeScript", "Tailwind CSS", "AWS S3", "CloudFront"],
+    keywords: ["streaming platform admin portal", "micro-drama streaming app", "next.js app deep links"],
+    links: { live: "https://hikecinema.com" },
+    cover: {
+      src: "/Projects/hike-cinema/cover.webp",
+      alt: "The Hike Cinema website: \"Endless Dramas, Always Free\" over a wall of micro-drama posters, with App Store and Google Play buttons",
     },
     hasCaseStudy: false,
   },

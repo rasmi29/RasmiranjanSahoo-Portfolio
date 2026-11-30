@@ -32,7 +32,7 @@ const experiences = [
     company: "Gravitones",
     date: "Oct 2025 — Present",
     description:
-      "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Bookiee bus-booking platform, a five-app restaurant delivery system for Devee Kitchen and the Vedrastores marketplace (sole developer) — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+      "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Bookiee bus-booking platform, a five-app restaurant delivery system for Devee Kitchen and the Vedrastores marketplace (sole developer) — and lead on the Bidyasagar Classes coaching platform since May 2026. Also frontend developer on Hike Cinema, a micro-drama streaming app, since May 2026: its admin portal and website.",
     tags: ["Architecture", "React Native", "MERN", "Leadership"],
   },
   {
@@ -288,8 +288,12 @@ export default function AboutSection() {
                 for Kenya and the{" "}
                 <Link href="/works/bidyasagar" className={inlineLink}>
                   Bidyasagar Classes coaching platform
-                </Link>{" "}
-                — and built a{" "}
+                </Link>
+                , and frontend developer on{" "}
+                <Link href="/works/hike-cinema" className={inlineLink}>
+                  Hike Cinema
+                </Link>
+                &apos;s micro-drama streaming platform — and built a{" "}
                 <Link href="/works/qcs" className={inlineLink}>
                   CMS-driven corporate site
                 </Link>{" "}

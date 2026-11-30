@@ -12,14 +12,18 @@ import {
 } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import { AVAILABILITY, STATS } from "@/lib/site";
-import { projects } from "@/lib/projects";
+import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
 
 /** Proof on the first screen, from the same sources the rest of the site uses. */
 const heroStats = [
   { value: STATS.websites, label: "Websites & portals" },
   { value: STATS.apps, label: "Mobile apps" },
-  { value: projects.filter((p) => p.engagement === "Gravitones").length, label: "Platforms led at Gravitones" },
+  {
+    // Only the ones you led: Hike Cinema is Gravitones work but a frontend role.
+    value: projects.filter((p) => p.engagement === "Gravitones" && ledByMe(p)).length,
+    label: "Platforms led at Gravitones",
+  },
 ];
 
 const FIRST_NAME = "RASMIRANJAN".split("");

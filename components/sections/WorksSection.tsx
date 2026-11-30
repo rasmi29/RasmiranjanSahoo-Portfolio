@@ -7,11 +7,14 @@ import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { FeaturedProjectCard, ProjectCard } from "@/components/work/ProjectCards";
-import { projects, projectCategories } from "@/lib/projects";
+import { ledByMe, projects, projectCategories } from "@/lib/projects";
 import { AUTHOR, STUDIO } from "@/lib/site";
 import { fadeIn, fadeUp } from "@/lib/motion";
 
-const atGravitones = projects.filter((p) => p.engagement === "Gravitones").length;
+const atGravitones = projects.filter((p) => p.engagement === "Gravitones");
+const ledAtGravitones = atGravitones.filter(ledByMe).length;
+/* The rest of the Gravitones work, e.g. Hike Cinema, where the role is frontend. */
+const frontendAtGravitones = atGravitones.length - ledAtGravitones;
 const freelance = projects.filter((p) => p.engagement === "Freelance").length;
 const personal = projects.filter((p) => p.engagement === "Personal").length;
 
@@ -43,7 +46,8 @@ export default function WorksSection() {
               lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
             />
             <motion.p {...fadeUp} className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
-              {projects.length} products from the last year — {atGravitones} as lead developer at Gravitones,{" "}
+              {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
+              {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
               {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
               {personal === 1 ? "build" : "builds"}. Every card says which.
             </motion.p>
