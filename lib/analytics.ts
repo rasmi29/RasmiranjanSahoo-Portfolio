@@ -10,8 +10,8 @@
  */
 import { SITE_URL } from "@/lib/site";
 
-/** Paste the website ID from Umami → Settings → Websites → Edit. */
-const UMAMI_WEBSITE_ID = "";
+/** From Umami → Websites → Portfolio (rasmiranjan.in) → Tracking code. */
+const UMAMI_WEBSITE_ID = "b2ae25ef-f260-4899-b2f4-87f1de0099ec";
 
 export const UMAMI = {
   websiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || UMAMI_WEBSITE_ID,
