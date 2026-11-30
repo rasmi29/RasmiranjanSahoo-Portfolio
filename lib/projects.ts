@@ -97,48 +97,6 @@ export const projects: Project[] = [
     hasCaseStudy: false,
   },
   {
-    slug: "vedrastores",
-    title: "Vedrastores Ecosystem",
-    tagline: "Vedrastores — 4-Platform E-Commerce Ecosystem with M-Pesa for Kenya",
-    metaDescription:
-      "Case study: building a complete multi-vendor e-commerce infrastructure for Kenya — 4 web platforms and 2 React Native apps with M-Pesa payments, built at Gravitones as sole developer in 4 months.",
-    description:
-      "A complete multi-vendor e-commerce infrastructure for the Kenyan market: 4 interconnected web platforms and 2 React Native apps, with M-Pesa payments, built at Gravitones by a single developer in 4 months.",
-    year: "2026",
-    type: "E-Commerce",
-    engagement: "Gravitones",
-    status: "Live",
-    featured: true,
-    role: "Sole developer at Gravitones — architecture, backend, web and mobile",
-    duration: "4 months",
-    client: "Vedrastores (Kenya)",
-    outcomes: [
-      { label: "Platforms shipped", value: "4 web + 2 apps" },
-      { label: "Delivered in", value: "4 months" },
-      { label: "Payments", value: "M-Pesa live" },
-      { label: "Market", value: "Kenya" },
-    ],
-    tech: ["Next.js", "React Native", "Expo", "Shadcn UI", "Node.js", "Firebase", "AWS S3", "CloudFront", "M-Pesa"],
-    keywords: [
-      "M-Pesa integration developer",
-      "multi-vendor marketplace developer",
-      "Kenya e-commerce development",
-      "React Native e-commerce app",
-      "Next.js marketplace",
-    ],
-    links: {
-      live: "https://vedrastores.co.ke",
-      playStore: "https://play.google.com/store/apps/details?id=com.nexus.buyer",
-      caseStudy: `${STUDIO_WORK}/vedrastores-multi-vendor-marketplace`,
-    },
-    // The real product, not the client's ad banner.
-    cover: {
-      src: "/Projects/Vedrastore/vedrastore-marketing-ss/Screenshot 2026-05-12 124601.webp",
-      alt: "Vedrastores marketing website for its multi-vendor e-commerce marketplace in Kenya",
-    },
-    hasCaseStudy: true,
-  },
-  {
     slug: "bookiee",
     title: "Bookiee Bus Booking",
     tagline: "Bookiee — Bus Booking App, Operator & Admin Portals",
@@ -205,6 +163,48 @@ export const projects: Project[] = [
       illustration: true,
     },
     hasCaseStudy: false,
+  },
+  {
+    slug: "vedrastores",
+    title: "Vedrastores Ecosystem",
+    tagline: "Vedrastores — 4-Platform E-Commerce Ecosystem with M-Pesa for Kenya",
+    metaDescription:
+      "Case study: building a complete multi-vendor e-commerce infrastructure for Kenya — 4 web platforms and 2 React Native apps with M-Pesa payments, built at Gravitones as sole developer in 4 months.",
+    description:
+      "A complete multi-vendor e-commerce infrastructure for the Kenyan market: 4 interconnected web platforms and 2 React Native apps, with M-Pesa payments, built at Gravitones by a single developer in 4 months.",
+    year: "2026",
+    type: "E-Commerce",
+    engagement: "Gravitones",
+    status: "Live",
+    featured: true,
+    role: "Sole developer at Gravitones — architecture, backend, web and mobile",
+    duration: "4 months",
+    client: "Vedrastores (Kenya)",
+    outcomes: [
+      { label: "Platforms shipped", value: "4 web + 2 apps" },
+      { label: "Delivered in", value: "4 months" },
+      { label: "Payments", value: "M-Pesa live" },
+      { label: "Market", value: "Kenya" },
+    ],
+    tech: ["Next.js", "React Native", "Expo", "Shadcn UI", "Node.js", "Firebase", "AWS S3", "CloudFront", "M-Pesa"],
+    keywords: [
+      "M-Pesa integration developer",
+      "multi-vendor marketplace developer",
+      "Kenya e-commerce development",
+      "React Native e-commerce app",
+      "Next.js marketplace",
+    ],
+    links: {
+      live: "https://vedrastores.co.ke",
+      playStore: "https://play.google.com/store/apps/details?id=com.nexus.buyer",
+      caseStudy: `${STUDIO_WORK}/vedrastores-multi-vendor-marketplace`,
+    },
+    // The real product, not the client's ad banner.
+    cover: {
+      src: "/Projects/Vedrastore/vedrastore-marketing-ss/Screenshot 2026-05-12 124601.webp",
+      alt: "Vedrastores marketing website for its multi-vendor e-commerce marketplace in Kenya",
+    },
+    hasCaseStudy: true,
   },
   {
     slug: "bidyasagar",

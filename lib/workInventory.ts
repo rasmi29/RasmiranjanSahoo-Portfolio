@@ -69,24 +69,6 @@ export const workInventory: WorkEntry[] = [
     ],
   },
   {
-    id: "hike-cinema",
-    name: "Hike Cinema",
-    summary: "Micro-drama streaming service. I work on the website and the portal staff use to run the content.",
-    role: "Frontend developer (external, via Gravitones)",
-    period: "May 2026 – present",
-    engagement: "Gravitones",
-    stack: "Next.js, TypeScript, Tailwind CSS, React, Redux",
-    surfaces: [
-      {
-        name: "Website and landing page",
-        kind: "Web",
-        status: "Live",
-        links: [{ label: "hikecinema.com", href: "https://hikecinema.com" }],
-      },
-      { name: "Admin portal", kind: "Web", status: "In use", note: LOGIN_ONLY },
-    ],
-  },
-  {
     id: "bookiee",
     name: "Bookiee",
     summary: "Bus booking marketplace with seat holds that rule out double-booking.",
@@ -132,6 +114,24 @@ export const workInventory: WorkEntry[] = [
       },
       { name: "Restaurant (kitchen) portal", kind: "Web", status: "Delivered", note: LOGIN_ONLY },
       { name: "Owner admin panel", kind: "Web", status: "Delivered", note: LOGIN_ONLY },
+    ],
+  },
+  {
+    id: "hike-cinema",
+    name: "Hike Cinema",
+    summary: "Micro-drama streaming service. I work on the website and the portal staff use to run the content.",
+    role: "Frontend developer (external, via Gravitones)",
+    period: "May 2026 – present",
+    engagement: "Gravitones",
+    stack: "Next.js, TypeScript, Tailwind CSS, React, Redux",
+    surfaces: [
+      {
+        name: "Website and landing page",
+        kind: "Web",
+        status: "Live",
+        links: [{ label: "hikecinema.com", href: "https://hikecinema.com" }],
+      },
+      { name: "Admin portal", kind: "Web", status: "In use", note: LOGIN_ONLY },
     ],
   },
   {

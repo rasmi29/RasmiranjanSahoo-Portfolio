@@ -32,7 +32,7 @@ const experiences = [
     company: "Gravitones",
     date: "Oct 2025 — Present",
     description:
-      "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+      "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Bookiee bus-booking platform, a five-app restaurant delivery system for Devee Kitchen and the Vedrastores marketplace (sole developer) — and lead on the Bidyasagar Classes coaching platform since May 2026.",
     tags: ["Architecture", "React Native", "MERN", "Leadership"],
   },
   {
@@ -274,13 +274,6 @@ export default function AboutSection() {
                   Zyrilo creator app
                 </Link>{" "}
                 (live on Google Play and the App Store), the{" "}
-                <Link
-                  href="/works/vedrastores"
-                  className="text-white underline decoration-emerald-500/30 underline-offset-8 hover:decoration-emerald-500"
-                >
-                  Vedrastores marketplace
-                </Link>{" "}
-                for Kenya, the{" "}
                 <Link href="/works/bookiee" className={inlineLink}>
                   Bookiee bus-booking platform
                 </Link>
@@ -288,7 +281,11 @@ export default function AboutSection() {
                 <Link href="/works/restaurant-delivery" className={inlineLink}>
                   five-app restaurant delivery system
                 </Link>{" "}
-                and the{" "}
+                for Devee Kitchen, the{" "}
+                <Link href="/works/vedrastores" className={inlineLink}>
+                  Vedrastores marketplace
+                </Link>{" "}
+                for Kenya and the{" "}
                 <Link href="/works/bidyasagar" className={inlineLink}>
                   Bidyasagar Classes coaching platform
                 </Link>{" "}

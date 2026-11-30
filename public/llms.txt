@@ -31,10 +31,10 @@ Rathaworks, a one-developer studio that takes client projects worldwide at
 https://work.rasmiranjan.in — 24 websites and portals and 8 mobile apps so far,
 1 of the apps still in development (full list: https://rasmiranjan.in/projects).
 As a Software Development Engineer at Gravitones, Rasmiranjan has been lead
-developer on five client platforms: a multi-vendor marketplace (Vedrastores,
-Kenya), a bus-booking marketplace (Bookiee), a five-app restaurant delivery
-system, a creator-led food app (Zyrilo) and an online coaching platform
-(Bidyasagar Classes).
+developer on five client platforms: a creator-led food app (Zyrilo), a
+bus-booking marketplace (Bookiee), a five-app restaurant delivery system (Devee
+Kitchen), a multi-vendor marketplace (Vedrastores, Kenya) and an online coaching
+platform (Bidyasagar Classes).
 
 ## Services
 
@@ -46,19 +46,19 @@ system, a creator-led food app (Zyrilo) and an online coaching platform
 
 ## Notable work
 
+- **Zyrilo** (2026, at Gravitones; Google Play: https://play.google.com/store/apps/details?id=com.zyrilo.app ,
+  App Store: https://apps.apple.com/in/app/zyrilo-find-your-next/id6837263348) — creator-led food app with
+  QR offer redemption, Postgres ledger and MongoDB read models.
+- **Bookiee** (2026, India, at Gravitones) — passenger app, operator and admin
+  portals on one API; Redis seat locks, Razorpay. 110+ screens, 160+ endpoints.
+- **Restaurant delivery platform** (2026, India, at Gravitones) — five apps for one
+  restaurant: customer app and site, rider app, kitchen portal, owner panel.
 - **Vedrastores Ecosystem** (2026, Kenya) — https://rasmiranjan.in/works/vedrastores
   Multi-vendor e-commerce infrastructure: marketing site, buyer portal, vendor
   dashboard and admin panel, plus buyer and rider mobile apps.
   Stack: Next.js, React Native, Expo, Shadcn UI, Node.js, Firebase, AWS, M-Pesa.
   Outcome: 4 web platforms + 2 apps shipped in 4 months, built at Gravitones as
   the sole developer. Live: https://vedrastores.co.ke
-- **Bookiee** (2026, India, at Gravitones) — passenger app, operator and admin
-  portals on one API; Redis seat locks, Razorpay. 110+ screens, 160+ endpoints.
-- **Restaurant delivery platform** (2026, India, at Gravitones) — five apps for one
-  restaurant: customer app and site, rider app, kitchen portal, owner panel.
-- **Zyrilo** (2026, at Gravitones; Google Play: https://play.google.com/store/apps/details?id=com.zyrilo.app ,
-  App Store: https://apps.apple.com/in/app/zyrilo-find-your-next/id6837263348) — creator-led food app with
-  QR offer redemption, Postgres ledger and MongoDB read models.
 - **Bidyasagar Classes** (2026, India, at Gravitones, lead since May 2026) —
   three portals, automated Zoom live classes, negative-marking exam engine.
 - **QCS website & CMS** (2026, freelance) — 32-page corporate site, 12-module CMS.
@@ -67,8 +67,8 @@ system, a creator-led food app (Zyrilo) and an online coaching platform
 
 ## Experience
 
-- Founder, Rathaworks (2026 – present) — https://work.rasmiranjan.in
 - Software Development Engineer, Gravitones (Oct 2025 – present)
+- Founder, Rathaworks (2026 – present) — https://work.rasmiranjan.in
 - MERN Intern, Gravity Engineering Services (Sept 2025 – Oct 2025)
 
 ## Credentials
@@ -86,11 +86,12 @@ Gravitones. Personal portfolio: https://rasmiranjan.in. Studio:
 https://work.rasmiranjan.in.
 
 **What has Rasmiranjan Sahoo built?**
-At Gravitones: the Vedrastores commerce ecosystem for the Kenyan market — four
-web platforms and two React Native apps with live M-Pesa payments, all six
-codebases built in four months as the sole developer — plus the Bookiee
-bus-booking platform, a five-app restaurant delivery system, the Zyrilo
-creator app and the Bidyasagar Classes coaching platform as lead developer.
+At Gravitones, as lead developer: the Zyrilo creator app (live on Google Play
+and the App Store), the Bookiee bus-booking platform, a five-app restaurant
+delivery system for Devee Kitchen and the Bidyasagar Classes coaching platform
+— plus the Vedrastores commerce ecosystem for the Kenyan market, four web
+platforms and two React Native apps with live M-Pesa payments, all six
+codebases built in four months as the sole developer.
 
 **Is Rasmiranjan Sahoo available for hire?**
 Yes. Open to full-time frontend, full-stack and React Native roles. Contact:
