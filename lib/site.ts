@@ -220,11 +220,14 @@ export const RESUME = {
 } as const;
 
 /**
- * Web3Forms access key. Set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local
- * (and as a repo secret / workflow env for the GitHub Pages build).
- * Get a free key at https://web3forms.com — no account required.
+ * Web3Forms access key: the same one the Rathaworks contact form uses, so
+ * messages from both sites land in the same inbox (this site sends them as
+ * "rasmiranjan.in"). Web3Forms keys are public by design — every form posts
+ * its key from the browser — so it lives in the code. NEXT_PUBLIC_WEB3FORMS_KEY
+ * (a repo secret in the deploy workflow) overrides it when set.
  */
-export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+export const WEB3FORMS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "cfa2a8eb-0ebb-4bd1-9bfe-e23529c347fe";
 
 /**
  * `href` is a real, crawlable URL; `section` is the homepage block the header
