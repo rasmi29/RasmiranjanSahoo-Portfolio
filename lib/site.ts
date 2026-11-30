@@ -119,28 +119,37 @@ export const CREDENTIALS = [
   { name: "Frontend Development", issuer: "Meta (Coursera)", date: "2024-10" },
 ] as const;
 
-/** Kept in step with the Education section of resume/resume.html. */
+/**
+ * Kept in step with the Education section of resume/resume.html. `score` is
+ * the percentage; `short` is the watermark on each card.
+ */
 export const EDUCATION = [
   {
     degree: "Master of Computer Applications (MCA)",
+    short: "MCA",
+    level: "Postgraduate",
     school: "Biju Patnaik University of Technology",
     place: "Rourkela",
     period: "2023 — 2025",
-    score: "84%",
+    score: 84,
   },
   {
     degree: "Bachelor of Computer Science",
+    short: "BSc",
+    level: "Undergraduate",
     school: "Ravenshaw University",
     place: "Cuttack",
     period: "2020 — 2023",
-    score: "88%",
+    score: 88,
   },
   {
     degree: "Class XII, Science",
+    short: "XII",
+    level: "Higher secondary",
     school: "Vyasanagar Autonomous College",
     place: "Jajpur Road",
     period: "2018 — 2020",
-    score: "85%",
+    score: 85,
   },
 ] as const;
 

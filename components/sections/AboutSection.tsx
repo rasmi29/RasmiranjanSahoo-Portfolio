@@ -15,7 +15,8 @@ import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import ResumeLink from "@/components/resume/ResumeLink";
-import { EDUCATION, PORTRAIT, STATS, STUDIO } from "@/lib/site";
+import EducationScores from "@/components/ui/EducationScores";
+import { PORTRAIT, STATS, STUDIO } from "@/lib/site";
 import { EASE, fadeIn, fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
@@ -342,16 +343,7 @@ export default function AboutSection() {
 
             <div className="mt-12 md:mt-16">
               <h3 className="mb-6 font-mono text-sm text-emerald-400">/ EDUCATION</h3>
-              <ul className="space-y-5">
-                {EDUCATION.map((e) => (
-                  <li key={e.degree} className="border-l border-white/10 pl-5">
-                    <p className="font-bold text-white">{e.degree}</p>
-                    <p className="mt-1 text-sm text-neutral-400">
-                      {e.school}, {e.place} · {e.period} · {e.score}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              <EducationScores headingLevel="h4" />
             </div>
 
             <div className="mt-12 md:mt-20 border-t border-white/10 pt-10">

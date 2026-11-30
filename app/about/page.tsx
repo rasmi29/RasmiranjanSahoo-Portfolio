@@ -5,7 +5,6 @@ import {
   ALTERNATE_NAMES,
   AUTHOR,
   CREDENTIALS,
-  EDUCATION,
   NICKNAME,
   PORTRAIT,
   PROFILES,
@@ -22,6 +21,7 @@ import {
   profilePageSchema,
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
+import EducationScores from "@/components/ui/EducationScores";
 
 /*
  * The entity hub.
@@ -411,22 +411,7 @@ export default function AboutPage() {
           >
             / EDUCATION
           </h2>
-          <ol className="space-y-8">
-            {EDUCATION.map((e) => (
-              <li key={e.degree} className="border-l border-white/10 pl-6">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h3 className="text-xl font-bold text-white">{e.degree}</h3>
-                  <span className="font-mono text-xs text-neutral-400">
-                    {e.period}
-                  </span>
-                </div>
-                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-400">
-                  {e.school}, {e.place}
-                </p>
-                <p className="mt-3 text-neutral-300">Score: {e.score}</p>
-              </li>
-            ))}
-          </ol>
+          <EducationScores headingLevel="h3" />
         </section>
 
         {/* ---------- FAQ ----------
