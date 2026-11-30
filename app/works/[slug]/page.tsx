@@ -218,6 +218,28 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
+            {(
+              [
+                ["Google Play", project.links.playStore],
+                ["App Store", project.links.appStore],
+              ] as const
+            ).map(([label, href]) =>
+              href ? (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 border border-white/20 px-7 py-4 text-sm font-bold uppercase tracking-widest text-white transition-colors hover:border-white/60"
+                >
+                  {label}
+                  <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ) : null,
+            )}
           </div>
 
           <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-8 lg:grid-cols-3 lg:gap-x-8">

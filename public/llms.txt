@@ -56,7 +56,8 @@ system, a creator-led food app (Zyrilo) and an online coaching platform
   portals on one API; Redis seat locks, Razorpay. 110+ screens, 160+ endpoints.
 - **Restaurant delivery platform** (2026, India, at Gravitones) — five apps for one
   restaurant: customer app and site, rider app, kitchen portal, owner panel.
-- **Zyrilo** (2026, on Google Play and the App Store, at Gravitones) — creator-led food app with
+- **Zyrilo** (2026, at Gravitones; Google Play: https://play.google.com/store/apps/details?id=com.zyrilo.app ,
+  App Store: https://apps.apple.com/in/app/zyrilo-find-your-next/id6837263348) — creator-led food app with
   QR offer redemption, Postgres ledger and MongoDB read models.
 - **Bidyasagar Classes** (2026, India, at Gravitones, lead since May 2026) —
   three portals, automated Zoom live classes, negative-marking exam engine.

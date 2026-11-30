@@ -41,24 +41,6 @@ const LOGIN_ONLY = "Staff login only. Walkthrough on request";
 
 export const workInventory: WorkEntry[] = [
   {
-    id: "hike-cinema",
-    name: "Hike Cinema",
-    summary: "Micro-drama streaming service. I work on the website and the portal staff use to run the content.",
-    role: "Frontend developer (external, via Gravitones)",
-    period: "May 2026 – present",
-    engagement: "Gravitones",
-    stack: "Next.js, TypeScript, Tailwind CSS, React, Redux",
-    surfaces: [
-      {
-        name: "Website and landing page",
-        kind: "Web",
-        status: "Live",
-        links: [{ label: "hikecinema.com", href: "https://hikecinema.com" }],
-      },
-      { name: "Admin portal", kind: "Web", status: "In use", note: LOGIN_ONLY },
-    ],
-  },
-  {
     id: "zyrilo",
     name: "Zyrilo",
     summary: "Creator-led food discovery: food reels, restaurant offers and in-store QR redemption.",
@@ -74,8 +56,34 @@ export const workInventory: WorkEntry[] = [
         status: "Live",
         links: [{ label: "zyrilo.app", href: "https://zyrilo.app" }],
       },
-      { name: "Mobile app", kind: "Mobile", status: "Live", note: "On Google Play and the App Store" },
+      {
+        name: "Mobile app",
+        kind: "Mobile",
+        status: "Live",
+        links: [
+          { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.zyrilo.app" },
+          { label: "App Store", href: "https://apps.apple.com/in/app/zyrilo-find-your-next/id6837263348" },
+        ],
+      },
       { name: "Admin panel", kind: "Web", status: "In use", note: LOGIN_ONLY },
+    ],
+  },
+  {
+    id: "hike-cinema",
+    name: "Hike Cinema",
+    summary: "Micro-drama streaming service. I work on the website and the portal staff use to run the content.",
+    role: "Frontend developer (external, via Gravitones)",
+    period: "May 2026 – present",
+    engagement: "Gravitones",
+    stack: "Next.js, TypeScript, Tailwind CSS, React, Redux",
+    surfaces: [
+      {
+        name: "Website and landing page",
+        kind: "Web",
+        status: "Live",
+        links: [{ label: "hikecinema.com", href: "https://hikecinema.com" }],
+      },
+      { name: "Admin portal", kind: "Web", status: "In use", note: LOGIN_ONLY },
     ],
   },
   {

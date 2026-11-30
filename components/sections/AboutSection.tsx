@@ -39,7 +39,7 @@ const experiences = [
     company: "Gravitones",
     date: "Oct 2025 — Present",
     description:
-      "Lead developer on client platforms: the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform, a five-app restaurant delivery system and the Zyrilo creator app — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+      "Lead developer on client platforms: the Zyrilo creator app (live on Google Play and the App Store), the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
     tags: ["Architecture", "React Native", "MERN", "Leadership"],
   },
   {
@@ -268,6 +268,10 @@ export default function AboutSection() {
               <p>
                 In the last year I&apos;ve been lead developer on five client platforms at
                 Gravitones — the{" "}
+                <Link href="/works/zyrilo" className={inlineLink}>
+                  Zyrilo creator app
+                </Link>{" "}
+                (live on Google Play and the App Store), the{" "}
                 <Link
                   href="/works/vedrastores"
                   className="text-white underline decoration-emerald-500/30 underline-offset-8 hover:decoration-emerald-500"
@@ -281,10 +285,6 @@ export default function AboutSection() {
                 , a{" "}
                 <Link href="/works/restaurant-delivery" className={inlineLink}>
                   five-app restaurant delivery system
-                </Link>
-                , the{" "}
-                <Link href="/works/zyrilo" className={inlineLink}>
-                  Zyrilo creator app
                 </Link>{" "}
                 and the{" "}
                 <Link href="/works/bidyasagar" className={inlineLink}>

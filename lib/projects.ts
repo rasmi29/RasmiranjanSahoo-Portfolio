@@ -59,6 +59,44 @@ const STUDIO_WORK = "https://work.rasmiranjan.in/work";
 
 export const projects: Project[] = [
   {
+    slug: "zyrilo",
+    title: "Zyrilo Creator App",
+    tagline: "Zyrilo — Creator-Led Food Discovery App",
+    metaDescription:
+      "Food reels, restaurant offers redeemed by QR and a creator campaign marketplace — a React Native app on a Postgres ledger with MongoDB read models.",
+    description:
+      "Creators film real food videos, people claim offers, restaurants pay for the visits a reel drives — a social app on top of a backend built like a payments system.",
+    year: "2026",
+    type: "Mobile",
+    engagement: "Gravitones",
+    status: "Live",
+    featured: true,
+    role: "Lead developer at Gravitones — architecture, backend, app, admin and site",
+    duration: "Sep 2026 – present",
+    client: "Zyrilo (India)",
+    outcomes: [
+      { label: "App screens", value: "80+" },
+      { label: "Admin screens", value: "50+" },
+      { label: "Backend modules", value: "5" },
+      { label: "Indic scripts in search", value: "9" },
+    ],
+    tech: ["React Native", "Expo Router", "TypeScript", "Node.js", "PostgreSQL", "PostGIS", "MongoDB", "Redis"],
+    keywords: ["creator app developer", "React Native social app", "PostgreSQL ledger"],
+    // The studio write-up still lives at its original address.
+    links: {
+      live: "https://zyrilo.app",
+      playStore: "https://play.google.com/store/apps/details?id=com.zyrilo.app",
+      appStore: "https://apps.apple.com/in/app/zyrilo-find-your-next/id6837263348",
+      caseStudy: `${STUDIO_WORK}/quickbite-creator-food-discovery-app`,
+    },
+    cover: {
+      src: "/Projects/zyrilo/cover.webp",
+      alt: "Illustration of the Zyrilo app: a food reel, a restaurant offer and an in-store QR redemption",
+      illustration: true,
+    },
+    hasCaseStudy: false,
+  },
+  {
     slug: "vedrastores",
     title: "Vedrastores Ecosystem",
     tagline: "Vedrastores — 4-Platform E-Commerce Ecosystem with M-Pesa for Kenya",
@@ -164,39 +202,6 @@ export const projects: Project[] = [
     cover: {
       src: "/Projects/restaurant-delivery/cover.webp",
       alt: "Illustration of a restaurant delivery platform: customer live tracking, rider pickup code and kitchen order board",
-      illustration: true,
-    },
-    hasCaseStudy: false,
-  },
-  {
-    slug: "zyrilo",
-    title: "Zyrilo Creator App",
-    tagline: "Zyrilo — Creator-Led Food Discovery App",
-    metaDescription:
-      "Food reels, restaurant offers redeemed by QR and a creator campaign marketplace — a React Native app on a Postgres ledger with MongoDB read models.",
-    description:
-      "Creators film real food videos, people claim offers, restaurants pay for the visits a reel drives — a social app on top of a backend built like a payments system.",
-    year: "2026",
-    type: "Mobile",
-    engagement: "Gravitones",
-    status: "Live",
-    featured: true,
-    role: "Lead developer at Gravitones — architecture, backend, app, admin and site",
-    duration: "Sep 2026 – present",
-    client: "Zyrilo (India)",
-    outcomes: [
-      { label: "App screens", value: "80+" },
-      { label: "Admin screens", value: "50+" },
-      { label: "Backend modules", value: "5" },
-      { label: "Indic scripts in search", value: "9" },
-    ],
-    tech: ["React Native", "Expo Router", "TypeScript", "Node.js", "PostgreSQL", "PostGIS", "MongoDB", "Redis"],
-    keywords: ["creator app developer", "React Native social app", "PostgreSQL ledger"],
-    // The studio write-up still lives at its original address.
-    links: { caseStudy: `${STUDIO_WORK}/quickbite-creator-food-discovery-app` },
-    cover: {
-      src: "/Projects/zyrilo/cover.webp",
-      alt: "Illustration of the Zyrilo app: a food reel, a restaurant offer and an in-store QR redemption",
       illustration: true,
     },
     hasCaseStudy: false,
