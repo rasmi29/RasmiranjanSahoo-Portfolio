@@ -38,9 +38,9 @@ import EducationScores from "@/components/ui/EducationScores";
  * a page that reads as written-for-crawlers is the one Google discounts.
  */
 
-const TITLE = "About Rasmiranjan Sahoo — Developer & Founder of Rathaworks";
+const TITLE = "About Rasmiranjan Sahoo — Full-Stack & React Native Developer";
 const DESCRIPTION =
-  "Rasmiranjan Sahoo is a full-stack and React Native developer in Bhubaneswar, India — founder of the Rathaworks studio and an engineer at Gravitones.";
+  "Rasmiranjan Sahoo is a full-stack and React Native developer in Bhubaneswar, India, and a Software Development Engineer at Gravitones. Also runs the Rathaworks studio.";
 
 export const metadata: Metadata = {
   // absolute: TITLE already carries the name; the layout template would repeat it.
@@ -104,6 +104,10 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
   },
   { term: "Role", detail: "Full-stack & React Native developer" },
   {
+    term: "Current position",
+    detail: `${WORKS_FOR.role}, ${WORKS_FOR.name} (since October 2025)`,
+  },
+  {
     term: "Studio",
     detail: (
       <a
@@ -113,10 +117,6 @@ const FACTS: { term: string; detail: React.ReactNode }[] = [
         Founder, Rathaworks — work.rasmiranjan.in
       </a>
     ),
-  },
-  {
-    term: "Current position",
-    detail: `${WORKS_FOR.role}, ${WORKS_FOR.name} (since October 2025)`,
   },
   {
     term: "Based in",
@@ -245,13 +245,14 @@ export default function AboutPage() {
               Most people call me <strong className="font-normal text-white">{NICKNAME}</strong>.
               I am a <strong className="font-normal text-white">full-stack
               and React Native developer</strong> based in Bhubaneswar, Odisha,
-              India, and the founder of{" "}
+              India, and a {WORKS_FOR.role} at {WORKS_FOR.name}. I build
+              production e-commerce platforms, cross-platform mobile apps
+              and the backends behind them — and I handle the whole stack:
+              architecture, backend, interface and release. I also run{" "}
               <a href={STUDIO.url} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
                 Rathaworks
               </a>
-              , a one-developer studio for clients worldwide. I build production e-commerce platforms, cross-platform mobile apps
-              and the backends behind them — and I handle the whole stack:
-              architecture, backend, interface and release.
+              , a one-developer studio for client projects.
             </p>
           </div>
         </header>

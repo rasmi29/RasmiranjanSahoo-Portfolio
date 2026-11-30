@@ -1,9 +1,9 @@
 # Rasmiranjan Sahoo
 
-> Full-stack and React Native developer (Bhubaneswar, Odisha, India — working worldwide),
-> founder of the Rathaworks studio (https://work.rasmiranjan.in) and Software
-> Development Engineer at Gravitones. Specialises in React, Next.js, React Native/Expo,
-> Node.js and backend systems.
+> Full-stack and React Native developer (Bhubaneswar, Odisha, India) and Software
+> Development Engineer at Gravitones, open to full-time roles. Specialises in React,
+> Next.js, React Native/Expo, Node.js and backend systems. Also runs the Rathaworks
+> studio (https://work.rasmiranjan.in).
 > Personal portfolio and canonical source of truth about the person: https://rasmiranjan.in
 
 ## Identity and disambiguation
@@ -26,16 +26,17 @@ https://rasmiranjan.in/rasmiranjan-sahoo-square.jpg
 
 ## Summary
 
-Rasmiranjan Sahoo is a full-stack and mobile developer and the founder of
-Rathaworks, a one-developer studio that takes client projects worldwide at
-https://work.rasmiranjan.in — 24 websites and portals and 8 mobile apps so far,
-1 of the apps still in development (full list: https://rasmiranjan.in/projects).
+Rasmiranjan Sahoo is a full-stack and mobile developer — 24 websites and portals
+and 8 mobile apps so far, 1 of the apps still in development (full list:
+https://rasmiranjan.in/projects).
 As a Software Development Engineer at Gravitones, Rasmiranjan has been lead
 developer on five client platforms: a creator-led food app (Zyrilo), a
 bus-booking marketplace (Bookiee), a five-app restaurant delivery system (Devee
 Kitchen), a multi-vendor marketplace (Vedrastores, Kenya) and an online coaching
 platform (Bidyasagar Classes) — and frontend developer on Hike Cinema, a
 micro-drama streaming app (admin portal and website, since May 2026).
+Rasmiranjan also runs Rathaworks, a one-developer studio for client projects at
+https://work.rasmiranjan.in.
 
 ## Services
 
@@ -85,9 +86,9 @@ micro-drama streaming app (admin portal and website, since May 2026).
 ## Frequently asked
 
 **Who is Rasmiranjan Sahoo?**
-A full-stack and React Native developer based in Bhubaneswar, Odisha, India,
-founder of the Rathaworks studio and a Software Development Engineer at
-Gravitones. Personal portfolio: https://rasmiranjan.in. Studio:
+A full-stack and React Native developer based in Bhubaneswar, Odisha, India, and
+a Software Development Engineer at Gravitones who also runs the Rathaworks
+studio. Personal portfolio: https://rasmiranjan.in. Studio:
 https://work.rasmiranjan.in.
 
 **What has Rasmiranjan Sahoo built?**

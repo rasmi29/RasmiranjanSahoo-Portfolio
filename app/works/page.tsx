@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Case Studies — Marketplaces, Mobile Apps & Platforms",
   description:
-    "Selected work by Rasmiranjan Sahoo, founder of Rathaworks: marketplaces, booking and delivery platforms, React Native apps and business software, with the decisions and outcomes behind each build.",
+    "Selected work by Rasmiranjan Sahoo, full-stack and React Native developer: marketplaces, booking and delivery platforms, React Native apps and business software, with the decisions and outcomes behind each build.",
   alternates: { canonical: "/works" },
   openGraph: {
     type: "website",

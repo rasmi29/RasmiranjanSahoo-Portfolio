@@ -88,7 +88,7 @@ export const personSchema = () => ({
   jobTitle: AUTHOR.jobTitle,
   description: SITE_DESCRIPTION,
   disambiguatingDescription:
-    "Full-stack and React Native developer based in Bhubaneswar, Odisha, India — not to be confused with others sharing the name. Founder of the Rathaworks studio (work.rasmiranjan.in) and lead developer at Gravitones on marketplace, bus-booking, food-delivery, creator and EdTech platforms, including the Vedrastores commerce ecosystem for Kenya.",
+    "Full-stack and React Native developer based in Bhubaneswar, Odisha, India — not to be confused with others sharing the name. Software Development Engineer and lead developer at Gravitones on marketplace, bus-booking, food-delivery, creator and EdTech platforms, including the Vedrastores commerce ecosystem for Kenya, and also runs the Rathaworks studio (work.rasmiranjan.in).",
   email: `mailto:${AUTHOR.email}`,
   knowsLanguage: [
     { "@type": "Language", name: "English", alternateName: "en" },
@@ -263,7 +263,7 @@ export const IDENTITY_FAQ = [
   {
     question: "Who is Rasmiranjan Sahoo?",
     answer:
-      "Rasmiranjan Sahoo, known as Rasmi, is a full-stack and React Native developer based in Bhubaneswar, Odisha, India, and the founder of Rathaworks, a one-developer web, app and software studio at work.rasmiranjan.in. Rasmiranjan builds production e-commerce platforms, cross-platform mobile apps and the backends behind them with Next.js, React Native and Node.js, and is a Software Development Engineer at Gravitones. The personal portfolio is at rasmiranjan.in.",
+      "Rasmiranjan Sahoo, known as Rasmi, is a full-stack and React Native developer based in Bhubaneswar, Odisha, India, and a Software Development Engineer at Gravitones. Rasmiranjan builds production e-commerce platforms, cross-platform mobile apps and the backends behind them with Next.js, React Native and Node.js, and also runs Rathaworks, a one-developer web, app and software studio at work.rasmiranjan.in. The personal portfolio is at rasmiranjan.in.",
   },
   {
     question: "What has Rasmiranjan Sahoo built?",

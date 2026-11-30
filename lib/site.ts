@@ -177,9 +177,9 @@ export const PORTRAIT = {
   square: { src: "/rasmiranjan-sahoo-square.jpg", width: 1200, height: 1200 },
   /** 3:4 — the aspect the About section actually renders. */
   portrait: { src: "/rasmiranjan-sahoo-portrait.webp", width: 900, height: 1200 },
-  alt: "Rasmiranjan Sahoo, full-stack and React Native developer and founder of Rathaworks, based in Bhubaneswar, Odisha, India",
+  alt: "Rasmiranjan Sahoo, full-stack and React Native developer based in Bhubaneswar, Odisha, India",
   caption:
-    "Rasmiranjan Sahoo — full-stack and React Native developer, founder of Rathaworks.",
+    "Rasmiranjan Sahoo — full-stack and React Native developer in Bhubaneswar, India.",
 } as const;
 
 /**

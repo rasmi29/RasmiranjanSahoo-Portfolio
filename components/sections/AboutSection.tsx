@@ -260,12 +260,13 @@ export default function AboutSection() {
                 <span className="text-white font-normal underline decoration-emerald-500/30 underline-offset-8">
                   full-stack developer
                 </span>{" "}
-                based in <span className="text-white">Bhubaneswar, Odisha</span>, and the founder of{" "}
+                based in <span className="text-white">Bhubaneswar, Odisha</span>, and a Software Development
+                Engineer at Gravitones. I architect digital products that don&apos;t just work, but hold up
+                under real traffic. I also run{" "}
                 <a href={STUDIO.url} className="text-white underline decoration-emerald-500/30 underline-offset-8 hover:decoration-emerald-500">
                   Rathaworks
                 </a>
-                , my studio for client projects worldwide. I architect digital products that don&apos;t just work, but hold up
-                under real traffic.
+                , a small studio for client projects.
               </p>
               <p>
                 In the last year I&apos;ve been lead developer on five client platforms at
