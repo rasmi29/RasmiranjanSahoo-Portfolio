@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   motion,
   useMotionTemplate,
@@ -26,16 +26,25 @@ import { EASE } from "@/lib/motion";
  *
  * With reduced motion it appears in place at once — no rise, scan, sheen or tilt.
  */
+
+/* Read as an external store rather than set from an effect: the server (and
+   the first client render) says "no", then it follows the real pointer. */
+const FINE_POINTER = "(pointer: fine)";
+const subscribeFinePointer = (onChange: () => void) => {
+  const mq = window.matchMedia(FINE_POINTER);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const hasFinePointer = () => window.matchMedia(FINE_POINTER).matches;
+const noPointerOnServer = () => false;
+
 export default function ResumeSheet({ delay = 0.2 }: { delay?: number }) {
   const reduce = useReducedMotion();
   const [loaded, setLoaded] = useState(false);
   const [landed, setLanded] = useState(false);
   const [printed, setPrinted] = useState(false);
-  const [canTilt, setCanTilt] = useState(false);
-
-  useEffect(() => {
-    setCanTilt(!reduce && window.matchMedia("(pointer: fine)").matches);
-  }, [reduce]);
+  const finePointer = useSyncExternalStore(subscribeFinePointer, hasFinePointer, noPointerOnServer);
+  const canTilt = !reduce && finePointer;
 
   const printing = loaded && landed;
 
