@@ -11,6 +11,7 @@ import {
   type Project,
 } from "@/lib/projects";
 import { articles } from "@/lib/writing";
+import { shareImage } from "@/lib/shareImage";
 import { AUTHOR, RESUME, SITE_URL, STUDIO } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
@@ -43,9 +44,6 @@ const ENGAGEMENT: Record<Project["engagement"], string> = {
 
 const abs = (p: string) => (p.startsWith("http") ? p : `${SITE_URL}${encodeURI(p)}`);
 
-/** Social cards can't render SVG; fall back to the site card for those covers. */
-const shareImage = (p: Project) => (p.cover.src.endsWith(".svg") ? "/og.jpg" : p.cover.src);
-
 /** The engineering article drawn from this project, if one exists. */
 const relatedArticle = (p: Project) =>
   articles.find(
@@ -67,13 +65,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title: project.tagline,
       description: project.metaDescription,
-      images: [{ url: shareImage(project), alt: project.cover.alt }],
+      images: [shareImage(project)],
     },
     twitter: {
       card: "summary_large_image",
       title: project.tagline,
       description: project.metaDescription,
-      images: [shareImage(project)],
+      images: [shareImage(project).url],
     },
   };
 }

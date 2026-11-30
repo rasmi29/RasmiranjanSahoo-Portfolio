@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BuildStory from "@/components/work/BuildStory";
 import { getProject } from "@/lib/projects";
+import { shareImage } from "@/lib/shareImage";
 import { getBuildStory } from "@/lib/buildStories";
 import { SITE_URL } from "@/lib/site";
 
@@ -17,13 +18,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/works/${project.slug}`,
     title: project.tagline,
     description: project.metaDescription,
-    images: [{ url: project.cover.src, alt: project.cover.alt }],
+    images: [shareImage(project)],
   },
   twitter: {
     card: "summary_large_image",
     title: project.tagline,
     description: project.metaDescription,
-    images: [project.cover.src],
+    images: [shareImage(project).url],
   },
 };
 
