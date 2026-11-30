@@ -133,8 +133,8 @@ export const projects: Project[] = [
   },
   {
     slug: "restaurant-delivery",
-    title: "Restaurant Delivery Platform",
-    tagline: "Five Apps That Let One Restaurant Run Its Own Delivery",
+    title: "Devee Kitchen",
+    tagline: "Devee Kitchen — A Restaurant’s Own Delivery Platform",
     metaDescription:
       "Customer app and website, rider app, kitchen portal and owner panel for one restaurant: real-road delivery fees, live tracking, bag codes and cash settlement.",
     description:

@@ -61,7 +61,7 @@ export const articles: Article[] = [
     url: `${INSIGHTS}/build-your-own-restaurant-delivery-app`,
     date: "2026-10-18",
     category: "Guides",
-    project: "Restaurant delivery",
+    project: "Devee Kitchen",
   },
   {
     title: "Off-the-shelf or custom software? A practical checklist for small businesses",

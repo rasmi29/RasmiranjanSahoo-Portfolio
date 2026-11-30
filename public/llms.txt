@@ -52,7 +52,7 @@ micro-drama streaming app (admin portal and website, since May 2026).
   QR offer redemption, Postgres ledger and MongoDB read models.
 - **Bookiee** (2026, India, at Gravitones) — passenger app, operator and admin
   portals on one API; Redis seat locks, Razorpay. 110+ screens, 160+ endpoints.
-- **Restaurant delivery platform** (2026, India, at Gravitones) — five apps for one
+- **Devee Kitchen** (2026, India, at Gravitones) — restaurant delivery platform, five apps for one
   restaurant: customer app and site, rider app, kitchen portal, owner panel.
 - **Hike Cinema** (2026, at Gravitones, frontend developer since May 2026) —
   https://rasmiranjan.in/works/hike-cinema . React and Redux admin portal (bulk

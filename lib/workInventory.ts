@@ -91,8 +91,8 @@ export const workInventory: WorkEntry[] = [
   },
   {
     id: "restaurant-delivery",
-    name: "Restaurant Delivery Platform",
-    summary: "Lets one restaurant, Devee Kitchen, run its own delivery instead of paying an aggregator.",
+    name: "Devee Kitchen",
+    summary: "Restaurant delivery platform that lets Devee Kitchen run its own delivery instead of paying an aggregator.",
     role: "Lead developer",
     period: "Delivered in 2 months",
     engagement: "Gravitones",
