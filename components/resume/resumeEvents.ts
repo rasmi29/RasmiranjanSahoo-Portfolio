@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
 import { RESUME } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 /**
  * Every "Resume" button on the site is a real link to /resume. On a plain
@@ -16,6 +17,7 @@ export function openResume(e?: MouseEvent, before?: () => void) {
     }
     e.preventDefault();
   }
+  track("resume_open", { page: window.location.pathname });
   const fire = () => window.dispatchEvent(new Event(RESUME_OPEN_EVENT));
   if (before) {
     before();

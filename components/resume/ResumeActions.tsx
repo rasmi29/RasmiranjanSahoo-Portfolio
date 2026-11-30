@@ -41,6 +41,8 @@ export function DownloadButton({
       href={RESUME.pdf}
       download={RESUME.fileName}
       onClick={onClick}
+      data-track="resume_download"
+      data-track-label="download"
       className={`group relative inline-flex items-center justify-center gap-3 overflow-hidden whitespace-nowrap bg-white font-bold uppercase tracking-[0.2em] text-black transition-colors hover:bg-emerald-300 ${pad} ${className}`}
     >
       <motion.span
@@ -124,6 +126,8 @@ export function OpenPdfLink({
       href={RESUME.pdf}
       target="_blank"
       rel="noopener noreferrer"
+      data-track="resume_download"
+      data-track-label="open pdf"
       className={`group inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/20 font-bold uppercase tracking-[0.2em] text-white transition-colors hover:border-white hover:bg-white hover:text-black ${pad} ${className}`}
     >
       Open PDF

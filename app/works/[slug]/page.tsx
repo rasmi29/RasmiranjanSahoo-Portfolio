@@ -385,6 +385,8 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
+              data-track="hire_click"
+              data-track-label="case study"
               className="inline-flex items-center justify-center bg-white px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-emerald-400"
             >
               Hire me

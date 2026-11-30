@@ -89,10 +89,13 @@ const MagneticButton = ({
   children,
   href,
   primary = false,
+  trackAs,
 }: {
   children: React.ReactNode;
   href: string;
   primary?: boolean;
+  /** Analytics event name; the label is "hero". */
+  trackAs?: string;
 }) => {
   const ref = useRef<HTMLAnchorElement>(null);
   const reduce = useReducedMotion();
@@ -119,6 +122,7 @@ const MagneticButton = ({
       ref={ref}
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(trackAs ? { "data-track": trackAs, "data-track-label": "hero" } : {})}
       onMouseMove={onMove}
       onMouseLeave={reset}
       style={{ x: sx, y: sy }}
@@ -273,7 +277,9 @@ export default function HeroSection() {
             View Case Studies
           </MagneticButton>
           {/* The résumé is in the header; this goes to the contact form. */}
-          <MagneticButton href="#contact">Hire Me</MagneticButton>
+          <MagneticButton href="#contact" trackAs="hire_click">
+            Hire Me
+          </MagneticButton>
         </div>
 
         {/* The numbers that used to wait deep in About. */}

@@ -148,6 +148,8 @@ function SpinBadge() {
       }}
       style={{ x: sx, y: sy }}
       aria-label="Contact Rasmiranjan Sahoo about a role"
+      data-track="hire_click"
+      data-track-label="footer"
       className="group relative grid h-36 w-36 shrink-0 place-items-center rounded-full md:h-44 md:w-44"
     >
       <svg

@@ -102,6 +102,8 @@ const ContactItem = ({ item }: { item: (typeof contactLinks)[0] }) => (
       ? { onClick: (e: React.MouseEvent) => openResume(e), onPointerEnter: preloadResume, onFocus: preloadResume }
       : {})}
     {...fadeUp}
+    // The résumé row already counts as resume_open (see openResume).
+    {...(item.resume ? {} : { "data-track": "contact_link", "data-track-label": item.label })}
     className="group flex items-center gap-4 border-t border-white/10 px-2 py-5 transition-colors hover:bg-white/5 sm:gap-6 sm:px-4"
   >
     <span className="shrink-0 font-mono text-xs text-neutral-500 transition-colors group-hover:text-emerald-400">

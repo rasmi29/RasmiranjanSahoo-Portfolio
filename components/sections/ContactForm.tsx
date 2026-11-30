@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { AUTHOR, WEB3FORMS_KEY } from "@/lib/site";
+import { track } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -55,6 +56,7 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (data.success) {
+        track("contact_submitted", { reason: String(reason || "not given") });
         setStatus("success");
         e.currentTarget.reset();
       } else {

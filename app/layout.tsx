@@ -3,6 +3,7 @@ import "./globals.css";
 import CursorEffect from "@/components/CursorEffect";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import ResumeViewer from "@/components/resume/ResumeViewer";
+import Analytics from "@/components/Analytics";
 import {
   AUTHOR,
   SAME_AS,
@@ -155,6 +156,8 @@ export default function RootLayout({
         {children}
         {/* One overlay for the whole site; every Resume button opens it. */}
         <ResumeViewer />
+        {/* Cookieless Umami; renders nothing until a website ID is set. */}
+        <Analytics />
       </body>
     </html>
   );
