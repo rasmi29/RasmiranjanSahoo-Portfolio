@@ -13,6 +13,7 @@ import {
   ALTERNATE_NAMES,
   AUTHOR,
   CREDENTIALS,
+  EDUCATION,
   NICKNAME,
   PORTRAIT,
   SAME_AS,
@@ -96,6 +97,11 @@ export const personSchema = () => ({
   ],
   nationality: { "@type": "Country", name: "India" },
   worksFor: { "@id": ID.organization },
+  alumniOf: EDUCATION.filter((e) => !e.degree.startsWith("Class")).map((e) => ({
+    "@type": "CollegeOrUniversity",
+    name: e.school,
+    address: { "@type": "PostalAddress", addressLocality: e.place, addressRegion: "Odisha", addressCountry: "IN" },
+  })),
   hasOccupation: {
     "@type": "Occupation",
     name: "Software Developer",
@@ -262,7 +268,7 @@ export const IDENTITY_FAQ = [
   {
     question: "What has Rasmiranjan Sahoo built?",
     answer:
-      "Rasmiranjan Sahoo has built 21 websites and portals and 7 mobile apps, 1 of them still in development. As lead developer at Gravitones: the Vedrastores multi-vendor marketplace for Kenya (four web platforms and two React Native apps with M-Pesa, built as the sole developer in four months), the Bookiee bus-booking platform, a five-app restaurant delivery system and the Bidyasagar Classes coaching platform. For clients of the Rathaworks studio: a 32-page corporate website and CMS for QCS.",
+      "Rasmiranjan Sahoo has built 24 websites and portals and 8 mobile apps, 1 of them still in development. As lead developer at Gravitones: the Vedrastores multi-vendor marketplace for Kenya (four web platforms and two React Native apps with M-Pesa, built as the sole developer in four months), the Bookiee bus-booking platform, a five-app restaurant delivery system, the Zyrilo creator app and the Bidyasagar Classes coaching platform. For clients of the Rathaworks studio: a 32-page corporate website and CMS for QCS.",
   },
   {
     question: "Is Rasmiranjan Sahoo available for hire?",

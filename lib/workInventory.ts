@@ -39,7 +39,7 @@ export interface WorkEntry {
 
 const LOGIN_ONLY = "Staff login only. Walkthrough on request";
 
-const allWork: WorkEntry[] = [
+export const workInventory: WorkEntry[] = [
   {
     id: "hike-cinema",
     name: "Hike Cinema",
@@ -74,8 +74,8 @@ const allWork: WorkEntry[] = [
         status: "Live",
         links: [{ label: "zyrilo.app", href: "https://zyrilo.app" }],
       },
-      { name: "Mobile app", kind: "Mobile", status: "In development", note: "Not in the stores yet" },
-      { name: "Admin panel", kind: "Web", status: "In development", note: LOGIN_ONLY },
+      { name: "Mobile app", kind: "Mobile", status: "Live", note: "On Google Play and the App Store" },
+      { name: "Admin panel", kind: "Web", status: "In use", note: LOGIN_ONLY },
     ],
   },
   {
@@ -305,11 +305,6 @@ const allWork: WorkEntry[] = [
     ],
   },
 ];
-
-/** Hidden from the site for now. Remove an id here to show it again. */
-const HIDDEN_WORK = new Set(["zyrilo", "quickbite"]);
-
-export const workInventory: WorkEntry[] = allWork.filter((e) => !HIDDEN_WORK.has(e.id));
 
 const allSurfaces = workInventory.flatMap((entry) => entry.surfaces);
 

@@ -15,7 +15,7 @@ import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import ResumeLink from "@/components/resume/ResumeLink";
-import { PORTRAIT, STATS, STUDIO } from "@/lib/site";
+import { EDUCATION, PORTRAIT, STATS, STUDIO } from "@/lib/site";
 import { EASE, fadeIn, fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
@@ -39,7 +39,7 @@ const experiences = [
     company: "Gravitones",
     date: "Oct 2025 — Present",
     description:
-      "Lead developer on client platforms: the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform, and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+      "Lead developer on client platforms: the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform, a five-app restaurant delivery system and the Zyrilo creator app — and lead on the Bidyasagar Classes coaching platform since May 2026.",
     tags: ["Architecture", "React Native", "MERN", "Leadership"],
   },
   {
@@ -266,7 +266,7 @@ export default function AboutSection() {
                 under real traffic.
               </p>
               <p>
-                In the last year I&apos;ve been lead developer on four client platforms at
+                In the last year I&apos;ve been lead developer on five client platforms at
                 Gravitones — the{" "}
                 <Link
                   href="/works/vedrastores"
@@ -282,7 +282,10 @@ export default function AboutSection() {
                 <Link href="/works/restaurant-delivery" className={inlineLink}>
                   five-app restaurant delivery system
                 </Link>
-                {" "}
+                , the{" "}
+                <Link href="/works/zyrilo" className={inlineLink}>
+                  Zyrilo creator app
+                </Link>{" "}
                 and the{" "}
                 <Link href="/works/bidyasagar" className={inlineLink}>
                   Bidyasagar Classes coaching platform
@@ -335,6 +338,20 @@ export default function AboutSection() {
                   <ExperienceCard key={exp.id} data={exp} />
                 ))}
               </div>
+            </div>
+
+            <div className="mt-12 md:mt-16">
+              <h3 className="mb-6 font-mono text-sm text-emerald-400">/ EDUCATION</h3>
+              <ul className="space-y-5">
+                {EDUCATION.map((e) => (
+                  <li key={e.degree} className="border-l border-white/10 pl-5">
+                    <p className="font-bold text-white">{e.degree}</p>
+                    <p className="mt-1 text-sm text-neutral-400">
+                      {e.school}, {e.place} · {e.period} · {e.score}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="mt-12 md:mt-20 border-t border-white/10 pt-10">

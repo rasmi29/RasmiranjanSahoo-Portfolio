@@ -13,7 +13,7 @@ export const SITE_NAME = "Rasmiranjan Sahoo";
 export const SITE_TAGLINE = "Full-Stack Developer · Rathaworks";
 
 export const SITE_DESCRIPTION =
-  "Full-stack & React Native developer in Bhubaneswar, India, founder of Rathaworks. 21 websites and portals, 7 mobile apps — marketplaces, booking, delivery, EdTech.";
+  "Full-stack & React Native developer in Bhubaneswar, India, founder of Rathaworks. 24 websites and portals, 8 mobile apps — marketplaces, booking, delivery, EdTech.";
 
 /**
  * Counted from the itemised list behind /projects, so every number on the site
@@ -117,6 +117,31 @@ export const CREDENTIALS = [
   { name: "Generative AI Fundamentals", issuer: "Chai Code", date: "2026-05" },
   { name: "Web Development Certificate", issuer: "Chai Code", date: "2025-07" },
   { name: "Frontend Development", issuer: "Meta (Coursera)", date: "2024-10" },
+] as const;
+
+/** Kept in step with the Education section of resume/resume.html. */
+export const EDUCATION = [
+  {
+    degree: "Master of Computer Applications (MCA)",
+    school: "Biju Patnaik University of Technology",
+    place: "Rourkela",
+    period: "2023 — 2025",
+    score: "84%",
+  },
+  {
+    degree: "Bachelor of Computer Science",
+    school: "Ravenshaw University",
+    place: "Cuttack",
+    period: "2020 — 2023",
+    score: "88%",
+  },
+  {
+    degree: "Class XII, Science",
+    school: "Vyasanagar Autonomous College",
+    place: "Jajpur Road",
+    period: "2018 — 2020",
+    score: "85%",
+  },
 ] as const;
 
 /**

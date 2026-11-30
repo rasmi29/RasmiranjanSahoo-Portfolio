@@ -5,6 +5,7 @@ import {
   ALTERNATE_NAMES,
   AUTHOR,
   CREDENTIALS,
+  EDUCATION,
   NICKNAME,
   PORTRAIT,
   PROFILES,
@@ -152,7 +153,7 @@ const CAREER = [
     org: "Gravitones",
     period: "Oct 2025 — Present",
     detail:
-      "Lead developer on client platforms — the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform, and a five-app restaurant delivery system — and lead on the Bidyasagar Classes coaching platform since May 2026.",
+      "Lead developer on client platforms — the Vedrastores marketplace (sole developer), the Bookiee bus-booking platform, a five-app restaurant delivery system and the Zyrilo creator app — and lead on the Bidyasagar Classes coaching platform since May 2026.",
   },
   {
     role: "MERN Intern",
@@ -320,7 +321,8 @@ export default function AboutPage() {
               for Kenya (four web platforms and two React Native apps with live
               M-Pesa payments, built as the sole developer in four months), the
               Bookiee bus-booking platform, a five-app restaurant delivery
-              system and the Bidyasagar Classes coaching platform. For my own clients I built a 32-page website
+              system, the Zyrilo creator app and the Bidyasagar Classes
+              coaching platform. For my own clients I built a 32-page website
               and CMS for QCS.{" "}
               <Link href="/works" className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
                 All case studies
@@ -396,6 +398,32 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* ---------- Education ---------- */}
+        <section aria-labelledby="education" className="mb-24">
+          <h2
+            id="education"
+            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
+          >
+            / EDUCATION
+          </h2>
+          <ol className="space-y-8">
+            {EDUCATION.map((e) => (
+              <li key={e.degree} className="border-l border-white/10 pl-6">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 className="text-xl font-bold text-white">{e.degree}</h3>
+                  <span className="font-mono text-xs text-neutral-400">
+                    {e.period}
+                  </span>
+                </div>
+                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-neutral-400">
+                  {e.school}, {e.place}
+                </p>
+                <p className="mt-3 text-neutral-300">Score: {e.score}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ---------- FAQ ----------

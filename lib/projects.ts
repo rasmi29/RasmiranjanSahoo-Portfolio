@@ -57,7 +57,7 @@ export interface Project {
 
 const STUDIO_WORK = "https://work.rasmiranjan.in/work";
 
-const allProjects: Project[] = [
+export const projects: Project[] = [
   {
     slug: "vedrastores",
     title: "Vedrastores Ecosystem",
@@ -179,7 +179,7 @@ const allProjects: Project[] = [
     year: "2026",
     type: "Mobile",
     engagement: "Gravitones",
-    status: "In development",
+    status: "Live",
     featured: true,
     role: "Lead developer at Gravitones — architecture, backend, app, admin and site",
     duration: "Sep 2026 – present",
@@ -326,11 +326,6 @@ const allProjects: Project[] = [
     hasCaseStudy: false,
   },
 ];
-
-/** Hidden from the site for now. Remove a slug here to show it again. */
-const HIDDEN_PROJECTS = new Set(["zyrilo", "quickbite-landing"]);
-
-export const projects: Project[] = allProjects.filter((p) => !HIDDEN_PROJECTS.has(p.slug));
 
 /** Categories are derived, so a filter can never exist without results. */
 export const projectCategories = ["All", ...Array.from(new Set(projects.map((p) => p.type)))];
