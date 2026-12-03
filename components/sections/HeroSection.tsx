@@ -11,6 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
+import HeroBackground from "@/components/ui/HeroBackground";
 import { AVAILABILITY, STATS } from "@/lib/site";
 import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
@@ -31,38 +32,6 @@ const LAST_NAME = "SAHOO".split("");
 
 /** Stagger for the CSS entrance: sets the `--d` delay that `.hero-in` reads. */
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
-
-/** Ambient aurora. Skipped entirely under prefers-reduced-motion. */
-const AuroraBackground = () => {
-  const reduce = useReducedMotion();
-  const transition = { duration: 25, repeat: Infinity, ease: "linear" as const };
-
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 z-0 overflow-hidden bg-neutral-950 pointer-events-none"
-    >
-      <motion.div
-        style={{ willChange: "transform" }}
-        animate={reduce ? undefined : { rotate: [0, 360], scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-        transition={transition}
-        className="absolute -top-[20%] -left-[10%] h-[70vh] w-[70vh] rounded-full bg-purple-900/30 blur-[80px] translate-z-0"
-      />
-      <motion.div
-        style={{ willChange: "transform" }}
-        animate={reduce ? undefined : { rotate: [360, 0], scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-        transition={{ ...transition, duration: 30 }}
-        className="absolute top-[10%] right-[-10%] h-[60vh] w-[60vh] rounded-full bg-blue-900/20 blur-[80px] translate-z-0"
-      />
-      <motion.div
-        style={{ willChange: "transform" }}
-        animate={reduce ? undefined : { x: ["-20%", "20%"], opacity: [0.1, 0.3, 0.1] }}
-        transition={{ duration: 15, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
-        className="absolute -bottom-[20%] left-[20%] h-[50vh] w-[50vh] rounded-full bg-emerald-900/10 blur-[80px] translate-z-0"
-      />
-    </div>
-  );
-};
 
 const Spotlight = ({
   mouseX,
@@ -176,7 +145,7 @@ export default function HeroSection() {
       className="group relative min-h-[100svh] pt-20 md:pt-24 pb-2 w-full flex flex-col overflow-hidden bg-neutral-950 text-white selection:bg-white/30"
     >
       <GrainOverlay />
-      <AuroraBackground />
+      <HeroBackground />
       <Spotlight mouseX={smoothX} mouseY={smoothY} />
 
       <div className="relative z-30 flex w-full flex-1 items-center justify-center">
@@ -321,9 +290,6 @@ export default function HeroSection() {
         }
         .outline-text:hover {
           -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
-        }
-        .translate-z-0 {
-          transform: translateZ(0);
         }
       `}</style>
     </section>
