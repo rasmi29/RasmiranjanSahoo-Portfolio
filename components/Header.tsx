@@ -2,15 +2,34 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ResumeLink from "@/components/resume/ResumeLink";
 import { NAV_ITEMS, RESUME } from "@/lib/site";
 import { lockScroll, scrollToTarget, unlockScroll } from "@/lib/smoothScroll";
 
+type Gsap = typeof import("gsap").gsap;
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/*
+ * The phone menu opens the way React Bits' Staggered Menu does: two coloured
+ * layers sweep in from the right, the sheet follows, then each link rises
+ * into place. Closing slides the lot back out. React Bits' component brings
+ * its own header and leaves the closed panel in the tab order, so only the
+ * choreography is borrowed; the dialog, focus trap and scroll lock are ours.
+ *
+ * GSAP core loads when the page is idle on a phone (the homepage has it
+ * already), so the first tap never waits on it. Under reduced motion the
+ * menu simply appears and disappears.
+ */
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  /* "closing" keeps the menu on screen while it slides out; the scroll lock
+     and focus trap are already released by then. */
+  const [menu, setMenu] = useState<"closed" | "open" | "closing">("closed");
+  const isMenuOpen = menu === "open";
+  const gsapRef = useRef<Gsap | null>(null);
   const [isHidden, setIsHidden] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { scrollY } = useScroll();
@@ -48,6 +67,71 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
+  const loadGsap = useCallback(
+    () =>
+      import("gsap").then((m) => {
+        gsapRef.current = m.gsap;
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => void loadGsap());
+    return () => cancel(id);
+  }, [loadGsap]);
+
+  const openMenu = () => {
+    if (gsapRef.current || reducedMotion()) setMenu("open");
+    else void loadGsap().then(() => setMenu("open"));
+  };
+
+  const closeMenu = useCallback(() => {
+    setMenu((m) => (m !== "open" ? m : gsapRef.current && !reducedMotion() ? "closing" : "closed"));
+  }, []);
+
+  /* Open: layers, then the sheet, then the links. Runs before paint, so the
+     menu never flashes in its final place first. */
+  useLayoutEffect(() => {
+    const g = gsapRef.current;
+    const panel = panelRef.current;
+    if (menu !== "open" || !g || !panel || reducedMotion()) return;
+    const q = (sel: string) => panel.querySelectorAll(sel);
+    const tl = g
+      .timeline()
+      .fromTo(q("[data-menu-layer]"), { xPercent: 100 }, { xPercent: 0, duration: 0.5, ease: "power4.out", stagger: 0.07 }, 0)
+      .fromTo(q("[data-menu-sheet]"), { xPercent: 100 }, { xPercent: 0, duration: 0.65, ease: "power4.out" }, 0.15)
+      .fromTo(
+        q("[data-menu-label]"),
+        { yPercent: 140, rotate: 10 },
+        { yPercent: 0, rotate: 0, duration: 1, ease: "power4.out", stagger: 0.08 },
+        0.25,
+      )
+      .fromTo(q("[data-menu-num]"), { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.08 }, 0.35)
+      .fromTo(q("[data-menu-foot]"), { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 0.45);
+    return () => {
+      tl.kill();
+    };
+  }, [menu]);
+
+  /* Close: everything slides back out to the right, then unmounts. */
+  useLayoutEffect(() => {
+    const g = gsapRef.current;
+    const panel = panelRef.current;
+    if (menu !== "closing" || !g || !panel) return;
+    const tween = g.to(panel.querySelectorAll("[data-menu-layer], [data-menu-sheet]"), {
+      xPercent: 100,
+      duration: 0.32,
+      ease: "power3.in",
+      onComplete: () => setMenu("closed"),
+    });
+    return () => {
+      tween.kill();
+    };
+  }, [menu]);
+
   /* Scroll lock that keeps your place; see lib/smoothScroll.ts. */
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -62,7 +146,7 @@ export default function Header() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsMenuOpen(false);
+        closeMenu();
         return;
       }
       if (e.key !== "Tab" || !panelRef.current) return;
@@ -93,7 +177,7 @@ export default function Header() {
       window.clearTimeout(t);
       opener?.focus();
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, closeMenu]);
 
   /* Each item is a real link to a real page (that's what crawlers follow and
      what sitelinks are built from). On the homepage a plain click scrolls to
@@ -103,11 +187,11 @@ export default function Header() {
       const el = document.getElementById(section);
       if (!el || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      setIsMenuOpen(false);
+      closeMenu();
       // Let the scroll lock unwind before scrolling.
       requestAnimationFrame(() => requestAnimationFrame(() => scrollToTarget(el)));
     },
-    [],
+    [closeMenu],
   );
 
   return (
@@ -178,7 +262,8 @@ export default function Header() {
 
           <button
             ref={openerRef}
-            onClick={() => setIsMenuOpen(true)}
+            onClick={openMenu}
+            onPointerDown={() => void loadGsap()}
             aria-label="Open menu"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
@@ -190,26 +275,25 @@ export default function Header() {
         </div>
       </motion.header>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-60 flex flex-col bg-neutral-950 text-white"
-          >
+      {menu !== "closed" && (
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          className="fixed inset-0 z-60 overflow-hidden text-white"
+        >
+          <div data-menu-layer="" aria-hidden="true" className="absolute inset-0 bg-emerald-400" />
+          <div data-menu-layer="" aria-hidden="true" className="absolute inset-0 bg-neutral-800" />
+
+          <div data-menu-sheet="" className="absolute inset-0 flex flex-col bg-neutral-950">
             <GrainOverlay />
 
             <div className="relative z-30 flex h-20 items-center justify-between border-b border-white/10 px-6">
               <span className="font-mono text-sm text-neutral-400">MENU</span>
               <button
-                onClick={() => setIsMenuOpen(false)}
+                onClick={closeMenu}
                 aria-label="Close menu"
                 className="flex h-10 w-10 items-center justify-center border border-white/10 bg-white/5 hover:bg-white hover:text-black transition-colors"
               >
@@ -220,31 +304,37 @@ export default function Header() {
             </div>
 
             <div className="relative z-30 flex flex-1 flex-col justify-center px-6">
-              <nav aria-label="Mobile" className="flex flex-col space-y-6">
-                {NAV_ITEMS.map((item, i) => (
-                  <motion.a
+              <nav aria-label="Mobile" className="flex flex-col space-y-4">
+                {NAV_ITEMS.map((item) => (
+                  <a
                     key={item.name}
                     href={item.href}
                     onClick={scrollToSection(item.section)}
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.1 + i * 0.1, duration: 0.5, ease: "easeOut" }}
                     className="group flex items-center gap-4 text-left"
                   >
-                    <span className="font-mono text-xs text-neutral-500 group-hover:text-emerald-500 transition-colors">
+                    <span
+                      data-menu-num=""
+                      className="font-mono text-xs text-neutral-500 group-hover:text-emerald-500 transition-colors"
+                    >
                       {item.index}
                     </span>
-                    <span className="text-5xl font-bold tracking-tighter text-neutral-300 transition-colors group-hover:translate-x-4 group-hover:text-white duration-300">
-                      {item.name}
+                    {/* The label rises out of this clip, as in Staggered Menu. */}
+                    <span className="overflow-hidden py-1">
+                      <span
+                        data-menu-label=""
+                        className="block origin-bottom-left text-5xl font-bold tracking-tighter text-neutral-300 transition-[translate,color] group-hover:translate-x-4 group-hover:text-white duration-300"
+                      >
+                        {item.name}
+                      </span>
                     </span>
-                  </motion.a>
+                  </a>
                 ))}
               </nav>
             </div>
 
-            <div className="relative z-30 flex gap-2 border-t border-white/10 p-6">
+            <div data-menu-foot="" className="relative z-30 flex gap-2 border-t border-white/10 p-6">
               <ResumeLink
-                before={() => setIsMenuOpen(false)}
+                before={closeMenu}
                 className="flex flex-1 items-center justify-center gap-2 bg-white py-4 text-sm font-bold uppercase tracking-widest text-black hover:bg-emerald-400 transition-colors"
               >
                 View Resume
@@ -260,9 +350,9 @@ export default function Header() {
                 </svg>
               </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }

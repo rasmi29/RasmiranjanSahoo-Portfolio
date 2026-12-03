@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -9,6 +10,62 @@ import { AUTHOR, AVAILABILITY, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
 import { fadeUp } from "@/lib/motion";
 import { motion } from "framer-motion";
+
+const DotGrid = dynamic(() => import("@/components/bits/DotGrid"), { ssr: false });
+
+/** Mouse and trackpad: the only devices where the dots have a cursor to follow. */
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
+
+/**
+ * React Bits' Dot Grid behind the heading: the dots near the cursor swell and
+ * turn green. It is WebGL, so it loads only on mouse devices, as the section
+ * comes within a screen of view; touch screens get the same dots as a still
+ * CSS pattern. The mask (in px, as the section's height varies a lot) fades
+ * the dots out above the form, so nothing shows or lights up behind the
+ * fields while someone types.
+ */
+function ContactBackdrop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia(FINE_POINTER).matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setLive(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-contact-dots=""
+      className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_96px,black_300px,transparent_520px)] md:[mask-image:linear-gradient(to_bottom,transparent,black_120px,black_380px,transparent_720px)]"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.08)_1.5px,transparent_2px)] bg-[size:22px_22px] [@media(hover:hover)_and_(pointer:fine)]:hidden" />
+      {live && (
+        <DotGrid
+          className="absolute inset-0"
+          dotSize={3}
+          gap={19}
+          baseColor="#262626"
+          activeColor="#34d399"
+          proximity={150}
+          glow={0.6}
+          clickShock={false}
+        />
+      )}
+    </div>
+  );
+}
 
 /* Ordered for a recruiter: the ways to reach me and the résumé first. */
 const contactLinks = [
@@ -146,6 +203,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
       className="relative bg-black text-white overflow-hidden pt-32 pb-24"
     >
       <GrainOverlay />
+      <ContactBackdrop />
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 w-full h-[50vh] bg-gradient-to-t from-emerald-900/10 to-transparent pointer-events-none"

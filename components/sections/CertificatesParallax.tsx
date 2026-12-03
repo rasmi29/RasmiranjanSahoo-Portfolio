@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import GlareHover from "@/components/bits/GlareHover";
 import Eyebrow from "@/components/ui/Eyebrow";
 import { fadeUp, stagger, staggerChild } from "@/lib/motion";
 
@@ -40,6 +41,9 @@ const certificates = [
  * title, issuer and date, and a link to verify each one with its issuer. It
  * used to be three large 3D tilt cards, more screen than courses deserve on
  * a page whose job is to show shipped work.
+ *
+ * Each card catches a glare streak (React Bits' Glare Hover) on hover or
+ * keyboard focus, and once, one after another, when the row scrolls in.
  */
 export default function CertificatesParallax() {
   return (
@@ -73,39 +77,48 @@ export default function CertificatesParallax() {
         </div>
 
         <motion.ul {...stagger(0.08)} className="grid gap-4 md:grid-cols-3">
-          {certificates.map((c) => (
+          {certificates.map((c, i) => (
             <motion.li key={c.id} variants={staggerChild}>
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full items-center gap-4 rounded-2xl border border-white/10 bg-neutral-900/50 p-3 transition-colors duration-300 hover:border-emerald-500/30 hover:bg-neutral-900"
+              <GlareHover
+                glareOpacity={0.3}
+                glareAngle={-30}
+                glareSize={38}
+                intro
+                introDelay={500 + i * 220}
+                className="group h-full rounded-2xl border border-white/10 bg-neutral-900/50 transition-colors duration-300 hover:border-emerald-500/30 hover:bg-neutral-900"
               >
-                <span className="relative h-[72px] w-[100px] shrink-0 overflow-hidden rounded-xl border border-white/5 bg-neutral-800">
-                  <Image
-                    src={c.image}
-                    alt={`${c.issuer} — ${c.title} certificate`}
-                    fill
-                    sizes="100px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover:text-emerald-400">
-                    {c.title}
+                <a
+                  href={c.verifyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-full items-center gap-4 rounded-[inherit] p-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400"
+                >
+                  <span className="relative h-[72px] w-[100px] shrink-0 overflow-hidden rounded-xl border border-white/5 bg-neutral-800">
+                    <Image
+                      src={c.image}
+                      alt={`${c.issuer} — ${c.title} certificate`}
+                      fill
+                      sizes="100px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </span>
-                  <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
-                    {c.issuer} · {c.issuedOn}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold leading-snug text-white transition-colors group-hover:text-emerald-400">
+                      {c.title}
+                    </span>
+                    <span className="mt-1 block font-mono text-[10px] uppercase tracking-widest text-neutral-400">
+                      {c.issuer} · {c.issuedOn}
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-300 transition-colors group-hover:text-emerald-400">
+                      Verify
+                      <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17 17 7M9 7h8v8" />
+                      </svg>
+                      <span className="sr-only">(opens the issuer&apos;s page in a new tab)</span>
+                    </span>
                   </span>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-300 transition-colors group-hover:text-emerald-400">
-                    Verify
-                    <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17 17 7M9 7h8v8" />
-                    </svg>
-                    <span className="sr-only">(opens the issuer&apos;s page in a new tab)</span>
-                  </span>
-                </span>
-              </a>
+                </a>
+              </GlareHover>
             </motion.li>
           ))}
         </motion.ul>
