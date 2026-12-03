@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, memo } from "react";
-import { motion, useScroll, useTransform, useReducedMotion, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
@@ -11,8 +11,10 @@ import CountUp from "@/components/ui/CountUp";
 import WordReveal from "@/components/ui/WordReveal";
 import ResumeLink from "@/components/resume/ResumeLink";
 import EducationScores from "@/components/ui/EducationScores";
+import ProfileCard from "@/components/bits/ProfileCard";
+import { useLazyGsap } from "@/lib/useLazyGsap";
 import { AVAILABILITY, PORTRAIT, STATS, STUDIO } from "@/lib/site";
-import { EASE, fadeUp } from "@/lib/motion";
+import { fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
    how Google learns what /works/bookiee etc. are about. */
@@ -75,15 +77,16 @@ const ExperienceCard = memo(({ data }: { data: (typeof experiences)[0] }) => (
     {...fadeUp}
     className="group relative border-l border-white/10 pl-6 md:pl-12 py-6 md:py-8 transition-colors hover:border-emerald-500/50"
   >
-    {/* Lights up as the drawn timeline line reaches it. */}
-    <motion.span
+    {/* Lit by default (no JS, reduced motion). The timeline's scroll
+        animation shows the grey layer until the drawn line reaches it; a
+        layer, not a colour tween, so lit is exactly Tailwind's emerald. */}
+    <span
       aria-hidden="true"
-      initial={{ backgroundColor: "#262626", scale: 1 }}
-      whileInView={{ backgroundColor: "#10b981", scale: [1, 1.6, 1] }}
-      viewport={{ once: true, margin: "0px 0px -40% 0px" }}
-      transition={{ duration: 0.6, ease: EASE.out }}
-      className="absolute -left-[5px] top-8 md:top-10 z-10 h-2.5 w-2.5 rounded-full ring-4 ring-neutral-950"
-    />
+      data-timeline-dot=""
+      className="absolute -left-[5px] top-8 md:top-10 z-10 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-neutral-950"
+    >
+      <span data-dot-off="" className="absolute inset-0 rounded-full bg-neutral-800 opacity-0" />
+    </span>
 
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 mb-3 md:mb-4">
       <h4 className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">
@@ -115,28 +118,33 @@ const ExperienceCard = memo(({ data }: { data: (typeof experiences)[0] }) => (
 ExperienceCard.displayName = "ExperienceCard";
 
 export default function AboutSection() {
-  const containerRef = useRef(null);
-  const reduce = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
-
+  /*
+   * The career timeline draws itself as you scroll through it: an emerald
+   * line grows down the grey rail and each dot lights the moment the line
+   * reaches it, both on one scrubbed timeline, so scrolling back undoes it.
+   */
   const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: timelineProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 75%", "end 55%"],
+  useLazyGsap(timelineRef, ({ gsap }, rail) => {
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: rail, start: "top 75%", end: "bottom 55%", scrub: 0.5 },
+    });
+    tl.fromTo(rail.querySelector("[data-timeline-line]"), { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0);
+    const height = rail.offsetHeight;
+    rail.querySelectorAll<HTMLElement>("[data-timeline-dot]").forEach((dot) => {
+      const at = Math.min(0.98, (dot.offsetTop + dot.parentElement!.offsetTop) / height);
+      tl.fromTo(dot.firstElementChild, { opacity: 1 }, { opacity: 0, duration: 0.02 }, at)
+        .fromTo(dot, { scale: 1 }, { scale: 1.7, duration: 0.02, yoyo: true, repeat: 1 }, at);
+    });
   });
-  const timelineDraw = useSpring(timelineProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   return (
+    /* overflow-clip, not hidden: hidden made the section a scroll container,
+       so the portrait column's lg:sticky never stuck. */
     <section
       id="about"
-      ref={containerRef}
       aria-labelledby="about-heading"
-      className="relative bg-neutral-950 py-20 md:py-32 text-white overflow-hidden"
+      className="relative bg-neutral-950 py-20 md:py-32 text-white overflow-clip"
     >
       <GrainOverlay />
 
@@ -152,26 +160,38 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5 relative">
-            <motion.div
-              style={reduce ? undefined : { y, willChange: "transform" }}
-              className="lg:sticky lg:top-32"
-            >
+            <div className="lg:sticky lg:top-24">
               {/* A real <figure>/<figcaption> pair. The caption is what tells
                   Google Images who the face belongs to — an alt attribute alone
-                  is a weaker signal than alt plus adjacent visible text. */}
+                  is a weaker signal than alt plus adjacent visible text.
+                  The photo sits in React Bits' Profile Card: it tilts toward
+                  the cursor with a holographic sheen and comes into colour.
+                  On large screens the tile's max height crops the photo so the
+                  whole stuck column, stats and resume button included, fits
+                  under the header on a laptop: the card frame and the rest of
+                  the column take about 18rem, plus 6rem above it and a margin
+                  below. */}
               <figure className="m-0 flex items-end gap-4 sm:block">
-                <div className="group relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-sm bg-neutral-900 border border-white/10 sm:w-full sm:max-w-md">
+                <ProfileCard
+                  name="Rasmiranjan Sahoo"
+                  title="Full-stack & React Native developer"
+                  infoClassName="max-sm:hidden"
+                  tileClassName="lg:max-h-[max(16rem,calc(100svh-25.5rem))]"
+                  radius={18}
+                  holo={0.35}
+                  glare={0.45}
+                  tiltStrength={10}
+                  parallax={10}
+                  className="group w-36 shrink-0 sm:w-full sm:max-w-md"
+                >
                   <Image
                     src={PORTRAIT.portrait.src}
                     alt={PORTRAIT.alt}
                     fill
                     sizes="(max-width: 640px) 144px, (max-width: 1024px) 100vw, 40vw"
-                    className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+                    className="object-cover object-[50%_25%] grayscale transition-[filter] duration-700 group-hover:grayscale-0"
                   />
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-neutral-950/20 z-10" />
-                  <div aria-hidden="true" className="absolute top-2 left-2 h-4 w-4 border-l-2 border-t-2 border-white/80 z-20" />
-                  <div aria-hidden="true" className="absolute bottom-2 right-2 h-4 w-4 border-r-2 border-b-2 border-white/80 z-20" />
-                </div>
+                </ProfileCard>
                 <figcaption className="max-w-md text-xs leading-relaxed text-neutral-400 sm:mt-3">
                   {PORTRAIT.caption}
                 </figcaption>
@@ -212,7 +232,7 @@ export default function AboutSection() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7m0 0H8m9 0v9" />
                 </svg>
               </ResumeLink>
-            </motion.div>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -295,9 +315,9 @@ export default function AboutSection() {
               {/* The timeline draws itself as you scroll through it: an emerald
                   line grows over the grey rail, lighting each dot it reaches. */}
               <div ref={timelineRef} className="relative">
-                <motion.span
+                <span
                   aria-hidden="true"
-                  style={{ scaleY: reduce ? 1 : timelineDraw }}
+                  data-timeline-line=""
                   className="pointer-events-none absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-emerald-400 via-emerald-500/70 to-emerald-500/10"
                 />
                 {experiences.map((exp) => (

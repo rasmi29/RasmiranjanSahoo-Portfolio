@@ -8,7 +8,7 @@ import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
-import Marquee from "@/components/ui/Marquee";
+import { LogoLoop } from "@/components/bits/LogoLoop";
 import { fadeUp, stagger } from "@/lib/motion";
 
 /**
@@ -117,6 +117,7 @@ const chipPop = {
 
 /** Every tool, for the two logo bands that drift across the top. */
 const allSkills = categories.flatMap((c) => c.skills.map((s) => ({ ...s, color: c.color })));
+const toLogos = (skills: typeof allSkills) => skills.map((s) => ({ node: <TechPill skill={s} />, title: s.name }));
 const bandA = allSkills.slice(0, Math.ceil(allSkills.length / 2));
 const bandB = allSkills.slice(Math.ceil(allSkills.length / 2));
 
@@ -205,28 +206,42 @@ export default function SkillsSection() {
         </div>
       </div>
 
-      {/* Two bands of logos drifting in opposite directions, full-bleed.
-          Decorative: the cards below carry the same tools as real content. */}
+      {/* Two bands of logos drifting in opposite directions, full-bleed:
+          React Bits' Logo Loop. They slow to a crawl under the cursor, the
+          pill you point at grows, scrolling the page speeds them up, and they
+          can be dragged and flung. Decorative: the cards below carry the same
+          tools as real content. */}
       <div aria-hidden="true" className="relative z-10 mb-10 space-y-3 md:mb-16 md:space-y-4">
-        <Marquee seconds={42} itemClassName="gap-3 pr-3 md:gap-4 md:pr-4">
-          {bandA.map((s) => (
-            <TechPill key={s.name} skill={s} />
-          ))}
-        </Marquee>
-        <Marquee seconds={48} reverse itemClassName="gap-3 pr-3 md:gap-4 md:pr-4">
-          {bandB.map((s) => (
-            <TechPill key={s.name} skill={s} />
-          ))}
-        </Marquee>
+        <LogoLoop logos={toLogos(bandA)} speed={40} direction="left" logoHeight={16} gap={16} hoverSpeed={8} scaleOnHover scrollBoost={0.2} ariaLabel="Tools" />
+        <LogoLoop logos={toLogos(bandB)} speed={34} direction="right" logoHeight={16} gap={16} hoverSpeed={8} scaleOnHover scrollBoost={0.2} ariaLabel="More tools" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* Phones: a row to swipe through — six stacked cards were about
             three screens of scrolling. From md up, the bento grid. The card
-            in focus is full size; the rest step back. */}
+            in focus is full size; the rest step back.
+            The grid-wide light borrowed from React Bits' Magic Bento: a soft
+            glow follows the cursor across the whole grid, gaps included, and
+            the cards near it light their borders (Spotlight Card proximity). */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-500 [background:radial-gradient(520px_circle_at_var(--gx,50%)_var(--gy,50%),rgba(255,255,255,0.06),transparent_60%)] md:block"
+        />
         <div
           ref={rowRef}
-          className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+          onPointerMove={(e) => {
+            const light = e.currentTarget.previousElementSibling as HTMLElement | null;
+            if (!light || e.pointerType !== "mouse") return;
+            const r = light.getBoundingClientRect();
+            light.style.setProperty("--gx", `${e.clientX - r.left}px`);
+            light.style.setProperty("--gy", `${e.clientY - r.top}px`);
+            light.style.opacity = "1";
+          }}
+          onPointerLeave={(e) => {
+            const light = e.currentTarget.previousElementSibling as HTMLElement | null;
+            if (light) light.style.opacity = "0";
+          }}
+          className="relative -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
         >
           {categories.map((c, i) => (
             <motion.article
@@ -246,6 +261,7 @@ export default function SkillsSection() {
                 intensity={0.2}
                 spotlightSize={300}
                 borderGlow={0.9}
+                proximity={180}
                 className="group h-full rounded-[1.75rem] p-5 sm:p-7"
                 style={{ "--spotlight-card-surface": "rgba(10, 10, 10, 0.7)" } as React.CSSProperties}
               >
