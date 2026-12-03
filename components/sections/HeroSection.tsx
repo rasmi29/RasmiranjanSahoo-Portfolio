@@ -3,8 +3,6 @@
 import React, { useRef } from "react";
 import {
   motion,
-  useScroll,
-  useTransform,
   useSpring,
   useMotionValue,
   useReducedMotion,
@@ -12,6 +10,7 @@ import {
 } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import HeroBackground from "@/components/ui/HeroBackground";
+import { useLazyGsap } from "@/lib/useLazyGsap";
 import { AVAILABILITY, STATS } from "@/lib/site";
 import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
@@ -119,11 +118,29 @@ const MagneticButton = ({
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
 
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 150]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  /*
+   * Scroll-out, scrubbed from the hero's top leaving the screen to its bottom
+   * leaving: the content sinks at a third of the scroll speed and shrinks,
+   * the two name lines slide apart, and the veil drifts and dims, so the
+   * Works sheet (which overlaps the hero's foot) seems to ride up over it.
+   * The hero's overflow-hidden clips whatever sinks below its edge.
+   * Nothing moves under prefers-reduced-motion.
+   */
+  useLazyGsap(containerRef, ({ gsap }, hero) => {
+    const q = (sel: string) => hero.querySelector(sel);
+    gsap
+      .timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+      })
+      .to(q("[data-hero-content]"), { yPercent: 35, scale: 0.9 }, 0)
+      .to(q("[data-hero-content]"), { opacity: 0, ease: "power1.in", duration: 0.65 }, 0)
+      .to(q('[data-hero-line="first"]'), { xPercent: -14 }, 0)
+      .to(q('[data-hero-line="last"]'), { xPercent: 14 }, 0)
+      .to(q("[data-hero-bg]"), { yPercent: 30, opacity: 0.35 }, 0)
+      .to(q("[data-hero-reel]"), { yPercent: 40, opacity: 0.3 }, 0);
+  });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -142,15 +159,17 @@ export default function HeroSection() {
       ref={containerRef}
       id="home"
       onMouseMove={handleMouseMove}
-      className="group relative min-h-[100svh] pt-20 md:pt-24 pb-2 w-full flex flex-col overflow-hidden bg-neutral-950 text-white selection:bg-white/30"
+      // pb: the Works sheet overlaps the hero's foot by -mt-10 / md:-mt-14.
+      // isolate: keeps the z-30 layers inside the hero, under that sheet.
+      className="group relative isolate min-h-[100svh] pt-20 md:pt-24 pb-12 md:pb-16 w-full flex flex-col overflow-hidden bg-neutral-950 text-white selection:bg-white/30"
     >
       <GrainOverlay />
       <HeroBackground />
       <Spotlight mouseX={smoothX} mouseY={smoothY} />
 
       <div className="relative z-30 flex w-full flex-1 items-center justify-center">
-      <motion.div
-        style={{ y: reduce ? 0 : y1, opacity }}
+      <div
+        data-hero-content=""
         className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6"
       >
         {/* The entrance is CSS (`hero-in` & co. in globals.css), not JS: the
@@ -185,7 +204,7 @@ export default function HeroSection() {
                 children. A top-to-bottom gradient looks identical either way. */}
             {/* nowrap: separate inline-block letters are each a line-break
                 opportunity, and on a phone the name broke as "RASMIRANJA / N". */}
-            <span aria-hidden="true" className="block whitespace-nowrap">
+            <span aria-hidden="true" data-hero-line="first" className="block whitespace-nowrap">
               {FIRST_NAME.map((ch, i) => (
                 <span
                   key={i}
@@ -198,6 +217,7 @@ export default function HeroSection() {
             </span>
             <span
               aria-hidden="true"
+              data-hero-line="last"
               className="block mt-2 whitespace-nowrap outline-text hover:text-white/5 transition-colors duration-700 cursor-default"
             >
               {LAST_NAME.map((ch, i) => (
@@ -269,11 +289,11 @@ export default function HeroSection() {
             </div>
           ))}
         </dl>
-      </motion.div>
+      </div>
       </div>
 
       {/* The work itself, on the first screen. */}
-      <div style={delay(1080)} className="hero-in relative z-30 mt-2 w-full md:mt-4">
+      <div data-hero-reel="" style={delay(1080)} className="hero-in relative z-30 mt-2 w-full md:mt-4">
         <ProjectReel />
       </div>
 

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import Marquee from "@/components/ui/Marquee";
 import { fadeUp, stagger } from "@/lib/motion";
@@ -171,13 +172,6 @@ function SkillChip({ skill, color }: { skill: Skill; color: string }) {
   );
 }
 
-/** Feeds the card spotlight through CSS variables — no React re-render per move. */
-const spotlight = (e: React.MouseEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-};
-
 export default function SkillsSection() {
   const rowRef = useRef<HTMLDivElement>(null);
   const active = useSnapIndex(rowRef, categories.length);
@@ -241,19 +235,20 @@ export default function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
-              onMouseMove={spotlight}
-              className={`group relative w-[85%] shrink-0 snap-start overflow-hidden rounded-[1.75rem] border border-white/10 bg-neutral-950/70 p-5 transition-[border-color,scale,filter] duration-500 ease-out hover:border-white/20 sm:p-7 md:w-auto ${
+              className={`w-[85%] shrink-0 snap-start transition-[scale,filter] duration-500 ease-out md:w-auto ${
                 i === active ? "" : "max-md:scale-[0.93] max-md:brightness-[0.55]"
               } ${c.span}`}
             >
-              {/* Cursor spotlight in the category's colour (desktop). */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  background: `radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), ${c.color}26, transparent 45%)`,
-                }}
-              />
+              {/* React Bits' Spotlight Card: a light and a border glow in the
+                  category's colour follow the cursor. */}
+              <SpotlightCard
+                spotlightColor={c.color}
+                intensity={0.2}
+                spotlightSize={300}
+                borderGlow={0.9}
+                className="group h-full rounded-[1.75rem] p-5 sm:p-7"
+                style={{ "--spotlight-card-surface": "rgba(10, 10, 10, 0.7)" } as React.CSSProperties}
+              >
               <div
                 aria-hidden="true"
                 className="absolute -top-20 -right-20 h-48 w-48 rounded-full opacity-10 blur-3xl transition-opacity duration-700 group-hover:opacity-25"
@@ -276,6 +271,7 @@ export default function SkillsSection() {
                   ))}
                 </motion.ul>
               </div>
+              </SpotlightCard>
             </motion.article>
           ))}
         </div>

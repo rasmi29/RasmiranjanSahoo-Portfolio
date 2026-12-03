@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { projectHref, type Project } from "@/lib/projects";
 import { DUR, EASE } from "@/lib/motion";
+import SpotlightCard from "@/components/bits/SpotlightCard";
 
 const ENGAGEMENT: Record<Project["engagement"], string> = {
   Gravitones: "Built at Gravitones",
@@ -15,8 +16,9 @@ const ENGAGEMENT: Record<Project["engagement"], string> = {
 
 /**
  * The whole card is one link to the project's page on this site, which in turn
- * links to the studio's full write-up and the live product. A soft emerald spotlight follows the cursor;
- * it's driven by CSS variables, so moving the mouse never re-renders React.
+ * links to the studio's full write-up and the live product. The shell is React
+ * Bits' Spotlight Card: an emerald light follows the cursor, the border lights
+ * up nearest to it, and it centres on the card when the link has keyboard focus.
  */
 function CardLink({
   project,
@@ -27,32 +29,25 @@ function CardLink({
   className?: string;
   children: React.ReactNode;
 }) {
-  const ref = useRef<HTMLAnchorElement>(null);
   const href = projectHref(project);
   const external = href.startsWith("http");
 
-  const onMove = (e: React.MouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--my", `${e.clientY - r.top}px`);
-  };
-
   return (
-    <Link
-      ref={ref}
-      href={href}
-      onMouseMove={onMove}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`group relative flex overflow-hidden rounded-[2rem] border border-white/10 bg-neutral-900/50 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-emerald-500/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400 ${className}`}
+    <SpotlightCard
+      spotlightColor="#34d399"
+      intensity={0.14}
+      spotlightSize={340}
+      borderGlow={0.85}
+      className="group h-full rounded-[2rem] transition-transform duration-500 hover:-translate-y-1"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),rgba(16,185,129,0.13),transparent_45%)]"
-      />
-      {children}
-    </Link>
+      <Link
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className={`relative flex h-full rounded-[inherit] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 ${className}`}
+      >
+        {children}
+      </Link>
+    </SpotlightCard>
   );
 }
 
@@ -86,11 +81,12 @@ function Cta({ project }: { project: Project }) {
   );
 }
 
-function Outcomes({ project, count }: { project: Project; count: number }) {
+/** `phoneCount` hides the rest below lg, where the card has less room. */
+function Outcomes({ project, count, phoneCount = count }: { project: Project; count: number; phoneCount?: number }) {
   return (
     <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-      {project.outcomes.slice(0, count).map((o) => (
-        <div key={o.label}>
+      {project.outcomes.slice(0, count).map((o, i) => (
+        <div key={o.label} className={i >= phoneCount ? "max-lg:hidden" : ""}>
           <dt className="text-[10px] uppercase tracking-widest text-neutral-400">{o.label}</dt>
           <dd className="text-lg font-semibold tracking-tight text-white">{o.value}</dd>
         </div>
@@ -129,6 +125,46 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
         </div>
       </CardLink>
     </motion.div>
+  );
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * A card in the homepage's stack (components/work/ProjectStack.tsx): the same
+ * image-first layout as the featured card, at a fixed height set by the stack
+ * so every card fits on screen while it is pinned. On phones the image takes
+ * whatever height the text leaves.
+ */
+export function StackCard({ project, index, total }: { project: Project; index: number; total: number }) {
+  return (
+    <CardLink project={project} className="flex-col lg:flex-row">
+      <div className="relative min-h-0 flex-1 overflow-hidden border-b border-white/10 lg:w-[58%] lg:flex-none lg:border-r lg:border-b-0">
+        <Image
+          src={project.cover.src}
+          alt={project.cover.alt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <span
+          aria-hidden="true"
+          className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-widest text-neutral-200 backdrop-blur-md lg:top-6 lg:left-6"
+        >
+          {pad(index + 1)} / {pad(total)}
+        </span>
+      </div>
+      <div className="relative flex shrink-0 flex-col justify-center gap-4 bg-black/40 p-6 sm:p-8 lg:w-[42%] lg:gap-5 lg:p-10 xl:p-12">
+        <ProjectMeta project={project} />
+        <h3 className="text-3xl font-bold leading-[0.95] tracking-tighter text-white lg:text-5xl">{project.title}</h3>
+        <p className="line-clamp-2 text-sm font-light leading-relaxed text-neutral-300 sm:line-clamp-3 lg:line-clamp-4 lg:text-base">
+          {project.description}
+        </p>
+        <Outcomes project={project} count={4} phoneCount={2} />
+        <Cta project={project} />
+      </div>
+    </CardLink>
   );
 }
 

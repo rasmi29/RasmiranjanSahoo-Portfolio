@@ -36,7 +36,7 @@ export default function HeroBackground() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-neutral-950">
+    <div aria-hidden="true" data-hero-bg="" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-neutral-950">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_25%_45%,rgba(16,185,129,0.16),transparent_70%)]" />
       {/* dpr 1 and a lower field resolution: the veil is soft light with no
           fine detail, so on 2–3× screens it looks the same and draws a
