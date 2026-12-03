@@ -5,11 +5,12 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { FeaturedProjectCard, ProjectCard } from "@/components/work/ProjectCards";
 import { ledByMe, projects, projectCategories } from "@/lib/projects";
 import { AUTHOR, STUDIO } from "@/lib/site";
-import { fadeIn, fadeUp } from "@/lib/motion";
+import { fadeUp } from "@/lib/motion";
 
 const atGravitones = projects.filter((p) => p.engagement === "Gravitones");
 const ledAtGravitones = atGravitones.filter(ledByMe).length;
@@ -37,9 +38,7 @@ export default function WorksSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-8 md:mb-16 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              01 / PORTFOLIO
-            </motion.span>
+            <Eyebrow>01 / PORTFOLIO</Eyebrow>
             <RevealHeading
               id="works-heading"
               className="text-5xl font-bold tracking-tighter text-white md:text-7xl"

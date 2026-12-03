@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist_Mono, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import CursorEffect from "@/components/CursorEffect";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -81,6 +82,26 @@ export const metadata: Metadata = {
   },
 };
 
+/*
+ * Self-hosted at build time by next/font: no request to Google at runtime,
+ * and a size-matched fallback so the swap doesn't shift the layout.
+ * Mona Sans is variable in weight, so one 40 KB file covers body text and
+ * the black display name. Its width axis is left out: it more than doubles
+ * the file and nothing uses it yet. Before these, `font-sans` and `font-mono`
+ * pointed at Geist variables that were never defined, so the site rendered
+ * in each OS's system font and every "mono" label fell back to sans.
+ */
+const monaSans = Mona_Sans({
+  subsets: ["latin"],
+  variable: "--font-mona-sans",
+  display: "swap",
+});
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   themeColor: "#000000",
   colorScheme: "dark",
@@ -116,7 +137,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${monaSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* A refresh starts at the top: moving there as the page unloads leaves the browser
             nothing to restore. In-site links never unload the page, so Back and Forward still

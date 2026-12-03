@@ -3,10 +3,11 @@
 import React, { useState, useEffect } from "react";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import ContactForm from "@/components/sections/ContactForm";
 import { AUTHOR, AVAILABILITY, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
-import { fadeIn, fadeUp } from "@/lib/motion";
+import { fadeUp } from "@/lib/motion";
 import { motion } from "framer-motion";
 
 /* Ordered for a recruiter: the ways to reach me and the résumé first. */
@@ -153,9 +154,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              {standalone ? "/ CONTACT RASMIRANJAN SAHOO" : "06 / CONTACT"}
-            </motion.span>
+            <Eyebrow>{standalone ? "/ CONTACT RASMIRANJAN SAHOO" : "06 / CONTACT"}</Eyebrow>
             <RevealHeading
               as={standalone ? "h1" : "h2"}
               id="contact-heading"

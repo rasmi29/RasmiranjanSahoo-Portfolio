@@ -5,9 +5,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import Marquee from "@/components/ui/Marquee";
-import { fadeIn, fadeUp, stagger } from "@/lib/motion";
+import { fadeUp, stagger } from "@/lib/motion";
 
 /**
  * One bento screen instead of five full-height category slides. Every tool
@@ -191,16 +192,14 @@ export default function SkillsSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              03 / STACK
-            </motion.span>
+            <Eyebrow>03 / STACK</Eyebrow>
             <RevealHeading
               id="skills-heading"
               className="text-5xl font-bold tracking-tighter md:text-7xl"
               lines={[
                 {
                   text: "Tech Stack.",
-                  className: "bg-gradient-to-b from-white to-neutral-600 bg-clip-text text-transparent",
+                  glyphClassName: "bg-gradient-to-b from-white to-neutral-600 bg-clip-text text-transparent",
                 },
               ]}
             />

@@ -1,23 +1,18 @@
 "use client";
 
-import React, { useRef, useEffect, memo } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  useReducedMotion,
-  useSpring,
-  animate,
-} from "framer-motion";
+import React, { useRef, memo } from "react";
+import { motion, useScroll, useTransform, useReducedMotion, useSpring } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
+import CountUp from "@/components/ui/CountUp";
+import WordReveal from "@/components/ui/WordReveal";
 import ResumeLink from "@/components/resume/ResumeLink";
 import EducationScores from "@/components/ui/EducationScores";
 import { AVAILABILITY, PORTRAIT, STATS, STUDIO } from "@/lib/site";
-import { EASE, fadeIn, fadeUp } from "@/lib/motion";
+import { EASE, fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
    how Google learns what /works/bookiee etc. are about. */
@@ -74,34 +69,6 @@ const stats = [
   { value: STATS.apps, suffix: "", label: "Mobile Apps" },
   { value: 5, suffix: "", label: "Platforms Led at Gravitones" },
 ];
-
-const Counter = ({ value, suffix = "" }: { value: number; suffix?: string }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-20px" });
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    if (!inView || !ref.current) return;
-    if (reduce) {
-      ref.current.textContent = `${value}${suffix}`;
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 2,
-      ease: "easeOut",
-      onUpdate: (latest) => {
-        if (ref.current) ref.current.textContent = Math.round(latest) + suffix;
-      },
-    });
-    return () => controls.stop();
-  }, [inView, value, suffix, reduce]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      0{suffix}
-    </span>
-  );
-};
 
 const ExperienceCard = memo(({ data }: { data: (typeof experiences)[0] }) => (
   <motion.div
@@ -175,9 +142,7 @@ export default function AboutSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="mb-12 md:mb-24">
-          <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-            02 / ABOUT ME
-          </motion.span>
+          <Eyebrow>02 / ABOUT ME</Eyebrow>
           <RevealHeading
             id="about-heading"
             className="text-5xl md:text-7xl font-bold tracking-tighter"
@@ -221,7 +186,7 @@ export default function AboutSection() {
                     className="border border-white/5 bg-white/5 p-4 backdrop-blur-sm text-center"
                   >
                     <dd className="text-2xl font-bold text-white flex justify-center">
-                      <Counter value={stat.value} suffix={stat.suffix} />
+                      <CountUp value={stat.value} suffix={stat.suffix} duration={2} />
                     </dd>
                     <dt className="mt-1 font-mono text-[10px] uppercase text-neutral-400">
                       {stat.label}
@@ -251,10 +216,7 @@ export default function AboutSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <motion.div
-              {...fadeUp}
-              className="mb-12 md:mb-20 space-y-6 md:space-y-8 text-[17px] md:text-xl font-light leading-relaxed text-neutral-300"
-            >
+            <WordReveal className="mb-12 md:mb-20 space-y-6 md:space-y-8 text-[17px] md:text-xl font-light leading-relaxed text-neutral-300">
               <p>
                 I&apos;m Rasmiranjan Sahoo, <span className="text-white">Rasmi</span> to most people: a{" "}
                 <span className="text-white font-normal underline decoration-emerald-500/30 underline-offset-8">
@@ -326,7 +288,7 @@ export default function AboutSection() {
                 </Link>{" "}
                 — background, stack, career and answers to the questions I get asked most.
               </p>
-            </motion.div>
+            </WordReveal>
 
             <div>
               <h3 className="mb-8 font-mono text-sm text-emerald-400">/ CAREER_HISTORY</h3>

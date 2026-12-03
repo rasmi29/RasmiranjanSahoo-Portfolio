@@ -5,7 +5,8 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
-import { fadeIn, fadeUp, stagger, staggerChild } from "@/lib/motion";
+import Eyebrow from "@/components/ui/Eyebrow";
+import { fadeUp, stagger, staggerChild } from "@/lib/motion";
 
 const certificates = [
   {
@@ -51,9 +52,7 @@ export default function CertificatesParallax() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              05 / LEARNING
-            </motion.span>
+            <Eyebrow>05 / LEARNING</Eyebrow>
             <RevealHeading
               id="certificates-heading"
               className="text-4xl font-bold tracking-tighter md:text-6xl"

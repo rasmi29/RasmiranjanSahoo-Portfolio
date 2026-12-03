@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { onIntroDone } from "@/lib/intro";
 
 const DarkVeil = dynamic(() => import("@/components/bits/DarkVeil"), { ssr: false });
 
@@ -19,31 +20,18 @@ export default function HeroBackground() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
     // Safari has no requestIdleCallback.
     const hasIdle = "requestIdleCallback" in window;
     let handle = 0;
-    const mount = () => {
+    const stopWaiting = onIntroDone(() => {
       handle = hasIdle
         ? window.requestIdleCallback(() => setMounted(true), { timeout: 1500 })
         : window.setTimeout(() => setMounted(true), 200);
-    };
-    const cancel = () => (hasIdle ? window.cancelIdleCallback(handle) : window.clearTimeout(handle));
-
-    // data-intro is "play" while the first-visit loader covers the page.
-    if (root.dataset.intro !== "play") {
-      mount();
-      return cancel;
-    }
-    const observer = new MutationObserver(() => {
-      if (root.dataset.intro === "play") return;
-      observer.disconnect();
-      mount();
     });
-    observer.observe(root, { attributes: true, attributeFilter: ["data-intro"] });
     return () => {
-      observer.disconnect();
-      cancel();
+      stopWaiting();
+      if (hasIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
     };
   }, []);
 

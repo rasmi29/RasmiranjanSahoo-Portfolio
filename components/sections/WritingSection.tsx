@@ -4,9 +4,10 @@ import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { articles, INSIGHTS_URL } from "@/lib/writing";
-import { fadeIn, fadeUp } from "@/lib/motion";
+import { fadeUp } from "@/lib/motion";
 
 /**
  * Engineering write-ups drawn from the projects above. Each card links to the
@@ -23,9 +24,7 @@ export default function WritingSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              04 / WRITING
-            </motion.span>
+            <Eyebrow>04 / WRITING</Eyebrow>
             <RevealHeading
               id="writing-heading"
               className="text-5xl font-bold tracking-tighter md:text-7xl"
