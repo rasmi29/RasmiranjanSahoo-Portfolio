@@ -7,6 +7,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ResumeLink from "@/components/resume/ResumeLink";
 import { NAV_ITEMS, RESUME } from "@/lib/site";
+import { lockScroll, scrollToTarget, unlockScroll } from "@/lib/smoothScroll";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,7 +17,6 @@ export default function Header() {
   const lastYRef = useRef(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
-  const scrollLockRef = useRef(0);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const diff = y - lastYRef.current;
@@ -48,21 +48,11 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
-  /* Scroll lock that preserves position. Setting body{overflow:hidden}
-     directly made iOS Safari jump to the top when the menu closed. */
+  /* Scroll lock that keeps your place; see lib/smoothScroll.ts. */
   useEffect(() => {
     if (!isMenuOpen) return;
-    scrollLockRef.current = window.scrollY;
-    const { body } = document;
-    body.style.position = "fixed";
-    body.style.top = `-${scrollLockRef.current}px`;
-    body.style.width = "100%";
-    return () => {
-      body.style.position = "";
-      body.style.top = "";
-      body.style.width = "";
-      window.scrollTo(0, scrollLockRef.current);
-    };
+    lockScroll();
+    return unlockScroll;
   }, [isMenuOpen]);
 
   /* Escape to close + focus trap, so the overlay is usable by keyboard. */
@@ -115,11 +105,7 @@ export default function Header() {
       e.preventDefault();
       setIsMenuOpen(false);
       // Let the scroll lock unwind before scrolling.
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() =>
-          el?.scrollIntoView({ behavior: "smooth", block: "start" }),
-        ),
-      );
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToTarget(el)));
     },
     [],
   );

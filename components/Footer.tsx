@@ -13,6 +13,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import Marquee from "@/components/ui/Marquee";
+import { scrollToTarget } from "@/lib/smoothScroll";
 import { AUTHOR, AVAILABILITY, PROFILES, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
 import { EASE } from "@/lib/motion";
@@ -80,7 +81,7 @@ const BackToTop = () => {
     <AnimatePresence>
       {show && (
         <motion.button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollToTarget(0)}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}

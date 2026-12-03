@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -127,8 +128,13 @@
     @apply antialiased bg-black text-neutral-50;
   }
   html {
-    scroll-behavior: smooth;
     color-scheme: dark;
+  }
+  /* Native smooth scrolling only until Lenis takes over (it adds .lenis to
+     <html>; see components/SmoothScroll.tsx). With both, every frame Lenis
+     sets would be eased a second time and the page would feel like mud. */
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 }
 

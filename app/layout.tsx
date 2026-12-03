@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import CursorEffect from "@/components/CursorEffect";
+import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import ResumeViewer from "@/components/resume/ResumeViewer";
 import Analytics from "@/components/Analytics";
@@ -145,6 +146,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <ScrollProgress />
         <CursorEffect />
         {/* PageLoader is deliberately NOT here any more.
