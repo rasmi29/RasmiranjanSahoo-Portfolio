@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { articles, INSIGHTS_URL } from "@/lib/writing";
-import { fadeIn, fadeUp } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
+import { useReveal } from "@/lib/useReveal";
 
 /**
  * Engineering write-ups drawn from the projects above. Each card links to the
@@ -16,6 +17,7 @@ import { fadeIn, fadeUp } from "@/lib/motion";
 export default function WritingSection() {
   const rowRef = useRef<HTMLOListElement>(null);
   const active = useSnapIndex(rowRef, articles.length);
+  useReveal(rowRef, { items: true, y: 28, duration: 0.7 });
   return (
     <section id="writing" aria-labelledby="writing-heading" className="relative overflow-hidden bg-black py-20 text-white md:py-32">
       <GrainOverlay opacity="opacity-[0.12]" />
@@ -23,17 +25,15 @@ export default function WritingSection() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              04 / WRITING
-            </motion.span>
+            <Eyebrow>04 / WRITING</Eyebrow>
             <RevealHeading
               id="writing-heading"
               className="text-5xl font-bold tracking-tighter md:text-7xl"
               lines={[{ text: "How the hard" }, { text: "parts get built.", className: "text-neutral-500" }]}
             />
           </div>
-          <motion.a
-            {...fadeUp}
+          <Reveal
+            as="a"
             href={INSIGHTS_URL}
             target="_blank"
             rel="noopener noreferrer"
@@ -41,18 +41,14 @@ export default function WritingSection() {
           >
             All articles at Rathaworks ↗
             <span className="block h-px w-12 bg-neutral-600 transition-all duration-300 group-hover:w-20 group-hover:bg-white" />
-          </motion.a>
+          </Reveal>
         </div>
 
         {/* Phones: all six as a row to swipe through; from md up, the grid. */}
         <ol ref={rowRef} className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
-          {articles.map((a, i) => (
-            <motion.li
+          {articles.map((a) => (
+            <li
               key={a.url}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
               className="w-[82%] shrink-0 snap-start md:w-auto"
             >
               <a
@@ -83,7 +79,7 @@ export default function WritingSection() {
                   </svg>
                 </span>
               </a>
-            </motion.li>
+            </li>
           ))}
         </ol>
         <SwipeDots count={articles.length} active={active} />

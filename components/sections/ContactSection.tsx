@@ -1,13 +1,70 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import ContactForm from "@/components/sections/ContactForm";
 import { AUTHOR, AVAILABILITY, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
-import { fadeIn, fadeUp } from "@/lib/motion";
-import { motion } from "framer-motion";
+import Reveal from "@/components/ui/Reveal";
+
+const DotGrid = dynamic(() => import("@/components/bits/DotGrid"), { ssr: false });
+
+/** Mouse and trackpad: the only devices where the dots have a cursor to follow. */
+const FINE_POINTER = "(hover: hover) and (pointer: fine)";
+
+/**
+ * React Bits' Dot Grid behind the heading: the dots near the cursor swell and
+ * turn green. It is WebGL, so it loads only on mouse devices, as the section
+ * comes within a screen of view; touch screens get the same dots as a still
+ * CSS pattern. The mask (in px, as the section's height varies a lot) fades
+ * the dots out above the form, so nothing shows or lights up behind the
+ * fields while someone types.
+ */
+function ContactBackdrop() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia(FINE_POINTER).matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setLive(true);
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-contact-dots=""
+      className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_96px,black_300px,transparent_520px)] md:[mask-image:linear-gradient(to_bottom,transparent,black_120px,black_380px,transparent_720px)]"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.08)_1.5px,transparent_2px)] bg-[size:22px_22px] [@media(hover:hover)_and_(pointer:fine)]:hidden" />
+      {live && (
+        <DotGrid
+          className="absolute inset-0"
+          dotSize={3}
+          gap={19}
+          baseColor="#262626"
+          activeColor="#34d399"
+          proximity={150}
+          glow={0.6}
+          clickShock={false}
+        />
+      )}
+    </div>
+  );
+}
 
 /* Ordered for a recruiter: the ways to reach me and the résumé first. */
 const contactLinks = [
@@ -94,14 +151,13 @@ const IndiaClock = () => {
  * truncate instead of overlapping, with the arrow pinned as a shrink-0 sibling.
  */
 const ContactItem = ({ item }: { item: (typeof contactLinks)[0] }) => (
-  <motion.a
+  <a
     href={item.href}
     // mailto: no longer opens a blank orphan tab.
     {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     {...(item.resume
       ? { onClick: (e: React.MouseEvent) => openResume(e), onPointerEnter: preloadResume, onFocus: preloadResume }
       : {})}
-    {...fadeUp}
     // The résumé row already counts as resume_open (see openResume).
     {...(item.resume ? {} : { "data-track": "contact_link", "data-track-label": item.label })}
     className="group flex items-center gap-4 border-t border-white/10 px-2 py-5 transition-colors hover:bg-white/5 sm:gap-6 sm:px-4"
@@ -130,7 +186,7 @@ const ContactItem = ({ item }: { item: (typeof contactLinks)[0] }) => (
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
       </svg>
     </span>
-  </motion.a>
+  </a>
 );
 
 /**
@@ -145,6 +201,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
       className="relative bg-black text-white overflow-hidden pt-32 pb-24"
     >
       <GrainOverlay />
+      <ContactBackdrop />
       <div
         aria-hidden="true"
         className="absolute bottom-0 left-0 w-full h-[50vh] bg-gradient-to-t from-emerald-900/10 to-transparent pointer-events-none"
@@ -153,9 +210,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              {standalone ? "/ CONTACT RASMIRANJAN SAHOO" : "06 / CONTACT"}
-            </motion.span>
+            <Eyebrow>{standalone ? "/ CONTACT RASMIRANJAN SAHOO" : "06 / CONTACT"}</Eyebrow>
             <RevealHeading
               as={standalone ? "h1" : "h2"}
               id="contact-heading"
@@ -183,11 +238,11 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
 
           <div className="lg:col-span-5">
             <h3 className="mb-8 font-mono text-sm text-emerald-400">/ ELSEWHERE</h3>
-            <div className="flex flex-col border-b border-white/10">
+            <Reveal items className="flex flex-col border-b border-white/10">
               {contactLinks.map((link) => (
                 <ContactItem key={link.id} item={link} />
               ))}
-            </div>
+            </Reveal>
             <p className="mt-8 text-sm leading-relaxed text-neutral-400">
               Have a client project instead? Those run through my studio,{" "}
               <a href={STUDIO.contact} className="text-neutral-200 underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">

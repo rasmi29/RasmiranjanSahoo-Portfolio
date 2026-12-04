@@ -8,6 +8,7 @@ import { EASE } from "@/lib/motion";
 import ResumeContent from "@/components/resume/ResumeContent";
 import { DownloadButton, OpenPdfLink } from "@/components/resume/ResumeActions";
 import { RESUME_OPEN_EVENT } from "@/components/resume/resumeEvents";
+import { lockScroll, unlockScroll } from "@/lib/smoothScroll";
 
 /**
  * The full-screen resume overlay. Mounted once in the root layout; any
@@ -15,14 +16,16 @@ import { RESUME_OPEN_EVENT } from "@/components/resume/resumeEvents";
  *
  * Behaves like the mobile menu: Escape closes, focus is trapped inside and
  * returned to the button that opened it, and the page behind keeps its scroll
- * position (position:fixed lock — overflow:hidden made iOS Safari jump).
+ * position (the shared lock in lib/smoothScroll.ts).
+ *
+ * data-lenis-prevent: the overlay is its own scroll container, so the wheel
+ * must scroll it natively instead of being smoothed onto the page behind.
  */
 export default function ResumeViewer() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
-  const scrollRef = useRef(0);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -37,17 +40,8 @@ export default function ResumeViewer() {
 
   useEffect(() => {
     if (!open) return;
-    scrollRef.current = window.scrollY;
-    const { body } = document;
-    body.style.position = "fixed";
-    body.style.top = `-${scrollRef.current}px`;
-    body.style.width = "100%";
-    return () => {
-      body.style.position = "";
-      body.style.top = "";
-      body.style.width = "";
-      window.scrollTo(0, scrollRef.current);
-    };
+    lockScroll();
+    return unlockScroll;
   }, [open]);
 
   useEffect(() => {
@@ -97,6 +91,7 @@ export default function ResumeViewer() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="resume-dialog-title"
+          data-lenis-prevent=""
           data-backdrop=""
           onClick={(e) => {
             // Clicking the empty dark area closes; the content itself does not.

@@ -4,6 +4,9 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import Reveal from "@/components/ui/Reveal";
+import RevealHeading from "@/components/ui/RevealHeading";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import { AUTHOR, WORKS_FOR } from "@/lib/site";
 import Footer from "@/components/Footer";
@@ -215,10 +218,8 @@ const WebPlatformCard = ({
   const [showGallery, setShowGallery] = React.useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+    <Reveal
+      y={30}
       className="group flex flex-col gap-12 relative"
     >
       {/* Background Glow */}
@@ -349,7 +350,7 @@ const WebPlatformCard = ({
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </Reveal>
   );
 };
 
@@ -357,10 +358,8 @@ const AppCard = ({ app }: { app: (typeof mobileApps)[0] }) => {
   const [showGallery, setShowGallery] = React.useState(false);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+    <Reveal
+      y={30}
       className="group flex flex-col p-8 md:p-12 rounded-[3rem] border border-white/5 bg-neutral-900/40 backdrop-blur-md relative overflow-hidden"
     >
       {/* Background Radial Glow */}
@@ -478,7 +477,7 @@ const AppCard = ({ app }: { app: (typeof mobileApps)[0] }) => {
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </Reveal>
   );
 };
 
@@ -524,18 +523,15 @@ export default function VedrastoresCaseStudy() {
 
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-12 md:gap-20 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="flex flex-col relative"
-            >
+            {/* The hero enters on CSS (TitleLine, .hero-in), so it is in the
+                HTML and paints before React does, as on the other pages. */}
+            <div className="flex flex-col relative">
               {/* Project Number */}
               <span className="absolute -top-12 -left-4 text-[10rem] font-black text-white/[0.03] select-none pointer-events-none">
                 01
               </span>
 
-              <div className="flex items-center gap-4 mb-8">
+              <div className="hero-in flex items-center gap-4 mb-8">
                 <div className="h-px w-8 bg-emerald-500" />
                 <span className="text-emerald-500 font-mono text-[10px] uppercase tracking-[0.4em] font-bold">
                   Case study · Built at Gravitones
@@ -543,23 +539,26 @@ export default function VedrastoresCaseStudy() {
               </div>
 
               <h1 className="text-7xl md:text-8xl lg:text-[11rem] font-black tracking-tighter leading-[0.75] mb-10">
-                <span className="bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/40">
-                  VEDRA
-                </span>
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-br from-neutral-500 via-neutral-600 to-neutral-800">
-                  STORES.
-                </span>
+                <TitleLine delay={120}>
+                  <span className="bg-clip-text text-transparent bg-gradient-to-br from-white via-white to-white/40">
+                    VEDRA
+                  </span>
+                </TitleLine>{" "}
+                <TitleLine delay={260}>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-br from-neutral-500 via-neutral-600 to-neutral-800">
+                    STORES.
+                  </span>
+                </TitleLine>
               </h1>
 
-              <p className="max-w-xl text-xl md:text-2xl font-light text-neutral-400 leading-relaxed mb-12 border-l-2 border-emerald-500/30 pl-8">
+              <p style={enterDelay(420)} className="hero-in max-w-xl text-xl md:text-2xl font-light text-neutral-400 leading-relaxed mb-12 border-l-2 border-emerald-500/30 pl-8">
                 A comprehensive e-commerce infrastructure developed for the
                 Kenya market. Built at Gravitones as the sole developer, from scratch in 4 months,
                 featuring a highly-optimized ecosystem of 4 web platforms and 2
                 mobile applications.
               </p>
 
-              <div className="flex flex-wrap gap-3">
+              <div style={enterDelay(540)} className="hero-in flex flex-wrap gap-3">
                 {[
                   "React Native",
                   "Expo",
@@ -576,15 +575,10 @@ export default function VedrastoresCaseStudy() {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Bento Style Showcase Grid - Design Overhaul */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="grid grid-cols-2 gap-3 md:gap-4 w-full"
-            >
+            <div style={enterDelay(300)} className="rise-in grid grid-cols-2 gap-3 md:gap-4 w-full">
               {/* Main Banner - Glassmorphism & High-End Effects */}
               <div className="col-span-2 relative aspect-[16/9] md:aspect-[21/9] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden border border-white/20 shadow-[0_0_50px_rgba(0,0,0,0.5)] bg-neutral-900 group/hero">
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
@@ -652,7 +646,7 @@ export default function VedrastoresCaseStudy() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -662,28 +656,31 @@ export default function VedrastoresCaseStudy() {
       <section aria-labelledby="results-heading" className="px-6 py-32 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <h2 id="results-heading" className="sr-only">Results</h2>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 lg:grid-cols-4">
-            {RESULTS.map((r, i) => (
-              <motion.div
+          <Reveal
+            as="dl"
+            items
+            stagger={0.08}
+            y={20}
+            duration={0.6}
+            className="grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] border border-white/10 bg-white/10 lg:grid-cols-4"
+          >
+            {RESULTS.map((r) => (
+              <div
                 key={r.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
                 className="bg-black p-6 md:p-8"
               >
                 <dt className="sr-only">{r.label}</dt>
                 <dd className="text-4xl md:text-5xl font-black tracking-tighter text-emerald-400">{r.value}</dd>
                 <dd className="mt-3 text-sm leading-snug text-neutral-400">{r.label}</dd>
-              </motion.div>
+              </div>
             ))}
-          </dl>
+          </Reveal>
 
           <div className="mt-24 grid gap-16 lg:grid-cols-2">
             <div>
               <span className="text-emerald-500 font-mono text-xs uppercase tracking-widest">The challenge</span>
-              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">What the client needed.</h2>
-              <p className="mt-6 text-lg font-light leading-relaxed text-neutral-300">{CHALLENGE}</p>
+              <RevealHeading className="mt-4 text-4xl md:text-5xl font-bold tracking-tight" lines={[{ text: "What the client needed." }]} />
+              <Reveal as="p" className="mt-6 text-lg font-light leading-relaxed text-neutral-300">{CHALLENGE}</Reveal>
               <p className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm text-neutral-200">
                 <span className="mb-1 block font-mono text-[10px] uppercase tracking-widest text-neutral-500">My role</span>
                 Sole developer at Gravitones — architecture, backend, web, mobile and deployment.
@@ -691,15 +688,11 @@ export default function VedrastoresCaseStudy() {
             </div>
             <div>
               <span className="text-emerald-500 font-mono text-xs uppercase tracking-widest">Key engineering decisions</span>
-              <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-tight">The hard problems.</h2>
-              <ol className="mt-6 space-y-4">
+              <RevealHeading className="mt-4 text-4xl md:text-5xl font-bold tracking-tight" lines={[{ text: "The hard problems." }]} />
+              <Reveal as="ol" items stagger={0.08} duration={0.6} className="mt-6 space-y-4">
                 {DECISIONS.map((d, i) => (
-                  <motion.li
+                  <li
                     key={d.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10%" }}
-                    transition={{ duration: 0.6, delay: i * 0.08 }}
                     className="rounded-2xl border border-white/10 bg-neutral-900/40 p-6"
                   >
                     <div className="flex items-baseline gap-3">
@@ -720,9 +713,9 @@ export default function VedrastoresCaseStudy() {
                         <dd className="mt-1 text-white">{d.outcome}</dd>
                       </div>
                     </dl>
-                  </motion.li>
+                  </li>
                 ))}
-              </ol>
+              </Reveal>
             </div>
           </div>
         </div>
@@ -735,11 +728,10 @@ export default function VedrastoresCaseStudy() {
             <span className="text-blue-500 font-mono text-xs uppercase tracking-widest mb-4">
               Web Infrastructure
             </span>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-              Interconnected
-              <br />
-              Web Platforms.
-            </h2>
+            <RevealHeading
+              className="text-4xl md:text-6xl font-bold tracking-tight"
+              lines={[{ text: "Interconnected" }, { text: "Web Platforms." }]}
+            />
           </div>
 
           <div className="grid grid-cols-1 gap-32">
@@ -757,9 +749,7 @@ export default function VedrastoresCaseStudy() {
             <span className="text-emerald-500 font-mono text-xs uppercase tracking-widest mb-4">
               Mobile Experience
             </span>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
-              Cross-Platform Native Apps.
-            </h2>
+            <RevealHeading className="text-4xl md:text-6xl font-bold tracking-tight" lines={[{ text: "Cross-Platform Native Apps." }]} />
           </div>
 
           <div className="grid grid-cols-1 gap-12">
@@ -772,26 +762,38 @@ export default function VedrastoresCaseStudy() {
       {/* Footer CTA */}
       <section className="py-40 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 italic text-neutral-800">
-            Need someone <span className="text-white">who ships like this?</span>
-          </h2>
-          <a
-            href="/contact"
-            className="inline-flex items-center justify-center px-10 py-5 bg-white text-black text-sm font-bold uppercase tracking-widest hover:bg-emerald-500 transition-colors"
-          >
-            Hire me
-          </a>
-          {/* Credit and ownership — same wording as the studio site's case studies. */}
-          <p className="mx-auto mt-16 max-w-2xl text-sm leading-relaxed text-neutral-500">
-            Built at{" "}
-            <a href={WORKS_FOR.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              {WORKS_FOR.name}
+          <RevealHeading
+            className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 italic"
+            lines={[
+              {
+                text: (
+                  <>
+                    Need someone <span className="text-white">who ships like this?</span>
+                  </>
+                ),
+                className: "text-neutral-800",
+              },
+            ]}
+          />
+          <Reveal items stagger={0.1}>
+            <a
+              href="/contact"
+              className="inline-flex items-center justify-center px-10 py-5 bg-white text-black text-sm font-bold uppercase tracking-widest hover:bg-emerald-500 transition-colors"
+            >
+              Hire me
             </a>
-            , my employer. Vedrastores and {WORKS_FOR.name} own the product, its source code, designs,
-            name and logo; this page describes my own role. Screens showing customer data or business
-            figures are blurred or left out. Own something shown here and want it changed or removed?
-            Email <a href={`mailto:${AUTHOR.email}`} className="underline hover:text-white">{AUTHOR.email}</a>.
-          </p>
+            {/* Credit and ownership — same wording as the studio site's case studies. */}
+            <p className="mx-auto mt-16 max-w-2xl text-sm leading-relaxed text-neutral-500">
+              Built at{" "}
+              <a href={WORKS_FOR.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+                {WORKS_FOR.name}
+              </a>
+              , my employer. Vedrastores and {WORKS_FOR.name} own the product, its source code, designs,
+              name and logo; this page describes my own role. Screens showing customer data or business
+              figures are blurred or left out. Own something shown here and want it changed or removed?
+              Email <a href={`mailto:${AUTHOR.email}`} className="underline hover:text-white">{AUTHOR.email}</a>.
+            </p>
+          </Reveal>
         </div>
       </section>
 

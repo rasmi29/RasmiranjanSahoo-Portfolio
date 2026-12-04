@@ -1,21 +1,16 @@
 "use client";
 
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import localFont from "next/font/local";
 import GrainOverlay from "@/components/ui/GrainOverlay";
-import Marquee from "@/components/ui/Marquee";
+import ScrollVelocity from "@/components/bits/ScrollVelocity";
+import TextPressure from "@/components/bits/TextPressure";
+import Reveal from "@/components/ui/Reveal";
+import { scrollToTarget } from "@/lib/smoothScroll";
 import { AUTHOR, AVAILABILITY, PROFILES, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
-import { EASE } from "@/lib/motion";
 
 /* Real pages only. The old list linked to /#works-style fragments, which
    Google collapses into the homepage, so they never counted as site structure.
@@ -41,6 +36,21 @@ const socialLinks = [
   { name: "Resume", href: RESUME.page, external: false, me: false },
 ];
 
+/*
+ * Mona Sans with its width axis, for the signature only: the site-wide copy
+ * leaves the width axis out because it more than doubles the file. This one
+ * holds just the nine capitals of the name (4.8 KB), so it is not preloaded.
+ */
+const pressureFont = localFont({
+  src: "../app/fonts/mona-sans-pressure.woff2",
+  weight: "200 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["sans-serif"],
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+});
+
 /** What gets built — every item is backed by a project on this site. */
 const SERVICES = [
   "Websites",
@@ -52,11 +62,6 @@ const SERVICES = [
   "Admin Dashboards",
   "Payment Integrations",
 ];
-
-const column = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE.out } },
-} as const;
 
 const BackToTop = () => {
   const [show, setShow] = useState(false);
@@ -80,7 +85,7 @@ const BackToTop = () => {
     <AnimatePresence>
       {show && (
         <motion.button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => scrollToTarget(0)}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
@@ -181,38 +186,38 @@ function SpinBadge() {
   );
 }
 
-/**
- * The closing signature: the name as an outline that fills with colour, left
- * to right, as you scroll the last stretch of the page.
- */
-function NameFill() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const clip = useTransform(scrollYProgress, [0.15, 0.95], ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"]);
-
-  const lines = ["RASMIRANJAN", "SAHOO"];
+/** One row of the band: services with a star after each, every other one outlined. */
+function ServicesRow({ items, offset = 0 }: { items: string[]; offset?: number }) {
   return (
-    // Bottom padding: at leading-[0.82] the glyphs hang below the line box,
-    // and overflow-hidden was clipping the foot of "SAHOO".
-    <div ref={ref} aria-hidden="true" className="relative select-none overflow-hidden px-4 pt-10 pb-[3vw] md:pt-16">
-      <div className="relative mx-auto w-fit text-center text-[12.5vw] font-black leading-[0.82] tracking-tighter">
-        {lines.map((l) => (
-          <span key={l} className="footer-outline block whitespace-nowrap">
-            {l}
+    <span className="flex items-center gap-8 pr-8 md:gap-12 md:pr-12">
+      {items.map((s, i) => (
+        <span key={s} className="flex items-center gap-8 md:gap-12">
+          <span className={(i + offset) % 2 ? "footer-outline" : "text-white"}>{s}</span>
+          <span aria-hidden="true" className="text-2xl text-emerald-400 md:text-4xl">
+            ✦
           </span>
-        ))}
-        <motion.div style={{ clipPath: reduce ? "none" : clip }} className="absolute inset-0">
-          {lines.map((l) => (
-            <span
-              key={l}
-              className="block whitespace-nowrap bg-gradient-to-r from-emerald-300 via-white to-emerald-400 bg-clip-text text-transparent"
-            >
-              {l}
-            </span>
-          ))}
-        </motion.div>
-      </div>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * The closing signature: the name in React Bits' Text Pressure. Letters near
+ * the cursor swell heavier, wider and green; with no cursor on it, a slow
+ * wave of weight runs along the name instead.
+ */
+function NameSignature() {
+  return (
+    <div className="relative z-10 mx-auto max-w-7xl overflow-x-clip px-6 pt-12 pb-8 md:pt-20 md:pb-12">
+      <TextPressure
+        lines={["RASMIRANJAN", "SAHOO"]}
+        fontFamily={pressureFont.style.fontFamily}
+        textColor="#d4d4d4"
+        pressureColor="#34d399"
+        wdth={[75, 100]}
+        className="text-[12vw]"
+      />
     </div>
   );
 }
@@ -275,35 +280,29 @@ export default function Footer() {
         className="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[1000px] -translate-x-1/2 rounded-full bg-emerald-500/[0.08] blur-[120px]"
       />
 
-      {/* What I build, drifting past. */}
+      {/* What I build, in two rows (React Bits' Scroll Velocity) that run
+          faster and lean as you scroll, and turn round when you scroll up. */}
       <div className="relative z-10 border-b border-white/10 py-7 md:py-10">
-        <Marquee seconds={36} itemClassName="gap-8 pr-8 md:gap-12 md:pr-12">
-          {SERVICES.map((s, i) => (
-            <span key={s} className="flex items-center gap-8 md:gap-12">
-              <span
-                className={`whitespace-nowrap text-4xl font-bold tracking-tighter md:text-6xl ${
-                  i % 2 ? "footer-outline" : "text-white"
-                }`}
-              >
-                {s}
-              </span>
-              <span aria-hidden="true" className="text-2xl text-emerald-400 md:text-4xl">
-                ✦
-              </span>
-            </span>
-          ))}
-        </Marquee>
+        <ScrollVelocity
+          texts={[<ServicesRow key="a" items={SERVICES.slice(0, 4)} />, <ServicesRow key="b" items={SERVICES.slice(4)} offset={1} />]}
+          velocity={40}
+          numCopies={4}
+          skewWithVelocity={8}
+          fadeEdges
+          rowClassName="space-y-3 md:space-y-5"
+          scrollerClassName="text-4xl font-bold leading-tight tracking-tighter md:text-6xl"
+        />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 md:pt-24">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10%" }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+        <Reveal
+          items
+          stagger={0.12}
+          y={28}
+          duration={0.8}
           className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12 md:gap-10"
         >
-          <motion.div variants={column} className="col-span-2 md:col-span-5">
+          <div className="col-span-2 md:col-span-5">
             <p className="max-w-sm text-xl font-light leading-relaxed text-neutral-200 md:text-2xl">
               Full-stack and React Native developer: marketplaces, booking and delivery platforms,
               mobile apps and business software.
@@ -322,9 +321,9 @@ export default function Footer() {
                 Bhubaneswar · <LocalTime />
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="md:col-span-3">
+          <div className="md:col-span-3">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-neutral-500">/ Navigation</h2>
             <ul>
               {FOOTER_NAV.map((link) => (
@@ -338,9 +337,9 @@ export default function Footer() {
                 </FooterLink>
               </li>
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="md:col-span-2">
+          <div className="md:col-span-2">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-neutral-500">/ Elsewhere</h2>
             <ul>
               {socialLinks.map((link) => (
@@ -358,15 +357,15 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="col-span-2 flex justify-center md:col-span-2 md:justify-end">
+          <div className="col-span-2 flex justify-center md:col-span-2 md:justify-end">
             <SpinBadge />
-          </motion.div>
-        </motion.div>
+          </div>
+        </Reveal>
       </div>
 
-      <NameFill />
+      <NameSignature />
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-8 font-mono text-[11px] uppercase tracking-widest text-neutral-500 md:flex-row">
         <p>© {year} Rasmiranjan Sahoo. All rights reserved.</p>

@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
+import { useRef } from "react";
 import { projectHref, projects } from "@/lib/projects";
+import { useLazyGsap } from "@/lib/useLazyGsap";
 
 /**
  * The work, on the first screen: every project's cover on a ribbon that
@@ -17,17 +18,33 @@ import { projectHref, projects } from "@/lib/projects";
  * flat, and can be scrolled sideways by hand.
  */
 export default function ProjectReel() {
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const velocity = useVelocity(scrollY);
-  const skew = useSpring(useTransform(velocity, [-2500, 0, 2500], [5, 0, -5]), {
-    stiffness: 260,
-    damping: 40,
+  /*
+   * The lean: scroll speed (ScrollTrigger's velocity, px/s) sets a skew of up
+   * to 5deg, which eases back to flat when the scroll slows. A faster scroll
+   * restarts the ease from the new angle; a slower one leaves it running.
+   */
+  const tiltRef = useRef<HTMLDivElement>(null);
+  useLazyGsap(tiltRef, ({ gsap, ScrollTrigger }, tilt) => {
+    const lean = { skew: 0 };
+    const setSkew = gsap.quickSetter(tilt, "skewX", "deg");
+    const clamp = gsap.utils.clamp(-5, 5);
+    ScrollTrigger.create({
+      trigger: tilt,
+      start: "top bottom",
+      end: "bottom top",
+      onUpdate: (self) => {
+        const skew = clamp(self.getVelocity() / -500);
+        if (Math.abs(skew) <= Math.abs(lean.skew)) return;
+        lean.skew = skew;
+        gsap.to(lean, { skew: 0, duration: 0.8, ease: "power3.out", overwrite: true, onUpdate: () => setSkew(lean.skew) });
+      },
+    });
+    return () => gsap.set(tilt, { clearProps: "transform" });
   });
 
   return (
     <div className="reel relative w-full" aria-label="Selected projects">
-      <motion.div style={reduce ? undefined : { skewX: skew }} className="reel-tilt">
+      <div ref={tiltRef} className="reel-tilt">
         {/* Spacing sits on each item, not as a gap, so one copy is exactly half
             the track and the -50% loop has no seam. */}
         <ul className="reel-track flex w-max pb-8 pt-3">
@@ -66,7 +83,7 @@ export default function ProjectReel() {
             }),
           )}
         </ul>
-      </motion.div>
+      </div>
 
       <style jsx global>{`
         .reel {

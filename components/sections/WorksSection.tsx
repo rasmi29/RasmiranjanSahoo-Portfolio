@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
+import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
-import { FeaturedProjectCard, ProjectCard } from "@/components/work/ProjectCards";
-import { ledByMe, projects, projectCategories } from "@/lib/projects";
+import { ProjectCard } from "@/components/work/ProjectCards";
+import ProjectStack from "@/components/work/ProjectStack";
+import { ledByMe, projects } from "@/lib/projects";
 import { AUTHOR, STUDIO } from "@/lib/site";
-import { fadeIn, fadeUp } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
 
 const atGravitones = projects.filter((p) => p.engagement === "Gravitones");
 const ledAtGravitones = atGravitones.filter(ledByMe).length;
@@ -18,100 +19,62 @@ const frontendAtGravitones = atGravitones.length - ledAtGravitones;
 const freelance = projects.filter((p) => p.engagement === "Freelance").length;
 const personal = projects.filter((p) => p.engagement === "Personal").length;
 
-export default function WorksSection() {
-  const [activeFilter, setActiveFilter] = useState("All");
+/*
+ * The platforms you led pile up as big cards; everything else sits below.
+ * The old category filter is gone: nine projects in six categories left most
+ * filters showing one or two cards. /works still lists every project.
+ */
+const stacked = projects.filter(ledByMe);
+const more = projects.filter((p) => !ledByMe(p));
 
-  const filtered = useMemo(
-    () => (activeFilter === "All" ? projects : projects.filter((p) => p.type === activeFilter)),
-    [activeFilter],
-  );
-  // "All" leads with the flagship; a filtered view is a plain grid.
-  const [lead, rest] = activeFilter === "All" ? [filtered[0], filtered.slice(1)] : [undefined, filtered];
+export default function WorksSection() {
   const rowRef = useRef<HTMLDivElement>(null);
-  const activeCard = useSnapIndex(rowRef, rest.length);
+  const activeCard = useSnapIndex(rowRef, more.length);
 
   return (
-    <section id="works" aria-labelledby="works-heading" className="relative overflow-hidden bg-black py-20 text-white md:py-32">
+    /* A sheet that rides up over the hero (see HeroSection's scroll-out).
+       overflow-clip, not hidden: hidden would make this a scroll container
+       and the stacked cards would never pin. */
+    <section
+      id="works"
+      aria-labelledby="works-heading"
+      className="relative z-10 -mt-10 overflow-clip rounded-t-[2.5rem] border-t border-white/10 bg-black py-20 text-white shadow-[0_-40px_80px_-30px_rgba(0,0,0,0.9)] md:-mt-14 md:rounded-t-[3.5rem] md:py-32"
+    >
       <GrainOverlay />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="mb-10 flex flex-col gap-8 md:mb-16 md:flex-row md:items-end md:justify-between md:gap-10">
-          <div>
-            <motion.span {...fadeIn} className="mb-4 block font-mono text-sm text-emerald-400">
-              01 / PORTFOLIO
-            </motion.span>
-            <RevealHeading
-              id="works-heading"
-              className="text-5xl font-bold tracking-tighter text-white md:text-7xl"
-              lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
-            />
-            <motion.p {...fadeUp} className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
-              {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
-              {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
-              {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
-              {personal === 1 ? "build" : "builds"}. Every card says which.
-            </motion.p>
-          </div>
-
-          {/* Derived from the data, so a filter can never exist without results.
-              Phones: one row to swipe (it was three wrapped rows of chips).
-              The white pill slides between chips instead of blinking. */}
-          <div
-            className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:gap-3 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
-            role="group"
-            aria-label="Filter projects"
-          >
-            {projectCategories.map((cat) => {
-              const active = activeFilter === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => {
-                    setActiveFilter(cat);
-                    rowRef.current?.scrollTo({ left: 0 });
-                  }}
-                  aria-pressed={active}
-                  className={`relative isolate shrink-0 rounded-full border px-5 py-2.5 text-xs uppercase tracking-widest transition-colors duration-300 ${
-                    active
-                      ? "border-white text-black"
-                      : "border-neutral-700 text-neutral-400 hover:border-neutral-500 hover:text-white"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="works-filter-pill"
-                      aria-hidden="true"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                    />
-                  )}
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+        <div className="mb-10 md:mb-16">
+          <Eyebrow>01 / PORTFOLIO</Eyebrow>
+          <RevealHeading
+            id="works-heading"
+            className="text-5xl font-bold tracking-tighter text-white md:text-7xl"
+            lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
+          />
+          <Reveal as="p" className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
+            {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
+            {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
+            {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
+            {personal === 1 ? "build" : "builds"}. Every card says which.
+          </Reveal>
         </div>
 
-        {lead && (
-          <div className="mb-8">
-            <FeaturedProjectCard project={lead} />
-          </div>
-        )}
+        <ProjectStack projects={stacked} />
 
-        {/* Phones: the rest of the work as a row to swipe through (cards peek
-            in from the right); from md up, the grid. */}
-        <motion.div
+        <div className="mt-20 mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 md:mt-32 md:mb-10">
+          <h3 className="text-2xl font-bold tracking-tighter text-white md:text-4xl">More work</h3>
+          <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Frontend, freelance &amp; personal</p>
+        </div>
+        {/* Phones: a row to swipe through (cards peek in from the right);
+            from md up, the grid. */}
+        <div
           ref={rowRef}
-          layout
-          className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+          className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
         >
-          <AnimatePresence mode="popLayout">
-            {rest.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
-        <SwipeDots count={rest.length} active={activeCard} />
+          {more.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
+          ))}
+        </div>
+        <SwipeDots count={more.length} active={activeCard} />
 
         <div className="mt-16 flex flex-col items-center justify-center gap-8 border-t border-white/10 pt-12 sm:flex-row md:mt-24 md:pt-16">
           <Link

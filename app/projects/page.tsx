@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 import { getProject, projectHref } from "@/lib/projects";
 import { SITE_URL } from "@/lib/site";
 import { inventoryTotals, workInventory, type SurfaceStatus } from "@/lib/workInventory";
@@ -76,17 +79,19 @@ export default function ProjectsPage() {
 
         <section className="px-6 pt-40 pb-16">
           <div className="mx-auto max-w-5xl">
-            <span className="mb-4 block font-mono text-sm text-emerald-400">/ FULL LIST</span>
+            <Eyebrow>/ FULL LIST</Eyebrow>
             <h1 className="mb-8 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl">
-              Everything <span className="text-neutral-500">I&apos;ve built.</span>
+              <TitleLine delay={120}>
+                Everything <span className="text-neutral-500">I&apos;ve built.</span>
+              </TitleLine>
             </h1>
-            <p className="max-w-2xl border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-300">
+            <p style={enterDelay(320)} className="hero-in max-w-2xl border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-300">
               One row per app or portal, so one client can add several. Each row shows what state it&apos;s in and,
               where it&apos;s public, a link you can open. Staff panels sit behind a login, and I can walk you through
               them on a call.
             </p>
 
-            <dl className="mt-12 grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
+            <dl style={enterDelay(440)} className="hero-in mt-12 grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-4">
               {TOTALS.map((total) => (
                 <div key={total.label} className="bg-black p-5">
                   <dd className="text-4xl font-bold tracking-tighter">{total.value}</dd>
@@ -98,7 +103,8 @@ export default function ProjectsPage() {
         </section>
 
         <section aria-label="Project list" className="px-6 pb-32">
-          <div className="mx-auto max-w-5xl space-y-14">
+          {/* Each project rises in as it scrolls into view. */}
+          <Reveal items y={32} className="mx-auto max-w-5xl space-y-14">
             {workInventory.map((entry) => {
               const project = entry.projectSlug ? getProject(entry.projectSlug) : undefined;
               return (
@@ -161,7 +167,7 @@ export default function ProjectsPage() {
                 </article>
               );
             })}
-          </div>
+          </Reveal>
         </section>
       </main>
       <Footer />

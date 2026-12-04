@@ -4,6 +4,10 @@ import { FeaturedProjectCard, ProjectCard } from "@/components/work/ProjectCards
 import { projects, projectHref } from "@/lib/projects";
 import { SITE_URL, STUDIO } from "@/lib/site";
 import Footer from "@/components/Footer";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import RevealHeading from "@/components/ui/RevealHeading";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 
 export const metadata: Metadata = {
   title: "Case Studies — Marketplaces, Mobile Apps & Platforms",
@@ -86,22 +90,22 @@ export default function WorksIndexPage() {
 
       <section className="pt-40 pb-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <span className="mb-4 block font-mono text-sm text-emerald-400">
-            / PORTFOLIO
-          </span>
+          <Eyebrow>/ PORTFOLIO</Eyebrow>
           <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-8">
-            Case
-            <br />
-            <span className="text-neutral-500">Studies.</span>
+            <TitleLine delay={120}>Case</TitleLine>{" "}
+            <TitleLine delay={260} className="text-neutral-500">
+              Studies.
+            </TitleLine>
           </h1>
-          <p className="max-w-2xl text-lg md:text-xl font-light text-neutral-300 leading-relaxed border-l-2 border-emerald-500/30 pl-8">
+          <p style={enterDelay(420)} className="hero-in max-w-2xl text-lg md:text-xl font-light text-neutral-300 leading-relaxed border-l-2 border-emerald-500/30 pl-8">
             Production software from the last year — the problem, the
             architecture decisions, and what actually shipped. Each card says
             whether it was built at Gravitones or for my own client.
           </p>
           <Link
             href="/projects"
-            className="mt-8 inline-block font-mono text-sm text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
+            style={enterDelay(520)}
+            className="hero-in mt-8 inline-block font-mono text-sm text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
           >
             See every app and portal, with links →
           </Link>
@@ -110,7 +114,7 @@ export default function WorksIndexPage() {
 
       <section className="pb-40 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8">
+          <div style={enterDelay(620)} className="rise-in mb-8">
             <FeaturedProjectCard project={projects[0]} />
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -121,23 +125,26 @@ export default function WorksIndexPage() {
         </div>
 
         <div className="mx-auto mt-32 max-w-3xl border-t border-white/10 pt-16 text-center">
-          <h2 className="mb-6 text-3xl md:text-5xl font-bold tracking-tighter">
-            Want this on your team?
-          </h2>
-          <p className="mb-10 text-neutral-300">
-            I&apos;m open to full-time roles. Send me the role and I&apos;ll
-            reply within 24 hours. Client projects go through{" "}
-            <a href={STUDIO.contact} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
-              Rathaworks
-            </a>
-            .
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
-          >
-            Get in touch
-          </Link>
+          <RevealHeading
+            className="mb-6 text-3xl md:text-5xl font-bold tracking-tighter"
+            lines={[{ text: "Want this on your team?" }]}
+          />
+          <Reveal items stagger={0.1}>
+            <p className="mb-10 text-neutral-300">
+              I&apos;m open to full-time roles. Send me the role and I&apos;ll
+              reply within 24 hours. Client projects go through{" "}
+              <a href={STUDIO.contact} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
+                Rathaworks
+              </a>
+              .
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
+            >
+              Get in touch
+            </Link>
+          </Reveal>
         </div>
       </section>
     </main>
