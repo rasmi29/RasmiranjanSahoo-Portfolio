@@ -2,14 +2,14 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { LogoLoop } from "@/components/bits/LogoLoop";
-import { fadeUp, stagger } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
+import { useReveal } from "@/lib/useReveal";
 
 /**
  * One bento screen instead of five full-height category slides. Every tool
@@ -109,12 +109,6 @@ const categories: Category[] = [
   },
 ];
 
-/** Chips spring in one after another when their card scrolls into view. */
-const chipPop = {
-  hidden: { opacity: 0, scale: 0.6, y: 14 },
-  visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 420, damping: 22 } },
-} as const;
-
 /** Every tool, for the two logo bands that drift across the top. */
 const allSkills = categories.flatMap((c) => c.skills.map((s) => ({ ...s, color: c.color })));
 const toLogos = (skills: typeof allSkills) => skills.map((s) => ({ node: <TechPill skill={s} />, title: s.name }));
@@ -143,8 +137,7 @@ function TechPill({ skill }: { skill: Skill & { color: string } }) {
 
 function SkillChip({ skill, color }: { skill: Skill; color: string }) {
   return (
-    <motion.li
-      variants={chipPop}
+    <li
       className="group/chip flex items-center gap-2 rounded-xl border border-white/5 bg-neutral-900/50 py-1.5 pl-1.5 pr-3 transition-colors hover:border-white/15 hover:bg-white/[0.04] sm:gap-3 sm:px-3 sm:py-2.5"
     >
       <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-neutral-800 sm:h-8 sm:w-8">
@@ -169,13 +162,15 @@ function SkillChip({ skill, color }: { skill: Skill; color: string }) {
         />
       </span>
       <span className="text-sm font-light text-neutral-300 transition-colors group-hover/chip:text-white">{skill.name}</span>
-    </motion.li>
+    </li>
   );
 }
 
 export default function SkillsSection() {
   const rowRef = useRef<HTMLDivElement>(null);
   const active = useSnapIndex(rowRef, categories.length);
+  // Cards that scroll in together rise one after another.
+  useReveal(rowRef, { items: true, y: 28, duration: 0.7 });
   return (
     <section id="skills" aria-labelledby="skills-heading" className="relative overflow-hidden bg-black py-20 text-white md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
@@ -199,10 +194,10 @@ export default function SkillsSection() {
               ]}
             />
           </div>
-          <motion.p {...fadeUp} className="max-w-md text-lg font-light leading-relaxed text-neutral-400">
+          <Reveal as="p" className="max-w-md text-lg font-light leading-relaxed text-neutral-400">
             Mainstream, well-supported tools, so any competent developer can pick a project up after me.
             Each one is in production somewhere on this page — except the LLM APIs, which I&apos;m still learning.
-          </motion.p>
+          </Reveal>
         </div>
       </div>
 
@@ -244,12 +239,8 @@ export default function SkillsSection() {
           className="relative -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
         >
           {categories.map((c, i) => (
-            <motion.article
+            <article
               key={c.id}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
               className={`w-[85%] shrink-0 snap-start transition-[scale,filter] duration-500 ease-out md:w-auto ${
                 i === active ? "" : "max-md:scale-[0.93] max-md:brightness-[0.55]"
               } ${c.span}`}
@@ -278,17 +269,24 @@ export default function SkillsSection() {
                   </span>
                 </div>
                 <p className="mt-2 text-sm text-neutral-400">{c.usedIn}</p>
-                <motion.ul
-                  {...stagger(0.05)}
+                {/* Chips pop in one after another as their card comes in. */}
+                <Reveal
+                  as="ul"
+                  items
+                  stagger={0.05}
+                  y={14}
+                  scale={0.6}
+                  ease="back.out(2)"
+                  duration={0.5}
                   className={`mt-5 flex flex-wrap gap-2 sm:mt-6 sm:grid sm:gap-2.5 ${c.span ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"}`}
                 >
                   {c.skills.map((s) => (
                     <SkillChip key={s.name} skill={s} color={c.color} />
                   ))}
-                </motion.ul>
+                </Reveal>
               </div>
               </SpotlightCard>
-            </motion.article>
+            </article>
           ))}
         </div>
         <SwipeDots count={categories.length} active={active} />

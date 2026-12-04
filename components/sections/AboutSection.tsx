@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, memo } from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
@@ -13,8 +12,8 @@ import ResumeLink from "@/components/resume/ResumeLink";
 import EducationScores from "@/components/ui/EducationScores";
 import ProfileCard from "@/components/bits/ProfileCard";
 import { useLazyGsap } from "@/lib/useLazyGsap";
+import { useReveal } from "@/lib/useReveal";
 import { AVAILABILITY, PORTRAIT, STATS, STUDIO } from "@/lib/site";
-import { fadeUp } from "@/lib/motion";
 
 /* Each project name links to its own page: descriptive internal anchors are
    how Google learns what /works/bookiee etc. are about. */
@@ -73,8 +72,8 @@ const stats = [
 ];
 
 const ExperienceCard = memo(({ data }: { data: (typeof experiences)[0] }) => (
-  <motion.div
-    {...fadeUp}
+  <div
+    data-experience=""
     className="group relative border-l border-white/10 pl-6 md:pl-12 py-6 md:py-8 transition-colors hover:border-emerald-500/50"
   >
     {/* Lit by default (no JS, reduced motion). The timeline's scroll
@@ -113,7 +112,7 @@ const ExperienceCard = memo(({ data }: { data: (typeof experiences)[0] }) => (
         </span>
       ))}
     </div>
-  </motion.div>
+  </div>
 ));
 ExperienceCard.displayName = "ExperienceCard";
 
@@ -137,6 +136,8 @@ export default function AboutSection() {
         .fromTo(dot, { scale: 1 }, { scale: 1.7, duration: 0.02, yoyo: true, repeat: 1 }, at);
     });
   });
+  // Each role fades up as it scrolls in, ahead of the line reaching its dot.
+  useReveal(timelineRef, { items: "[data-experience]" });
 
   return (
     /* overflow-clip, not hidden: hidden made the section a scroll container,

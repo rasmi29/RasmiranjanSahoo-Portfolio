@@ -7,10 +7,10 @@ import localFont from "next/font/local";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ScrollVelocity from "@/components/bits/ScrollVelocity";
 import TextPressure from "@/components/bits/TextPressure";
+import Reveal from "@/components/ui/Reveal";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { AUTHOR, AVAILABILITY, PROFILES, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
-import { EASE } from "@/lib/motion";
 
 /* Real pages only. The old list linked to /#works-style fragments, which
    Google collapses into the homepage, so they never counted as site structure.
@@ -62,11 +62,6 @@ const SERVICES = [
   "Admin Dashboards",
   "Payment Integrations",
 ];
-
-const column = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE.out } },
-} as const;
 
 const BackToTop = () => {
   const [show, setShow] = useState(false);
@@ -300,14 +295,14 @@ export default function Footer() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 md:pt-24">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10%" }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+        <Reveal
+          items
+          stagger={0.12}
+          y={28}
+          duration={0.8}
           className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12 md:gap-10"
         >
-          <motion.div variants={column} className="col-span-2 md:col-span-5">
+          <div className="col-span-2 md:col-span-5">
             <p className="max-w-sm text-xl font-light leading-relaxed text-neutral-200 md:text-2xl">
               Full-stack and React Native developer: marketplaces, booking and delivery platforms,
               mobile apps and business software.
@@ -326,9 +321,9 @@ export default function Footer() {
                 Bhubaneswar · <LocalTime />
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="md:col-span-3">
+          <div className="md:col-span-3">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-neutral-500">/ Navigation</h2>
             <ul>
               {FOOTER_NAV.map((link) => (
@@ -342,9 +337,9 @@ export default function Footer() {
                 </FooterLink>
               </li>
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="md:col-span-2">
+          <div className="md:col-span-2">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-neutral-500">/ Elsewhere</h2>
             <ul>
               {socialLinks.map((link) => (
@@ -362,12 +357,12 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          <motion.div variants={column} className="col-span-2 flex justify-center md:col-span-2 md:justify-end">
+          <div className="col-span-2 flex justify-center md:col-span-2 md:justify-end">
             <SpinBadge />
-          </motion.div>
-        </motion.div>
+          </div>
+        </Reveal>
       </div>
 
       <NameSignature />

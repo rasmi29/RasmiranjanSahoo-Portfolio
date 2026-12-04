@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { EDUCATION } from "@/lib/site";
-import { DUR, EASE } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
 
 type Education = (typeof EDUCATION)[number];
 
@@ -27,32 +28,26 @@ export default function EducationScores({ headingLevel = "h3" }: { headingLevel?
         <span aria-hidden="true" className="h-px w-8 bg-emerald-500/60" />
         {LOWEST}%+ at every stage
       </p>
-      <ol className="grid gap-3 @xl:grid-cols-3 @xl:gap-4">
-        {EDUCATION.map((e, i) => (
-          <ScoreCard key={e.degree} data={e} index={i} headingLevel={headingLevel} />
+      <Reveal as="ol" items stagger={0.12} className="grid gap-3 @xl:grid-cols-3 @xl:gap-4">
+        {EDUCATION.map((e) => (
+          <ScoreCard key={e.degree} data={e} headingLevel={headingLevel} />
         ))}
-      </ol>
+      </Reveal>
     </div>
   );
 }
 
 function ScoreCard({
   data,
-  index,
   headingLevel: Heading,
 }: {
   data: Education;
-  index: number;
   headingLevel: "h3" | "h4";
 }) {
   const top = data.score === HIGHEST;
 
   return (
-    <motion.li
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: DUR.slow, ease: EASE.out, delay: index * 0.12 }}
+    <li
       className={`group relative grid grid-cols-[auto_1fr] content-start gap-x-5 overflow-hidden border bg-white/[0.03] p-4 transition-colors duration-500 hover:border-emerald-500/50 @xl:grid-cols-1 @xl:p-5 @3xl:p-6 ${
         top ? "border-emerald-500/30" : "border-white/10"
       }`}
@@ -88,7 +83,7 @@ function ScoreCard({
           {top && <> · {data.period}</>}
         </p>
       </div>
-    </motion.li>
+    </li>
   );
 }
 

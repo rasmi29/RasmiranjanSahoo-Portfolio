@@ -8,8 +8,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import ContactForm from "@/components/sections/ContactForm";
 import { AUTHOR, AVAILABILITY, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
-import { fadeUp } from "@/lib/motion";
-import { motion } from "framer-motion";
+import Reveal from "@/components/ui/Reveal";
 
 const DotGrid = dynamic(() => import("@/components/bits/DotGrid"), { ssr: false });
 
@@ -152,14 +151,13 @@ const IndiaClock = () => {
  * truncate instead of overlapping, with the arrow pinned as a shrink-0 sibling.
  */
 const ContactItem = ({ item }: { item: (typeof contactLinks)[0] }) => (
-  <motion.a
+  <a
     href={item.href}
     // mailto: no longer opens a blank orphan tab.
     {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     {...(item.resume
       ? { onClick: (e: React.MouseEvent) => openResume(e), onPointerEnter: preloadResume, onFocus: preloadResume }
       : {})}
-    {...fadeUp}
     // The résumé row already counts as resume_open (see openResume).
     {...(item.resume ? {} : { "data-track": "contact_link", "data-track-label": item.label })}
     className="group flex items-center gap-4 border-t border-white/10 px-2 py-5 transition-colors hover:bg-white/5 sm:gap-6 sm:px-4"
@@ -188,7 +186,7 @@ const ContactItem = ({ item }: { item: (typeof contactLinks)[0] }) => (
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
       </svg>
     </span>
-  </motion.a>
+  </a>
 );
 
 /**
@@ -240,11 +238,11 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
 
           <div className="lg:col-span-5">
             <h3 className="mb-8 font-mono text-sm text-emerald-400">/ ELSEWHERE</h3>
-            <div className="flex flex-col border-b border-white/10">
+            <Reveal items className="flex flex-col border-b border-white/10">
               {contactLinks.map((link) => (
                 <ContactItem key={link.id} item={link} />
               ))}
-            </div>
+            </Reveal>
             <p className="mt-8 text-sm leading-relaxed text-neutral-400">
               Have a client project instead? Those run through my studio,{" "}
               <a href={STUDIO.contact} className="text-neutral-200 underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">

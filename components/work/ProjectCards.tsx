@@ -3,9 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { projectHref, type Project } from "@/lib/projects";
-import { DUR, EASE } from "@/lib/motion";
+import { DUR } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 
 const ENGAGEMENT: Record<Project["engagement"], string> = {
@@ -98,12 +98,7 @@ function Outcomes({ project, count, phoneCount = count }: { project: Project; co
 /** The lead project: wide, image-first. */
 export function FeaturedProjectCard({ project }: { project: Project }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: DUR.hero, ease: EASE.out }}
-    >
+    <Reveal y={32} duration={DUR.hero}>
       <CardLink project={project} className="flex-col lg:min-h-[480px] lg:flex-row">
         <div className="relative h-[260px] overflow-hidden border-b border-white/10 sm:h-[340px] lg:h-auto lg:w-[60%] lg:border-r lg:border-b-0">
           <Image
@@ -124,7 +119,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           <Cta project={project} />
         </div>
       </CardLink>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -171,15 +166,7 @@ export function StackCard({ project, index, total }: { project: Project; index: 
 /** Every other project: compact, stacked. */
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: DUR.slow, ease: EASE.out, delay: (index % 3) * 0.08 }}
-      className="h-full w-[85%] shrink-0 snap-start md:w-auto"
-    >
+    <Reveal y={32} delay={(index % 3) * 0.08} className="h-full w-[85%] shrink-0 snap-start md:w-auto">
       <CardLink project={project} className="h-full flex-col">
         <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-neutral-950">
           <Image
@@ -202,6 +189,6 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
           </div>
         </div>
       </CardLink>
-    </motion.div>
+    </Reveal>
   );
 }

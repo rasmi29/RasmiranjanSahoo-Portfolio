@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { useLazyGsap } from "@/lib/useLazyGsap";
+import { enterDelay } from "@/components/ui/TitleLine";
 
 type Line = {
   text: React.ReactNode;
@@ -120,18 +121,27 @@ export default function RevealHeading({
     return restore;
   });
 
+  // The lines are blocks: the space between them keeps the heading's text
+  // (and the aria-label above) from running "Engineer.Problem Solver."
+  // together. As the page's h1 the heading is on screen from the start, so
+  // the split above never runs; the lines rise with the CSS title entrance
+  // (.title-line in globals.css) instead.
   return (
     <Tag ref={ref} id={id} className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-          <span
-            data-line=""
-            data-glyph={line.glyphClassName}
-            className={`block ${line.className ?? ""} ${line.glyphClassName ?? ""}`}
-          >
-            {line.text}
+        <React.Fragment key={i}>
+          {i > 0 && " "}
+          <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+            <span
+              data-line=""
+              data-glyph={line.glyphClassName}
+              className={`block ${as === "h1" ? "title-line" : ""} ${line.className ?? ""} ${line.glyphClassName ?? ""}`}
+              style={as === "h1" ? enterDelay(120 + i * 140) : undefined}
+            >
+              {line.text}
+            </span>
           </span>
-        </span>
+        </React.Fragment>
       ))}
     </Tag>
   );

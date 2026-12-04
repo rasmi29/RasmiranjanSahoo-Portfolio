@@ -2,12 +2,11 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import GlareHover from "@/components/bits/GlareHover";
 import Eyebrow from "@/components/ui/Eyebrow";
-import { fadeUp, stagger, staggerChild } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
 
 const certificates = [
   {
@@ -71,14 +70,14 @@ export default function CertificatesParallax() {
               ]}
             />
           </div>
-          <motion.p {...fadeUp} className="max-w-sm text-base font-light text-neutral-400 md:text-lg">
+          <Reveal as="p" className="max-w-sm text-base font-light text-neutral-400 md:text-lg">
             Courses completed alongside client work. Each one can be checked with its issuer.
-          </motion.p>
+          </Reveal>
         </div>
 
-        <motion.ul {...stagger(0.08)} className="grid gap-4 md:grid-cols-3">
+        <Reveal as="ul" items className="grid gap-4 md:grid-cols-3">
           {certificates.map((c, i) => (
-            <motion.li key={c.id} variants={staggerChild}>
+            <li key={c.id}>
               <GlareHover
                 glareOpacity={0.3}
                 glareAngle={-30}
@@ -119,9 +118,9 @@ export default function CertificatesParallax() {
                   </span>
                 </a>
               </GlareHover>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </Reveal>
       </div>
     </section>
   );

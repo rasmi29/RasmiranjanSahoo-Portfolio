@@ -15,6 +15,10 @@ import { shareImage } from "@/lib/shareImage";
 import { AUTHOR, RESUME, SITE_URL, STUDIO } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import RevealHeading from "@/components/ui/RevealHeading";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 
 /*
  * One page per project that has no hand-built case study here.
@@ -166,8 +170,10 @@ export default async function ProjectPage({ params }: Props) {
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(16,185,129,0.12),transparent)]"
         />
+        {/* The title block enters on CSS as the page loads (see TitleLine);
+            everything below it rises in as it scrolls into view (Reveal). */}
         <div className="relative mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hero-in flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-300">
               {project.year}
             </span>
@@ -181,12 +187,14 @@ export default async function ProjectPage({ params }: Props) {
               </span>
             )}
           </div>
-          <h1 className="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter md:text-8xl">{project.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-neutral-300 md:text-xl">
+          <h1 className="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter md:text-8xl">
+            <TitleLine delay={120}>{project.title}</TitleLine>
+          </h1>
+          <p style={enterDelay(320)} className="hero-in mt-6 max-w-3xl text-lg font-light leading-relaxed text-neutral-300 md:text-xl">
             {project.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div style={enterDelay(440)} className="hero-in mt-8 flex flex-wrap items-center gap-4">
             {project.links.caseStudy && (
               <a
                 href={project.links.caseStudy}
@@ -240,7 +248,7 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-8 lg:grid-cols-3 lg:gap-x-8">
+          <dl style={enterDelay(540)} className="hero-in mt-12 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-8 lg:grid-cols-3 lg:gap-x-8">
             {facts.map((f) => (
               <div key={f.term} className={f.wide ? "col-span-2 lg:col-span-1" : undefined}>
                 <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{f.term}</dt>
@@ -253,7 +261,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* ---------- Cover ---------- */}
       <div className="mx-auto max-w-6xl px-6">
-        <figure className="m-0">
+        <figure style={enterDelay(620)} className="rise-in m-0">
           <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
             <Image
               src={project.cover.src}
@@ -275,50 +283,53 @@ export default async function ProjectPage({ params }: Props) {
       {/* ---------- Overview ---------- */}
       <section aria-labelledby="overview" className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
         <div className="grid gap-6 md:grid-cols-12 md:gap-12">
-          <h2 id="overview" className="text-3xl font-bold leading-tight tracking-tight md:col-span-4 md:text-4xl">
-            Overview
-          </h2>
-          <div className="space-y-5 text-base font-light leading-relaxed text-neutral-300 md:col-span-8 md:text-lg">
+          <RevealHeading
+            id="overview"
+            className="text-3xl font-bold leading-tight tracking-tight md:col-span-4 md:text-4xl"
+            lines={[{ text: "Overview" }]}
+          />
+          <Reveal items className="space-y-5 text-base font-light leading-relaxed text-neutral-300 md:col-span-8 md:text-lg">
             <p>{project.metaDescription}</p>
             <p>
               {AUTHOR.name}&apos;s role: {project.role.charAt(0).toLowerCase() + project.role.slice(1)}.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ---------- Outcomes ---------- */}
       <section aria-labelledby="numbers" className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
-        <h2 id="numbers" className="font-mono text-sm uppercase text-emerald-400">
+        <Eyebrow as="h2" id="numbers" className="font-mono text-sm uppercase text-emerald-400">
           By the numbers
-        </h2>
-        <dl className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+        </Eyebrow>
+        <Reveal as="dl" items className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
           {project.outcomes.map((o) => (
             <div key={o.label} className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6">
               <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{o.label}</dt>
               <dd className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">{o.value}</dd>
             </div>
           ))}
-        </dl>
+        </Reveal>
       </section>
 
       {/* ---------- Stack ---------- */}
       <section aria-labelledby="stack" className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
-        <h2 id="stack" className="font-mono text-sm uppercase text-emerald-400">
+        <Eyebrow as="h2" id="stack" className="font-mono text-sm uppercase text-emerald-400">
           Built with
-        </h2>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        </Eyebrow>
+        {/* The chips pop in one after another, as on the homepage's stack. */}
+        <Reveal as="ul" items stagger={0.04} y={14} scale={0.6} ease="back.out(2)" duration={0.5} className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((t) => (
             <li key={t} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-neutral-200">
               {t}
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       {/* ---------- Writing + full write-up ---------- */}
       {(article || project.links.caseStudy) && (
-        <section className="mx-auto grid max-w-6xl gap-5 px-6 pt-16 md:grid-cols-2 md:pt-24">
+        <Reveal as="section" items className="mx-auto grid max-w-6xl gap-5 px-6 pt-16 md:grid-cols-2 md:pt-24">
           {project.links.caseStudy && (
             <a
               href={project.links.caseStudy}
@@ -351,15 +362,15 @@ export default async function ProjectPage({ params }: Props) {
               </span>
             </a>
           )}
-        </section>
+        </Reveal>
       )}
 
       {/* ---------- More work ---------- */}
       <section aria-labelledby="more" className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
-        <h2 id="more" className="font-mono text-sm uppercase text-emerald-400">
-          More work by {AUTHOR.name}
-        </h2>
-        <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+        <Eyebrow as="h2" id="more" className="font-mono text-sm uppercase text-emerald-400">
+          {`More work by ${AUTHOR.name}`}
+        </Eyebrow>
+        <Reveal as="ul" items stagger={0.06} y={16} className="mt-6 divide-y divide-white/10 border-y border-white/10">
           {others.map((p) => (
             <li key={p.slug}>
               <Link
@@ -371,16 +382,26 @@ export default async function ProjectPage({ params }: Props) {
               </Link>
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       {/* ---------- Close ---------- */}
       <section className="mt-20 border-t border-white/5 px-6 py-20 md:mt-28 md:py-28">
         <div className="mx-auto max-w-6xl text-center">
-          <h2 className="text-4xl font-bold tracking-tighter text-neutral-600 md:text-6xl">
-            Need someone who builds <span className="text-white">like this?</span>
-          </h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <RevealHeading
+            className="text-4xl font-bold tracking-tighter md:text-6xl"
+            lines={[
+              {
+                text: (
+                  <>
+                    Need someone who builds <span className="text-white">like this?</span>
+                  </>
+                ),
+                className: "text-neutral-600",
+              },
+            ]}
+          />
+          <Reveal className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
               data-track="hire_click"
@@ -395,7 +416,7 @@ export default async function ProjectPage({ params }: Props) {
             >
               View résumé
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>

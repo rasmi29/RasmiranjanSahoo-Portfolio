@@ -24,6 +24,10 @@ import {
 } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import EducationScores from "@/components/ui/EducationScores";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import RevealHeading from "@/components/ui/RevealHeading";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 
 /*
  * The entity hub.
@@ -215,7 +219,7 @@ export default function AboutPage() {
             the text immediately surrounding an image to decide what that image
             depicts — this is the cheapest, most-ignored image-SEO win there is.
           */}
-          <figure className="m-0">
+          <figure style={enterDelay(80)} className="rise-in m-0">
             <div className="relative aspect-square w-full overflow-hidden rounded-sm border border-white/10 bg-neutral-900">
               <Image
                 src={PORTRAIT.square.src}
@@ -233,15 +237,14 @@ export default function AboutPage() {
           </figure>
 
           <div>
-            <span className="mb-4 block font-mono text-sm text-emerald-400">
-              / WHO I AM
-            </span>
+            <Eyebrow>/ WHO I AM</Eyebrow>
             <h1 className="mb-6 text-5xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
-              Rasmiranjan
-              <br />
-              <span className="text-neutral-400">Sahoo</span>
+              <TitleLine delay={120}>Rasmiranjan</TitleLine>{" "}
+              <TitleLine delay={260} className="text-neutral-400">
+                Sahoo
+              </TitleLine>
             </h1>
-            <p className="border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-200">
+            <p style={enterDelay(420)} className="hero-in border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-200">
               Most people call me <strong className="font-normal text-white">{NICKNAME}</strong>.
               I am a <strong className="font-normal text-white">full-stack
               and React Native developer</strong> based in Bhubaneswar, Odisha,
@@ -259,13 +262,10 @@ export default function AboutPage() {
 
         {/* ---------- Disambiguation ---------- */}
         <section aria-labelledby="facts" className="mb-24">
-          <h2
-            id="facts"
-            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
-          >
+          <Eyebrow as="h2" id="facts" className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400">
             / AT A GLANCE
-          </h2>
-          <dl className="divide-y divide-white/10 border-y border-white/10">
+          </Eyebrow>
+          <Reveal as="dl" items stagger={0.05} y={16} className="divide-y divide-white/10 border-y border-white/10">
             {FACTS.map((f) => (
               <div
                 key={f.term}
@@ -277,8 +277,8 @@ export default function AboutPage() {
                 <dd className="text-neutral-200">{f.detail}</dd>
               </div>
             ))}
-          </dl>
-          <p className="mt-6 text-sm leading-relaxed text-neutral-400">
+          </Reveal>
+          <Reveal as="p" className="mt-6 text-sm leading-relaxed text-neutral-400">
             Several people share this name. This page is about the software
             developer behind{" "}
             <a
@@ -302,18 +302,15 @@ export default function AboutPage() {
               </span>
             ))}
             .
-          </p>
+          </Reveal>
         </section>
 
         {/* ---------- Work ---------- */}
         <section aria-labelledby="work" className="mb-24">
-          <h2
-            id="work"
-            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
-          >
+          <Eyebrow as="h2" id="work" className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400">
             / WHAT I BUILD
-          </h2>
-          <div className="space-y-6 text-lg font-light leading-relaxed text-neutral-200">
+          </Eyebrow>
+          <Reveal items className="space-y-6 text-lg font-light leading-relaxed text-neutral-200">
             <p>
               {STATS.websites} websites and portals and {STATS.apps} mobile apps so
               far, {STATS.appsInDevelopment} of the apps still in development (<Link href="/projects" className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">see the full list</Link>). Over
@@ -351,38 +348,37 @@ export default function AboutPage() {
               fundamentals and learning to build with LLM APIs (OpenAI,
               LangChain) — none of the products above uses them yet.
             </p>
-          </div>
-          <Link
-            href="/works"
-            className="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-emerald-400"
-          >
-            See the case studies
-            <svg
-              aria-hidden="true"
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          </Reveal>
+          <Reveal>
+            <Link
+              href="/works"
+              className="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-emerald-400"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </Link>
+              See the case studies
+              <svg
+                aria-hidden="true"
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </Link>
+          </Reveal>
         </section>
 
         {/* ---------- Career ---------- */}
         <section aria-labelledby="career" className="mb-24">
-          <h2
-            id="career"
-            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
-          >
+          <Eyebrow as="h2" id="career" className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400">
             / CAREER
-          </h2>
-          <ol className="space-y-8">
+          </Eyebrow>
+          <Reveal as="ol" items className="space-y-8">
             {CAREER.map((c) => (
               <li key={c.role} className="border-l border-white/10 pl-6">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -399,29 +395,26 @@ export default function AboutPage() {
                 </p>
               </li>
             ))}
-          </ol>
+          </Reveal>
 
           <h3 className="mt-12 mb-4 font-mono text-xs uppercase tracking-widest text-neutral-400">
             Certifications
           </h3>
-          <ul className="space-y-2 text-neutral-300">
+          <Reveal as="ul" items stagger={0.05} y={12} className="space-y-2 text-neutral-300">
             {CREDENTIALS.map((c) => (
               <li key={c.name} className="flex flex-wrap gap-x-2">
                 <span className="text-white">{c.name}</span>
                 <span className="text-neutral-400">— {c.issuer}</span>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </section>
 
         {/* ---------- Education ---------- */}
         <section aria-labelledby="education" className="mb-24">
-          <h2
-            id="education"
-            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
-          >
+          <Eyebrow as="h2" id="education" className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400">
             / EDUCATION
-          </h2>
+          </Eyebrow>
           <EducationScores headingLevel="h3" />
         </section>
 
@@ -430,13 +423,10 @@ export default function AboutPage() {
             answer to be on the page for FAQ markup to be eligible at all, and
             an AI Overview can only quote what it can read. */}
         <section aria-labelledby="faq" className="mb-24">
-          <h2
-            id="faq"
-            className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400"
-          >
+          <Eyebrow as="h2" id="faq" className="mb-8 font-mono text-sm uppercase tracking-widest text-emerald-400">
             / FREQUENTLY ASKED
-          </h2>
-          <div className="divide-y divide-white/10 border-y border-white/10">
+          </Eyebrow>
+          <Reveal items className="divide-y divide-white/10 border-y border-white/10">
             {IDENTITY_FAQ.map((qa) => (
               <details key={qa.question} className="group py-5" open>
                 <summary className="cursor-pointer list-none text-lg font-medium text-white marker:content-none [&::-webkit-details-marker]:hidden">
@@ -448,35 +438,38 @@ export default function AboutPage() {
                 </p>
               </details>
             ))}
-          </div>
+          </Reveal>
         </section>
 
         {/* ---------- CTA ---------- */}
         <section className="border-t border-white/10 pt-16 text-center">
-          <h2 className="mb-6 text-3xl font-bold tracking-tighter md:text-4xl">
-            Hiring? Let&apos;s talk.
-          </h2>
-          <p className="mx-auto mb-10 max-w-xl text-neutral-300">
-            I&apos;m open to full-time {AVAILABILITY.roles} roles. Send me the
-            role and I&apos;ll reply within 24 hours; the résumé has the full
-            history.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              data-track="hire_click"
-              data-track-label="about"
-              className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
-            >
-              Get in touch
-            </Link>
-            <Link
-              href={RESUME.page}
-              className="inline-flex items-center justify-center border border-white/20 px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-white transition-colors hover:border-white/60"
-            >
-              View résumé
-            </Link>
-          </div>
+          <RevealHeading
+            className="mb-6 text-3xl font-bold tracking-tighter md:text-4xl"
+            lines={[{ text: "Hiring? Let's talk." }]}
+          />
+          <Reveal items stagger={0.1}>
+            <p className="mx-auto mb-10 max-w-xl text-neutral-300">
+              I&apos;m open to full-time {AVAILABILITY.roles} roles. Send me the
+              role and I&apos;ll reply within 24 hours; the résumé has the full
+              history.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                href="/contact"
+                data-track="hire_click"
+                data-track-label="about"
+                className="inline-flex items-center justify-center bg-white px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-black transition-colors hover:bg-emerald-400"
+              >
+                Get in touch
+              </Link>
+              <Link
+                href={RESUME.page}
+                className="inline-flex items-center justify-center border border-white/20 px-10 py-5 text-xs font-bold uppercase tracking-[0.25em] text-white transition-colors hover:border-white/60"
+              >
+                View résumé
+              </Link>
+            </div>
+          </Reveal>
         </section>
       </div>
     </main>

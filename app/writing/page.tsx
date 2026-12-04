@@ -5,6 +5,9 @@ import { projectHref, projects } from "@/lib/projects";
 import { AUTHOR, SITE_URL, STUDIO } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 
 /*
  * An index of the engineering articles, each linking to its one canonical
@@ -93,13 +96,14 @@ export default function WritingPage() {
 
       <div className="mx-auto max-w-5xl px-6 pt-40 pb-32">
         <header className="mb-16">
-          <span className="mb-4 block font-mono text-sm text-emerald-400">/ WRITING</span>
+          <Eyebrow>/ WRITING</Eyebrow>
           <h1 className="mb-8 text-6xl font-bold leading-[0.9] tracking-tighter md:text-8xl">
-            How the hard
-            <br />
-            <span className="text-neutral-500">parts get built.</span>
+            <TitleLine delay={120}>How the hard</TitleLine>{" "}
+            <TitleLine delay={260} className="text-neutral-500">
+              parts get built.
+            </TitleLine>
           </h1>
-          <p className="max-w-2xl border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-300">
+          <p style={enterDelay(420)} className="hero-in max-w-2xl border-l-2 border-emerald-500/30 pl-6 text-lg font-light leading-relaxed text-neutral-300">
             Engineering notes by {AUTHOR.name}, each drawn from a product that
             actually shipped. The articles are published on{" "}
             <a href={INSIGHTS_URL} className="text-white underline decoration-emerald-500/40 underline-offset-4 hover:decoration-emerald-500">
@@ -109,7 +113,7 @@ export default function WritingPage() {
           </p>
         </header>
 
-        <ol className="divide-y divide-white/10 border-y border-white/10">
+        <Reveal as="ol" items className="divide-y divide-white/10 border-y border-white/10">
           {articles.map((a) => {
             const project = projectFor(a.project);
             return (
@@ -138,7 +142,7 @@ export default function WritingPage() {
               </li>
             );
           })}
-        </ol>
+        </Reveal>
       </div>
     </main>
     <Footer />

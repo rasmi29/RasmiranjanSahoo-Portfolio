@@ -10,9 +10,20 @@ import DecryptedText from "@/components/bits/DecryptedText";
  * scrambled glyphs are aria-hidden. Monospace, so nothing shifts while the
  * letters change.
  */
-export default function Eyebrow({ children }: { children: string }) {
+export default function Eyebrow({
+  children,
+  as: Tag = "span",
+  id,
+  className = "mb-4 block font-mono text-sm text-emerald-400",
+}: {
+  children: string;
+  /** h2 where the label is itself a section's heading, as on /about. */
+  as?: "span" | "h2";
+  id?: string;
+  className?: string;
+}) {
   return (
-    <span className="mb-4 block font-mono text-sm text-emerald-400">
+    <Tag id={id} className={className}>
       <DecryptedText
         text={children}
         animateOn="view"
@@ -22,6 +33,6 @@ export default function Eyebrow({ children }: { children: string }) {
         characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#_"
         encryptedClassName="text-emerald-600/70"
       />
-    </span>
+    </Tag>
   );
 }

@@ -2,7 +2,6 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -11,7 +10,7 @@ import { ProjectCard } from "@/components/work/ProjectCards";
 import ProjectStack from "@/components/work/ProjectStack";
 import { ledByMe, projects } from "@/lib/projects";
 import { AUTHOR, STUDIO } from "@/lib/site";
-import { fadeUp } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
 
 const atGravitones = projects.filter((p) => p.engagement === "Gravitones");
 const ledAtGravitones = atGravitones.filter(ledByMe).length;
@@ -51,12 +50,12 @@ export default function WorksSection() {
             className="text-5xl font-bold tracking-tighter text-white md:text-7xl"
             lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
           />
-          <motion.p {...fadeUp} className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
+          <Reveal as="p" className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
             {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
             {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
             {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
             {personal === 1 ? "build" : "builds"}. Every card says which.
-          </motion.p>
+          </Reveal>
         </div>
 
         <ProjectStack projects={stacked} />

@@ -5,6 +5,10 @@ import type { Project } from "@/lib/projects";
 import type { BuildStory as Story, StoryImage } from "@/lib/buildStories";
 
 import Footer from "@/components/Footer";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Reveal from "@/components/ui/Reveal";
+import RevealHeading from "@/components/ui/RevealHeading";
+import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 
 /**
  * A "how I built it" page for a design-led project: the idea, the signature
@@ -67,8 +71,10 @@ export default function BuildStory({ project, story }: { project: Project; story
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(16,185,129,0.12),transparent)]"
         />
+        {/* The title block enters on CSS as the page loads (see TitleLine);
+            the chapters rise in as they scroll into view (Reveal). */}
         <div className="relative mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hero-in flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-300">
               {project.year}
             </span>
@@ -77,10 +83,12 @@ export default function BuildStory({ project, story }: { project: Project; story
               Personal project
             </span>
           </div>
-          <h1 className="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter md:text-8xl">{project.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg font-light leading-relaxed text-neutral-300 md:text-xl">{story.intro}</p>
+          <h1 className="mt-6 text-5xl font-bold leading-[0.95] tracking-tighter md:text-8xl">
+            <TitleLine delay={120}>{project.title}</TitleLine>
+          </h1>
+          <p style={enterDelay(320)} className="hero-in mt-6 max-w-3xl text-lg font-light leading-relaxed text-neutral-300 md:text-xl">{story.intro}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div style={enterDelay(440)} className="hero-in mt-8 flex flex-wrap items-center gap-4">
             {project.links.live && (
               <a
                 href={project.links.live}
@@ -97,7 +105,7 @@ export default function BuildStory({ project, story }: { project: Project; story
             )}
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:grid-cols-4">
+          <dl style={enterDelay(540)} className="hero-in mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 md:grid-cols-4">
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">Role</dt>
               <dd className="mt-2 text-sm text-neutral-200">{roleLabel(project.role)}</dd>
@@ -116,7 +124,7 @@ export default function BuildStory({ project, story }: { project: Project; story
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-6">
+      <div style={enterDelay(620)} className="rise-in mx-auto max-w-6xl px-6">
         <Shot image={{ src: project.cover.src, alt: project.cover.alt, width: 1600, height: 1000 }} priority />
       </div>
 
@@ -125,36 +133,39 @@ export default function BuildStory({ project, story }: { project: Project; story
         <section key={c.title} className="mx-auto max-w-6xl px-6 pt-20 md:pt-32">
           <div className="grid gap-6 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-4">
-              <p className="font-mono text-sm uppercase text-emerald-400">{c.eyebrow}</p>
-              <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{c.title}</h2>
+              <Eyebrow className="block font-mono text-sm uppercase text-emerald-400">{c.eyebrow}</Eyebrow>
+              <RevealHeading
+                className="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+                lines={[{ text: c.title }]}
+              />
             </div>
-            <div className="space-y-5 text-base font-light leading-relaxed text-neutral-300 md:col-span-8 md:text-lg">
+            <Reveal items className="space-y-5 text-base font-light leading-relaxed text-neutral-300 md:col-span-8 md:text-lg">
               {c.body.map((p) => (
                 <p key={p.slice(0, 32)}>{p}</p>
               ))}
-            </div>
+            </Reveal>
           </div>
 
           {c.figures && (
-            <dl className="mt-10 grid gap-4 md:grid-cols-3">
+            <Reveal as="dl" items className="mt-10 grid gap-4 md:grid-cols-3">
               {c.figures.map((f) => (
                 <div key={f.label} className="rounded-2xl border border-white/10 bg-neutral-900/60 p-6">
                   <dt className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{f.label}</dt>
                   <dd className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">{f.value}</dd>
                 </div>
               ))}
-            </dl>
+            </Reveal>
           )}
           {c.note && <p className="mt-4 text-sm text-neutral-500">{c.note}</p>}
 
           {c.image && (
-            <div className="mt-10">
+            <Reveal y={32} className="mt-10">
               <Shot image={c.image} />
-            </div>
+            </Reveal>
           )}
 
           {c.points && (
-            <div className="mt-12 space-y-16 md:space-y-24">
+            <Reveal items y={32} className="mt-12 space-y-16 md:space-y-24">
               {c.points.map((pt, i) => (
                 <div key={pt.title} className="grid items-center gap-6 md:grid-cols-12 md:gap-10">
                   <div className={`md:col-span-4 ${i % 2 ? "md:order-2" : ""}`}>
@@ -168,30 +179,41 @@ export default function BuildStory({ project, story }: { project: Project; story
                   )}
                 </div>
               ))}
-            </div>
+            </Reveal>
           )}
         </section>
       ))}
 
       {/* Stack */}
       <section className="mx-auto max-w-6xl px-6 pt-20 md:pt-32">
-        <p className="font-mono text-sm uppercase text-emerald-400">Built with</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <Eyebrow className="block font-mono text-sm uppercase text-emerald-400">Built with</Eyebrow>
+        {/* The chips pop in one after another, as on the homepage's stack. */}
+        <Reveal as="ul" items stagger={0.04} y={14} scale={0.6} ease="back.out(2)" duration={0.5} className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((t) => (
             <li key={t} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-neutral-200">
               {t}
             </li>
           ))}
-        </ul>
+        </Reveal>
       </section>
 
       {/* Close */}
       <section className="mt-20 border-t border-white/5 px-6 py-20 md:mt-32 md:py-28">
         <div className="mx-auto max-w-6xl text-center">
-          <h2 className="text-4xl font-bold tracking-tighter text-neutral-700 md:text-6xl">
-            Want sites <span className="text-white">that move like this?</span>
-          </h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <RevealHeading
+            className="text-4xl font-bold tracking-tighter md:text-6xl"
+            lines={[
+              {
+                text: (
+                  <>
+                    Want sites <span className="text-white">that move like this?</span>
+                  </>
+                ),
+                className: "text-neutral-700",
+              },
+            ]}
+          />
+          <Reveal className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center bg-white px-8 py-4 text-sm font-bold uppercase tracking-widest text-black transition-colors hover:bg-emerald-400"
@@ -204,7 +226,7 @@ export default function BuildStory({ project, story }: { project: Project; story
             >
               More work
             </Link>
-          </div>
+          </Reveal>
           <p className="mx-auto mt-14 max-w-2xl text-sm leading-relaxed text-neutral-500">{story.credit}</p>
         </div>
       </section>
