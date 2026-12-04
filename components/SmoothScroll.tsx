@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { getLenis, scrollToTarget, setLenis } from "@/lib/smoothScroll";
 
@@ -28,13 +28,31 @@ function anchorTarget(e: MouseEvent): HTMLElement | null {
  *
  * Both libraries are loaded after hydration, so they never delay first paint.
  * Until then, and without JS, the CSS fallback in globals.css scrolls natively.
+ *
+ * Low-end devices keep the browser's own scrolling. Lenis moves the page from
+ * the main thread, so on a slow device every busy frame becomes a stutter in
+ * the scroll itself, while native scrolling runs off the main thread and
+ * stays smooth even when the animations can't keep up. Devices that report
+ * four cores or fewer, 4 GB of memory or less, or Data Saver never start it;
+ * any other device that turns out too slow (the median frame while smooth
+ * scrolling over 26ms) switches it off for the rest of the visit.
  */
+const NATIVE_KEY = "native-scroll";
+function prefersNativeScroll() {
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  try {
+    if (sessionStorage.getItem(NATIVE_KEY) === "1") return true;
+  } catch {}
+  return (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData === true;
+}
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
     let cancelled = false;
     let teardown: (() => void) | undefined;
+
+    if (prefersNativeScroll()) return;
 
     (async () => {
       const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
@@ -49,6 +67,23 @@ export default function SmoothScroll() {
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       setLenis(lenis, { duration: 1.2, easing: gsap.parseEase("site.inOut") });
+
+      // Too slow for smooth scrolling? Measure the first 60 frames of it.
+      const frames: number[] = [];
+      const watch = (_time: number, deltaTime: number) => {
+        if (!lenis.isScrolling) return;
+        frames.push(deltaTime);
+        if (frames.length < 60) return;
+        gsap.ticker.remove(watch);
+        const median = [...frames].sort((a, b) => a - b)[30];
+        if (median <= 26) return;
+        try {
+          sessionStorage.setItem(NATIVE_KEY, "1");
+        } catch {}
+        teardown?.();
+        teardown = undefined;
+      };
+      gsap.ticker.add(watch);
 
       /* Lenis's own `anchors` option doesn't cancel the browser's jump, so
          the page would snap to the section and then animate back to it.
@@ -65,6 +100,7 @@ export default function SmoothScroll() {
 
       teardown = () => {
         document.removeEventListener("click", onClick);
+        gsap.ticker.remove(watch);
         gsap.ticker.remove(tick);
         gsap.ticker.lagSmoothing(500, 33);
         setLenis(null);
@@ -78,11 +114,15 @@ export default function SmoothScroll() {
     };
   }, []);
 
-  // A new page: measure its height and recalculate scroll-linked animations.
+  // A new page: measure its height and recalculate scroll-linked animations
+  // (with native scrolling too, so not only when Lenis is running).
+  const firstPath = useRef(true);
   useEffect(() => {
-    const lenis = getLenis();
-    if (!lenis) return;
-    lenis.resize();
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    getLenis()?.resize();
     import("@/lib/gsap").then(({ ScrollTrigger }) => ScrollTrigger.refresh());
   }, [pathname]);
 

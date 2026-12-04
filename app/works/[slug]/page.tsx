@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <nav
         aria-label="Breadcrumb"
-        className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/5 bg-black/80 backdrop-blur-md md:h-20"
+        className="fixed inset-x-0 top-0 z-50 h-16 border-b border-white/5 bg-black/90 md:bg-black/80 md:backdrop-blur-md md:h-20"
       >
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
           <Link

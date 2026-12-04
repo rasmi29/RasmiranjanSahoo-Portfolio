@@ -204,7 +204,7 @@ export default function AboutSection() {
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="border border-white/5 bg-white/5 p-4 backdrop-blur-sm text-center"
+                    className="border border-white/5 bg-white/5 p-4 text-center"
                   >
                     <dd className="text-2xl font-bold text-white flex justify-center">
                       <CountUp value={stat.value} suffix={stat.suffix} duration={2} />

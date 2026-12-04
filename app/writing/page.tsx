@@ -78,7 +78,7 @@ export default function WritingPage() {
 
       <nav
         aria-label="Breadcrumb"
-        className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/60 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/90 md:bg-black/60 md:backdrop-blur-md"
       >
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-6">
           <Link

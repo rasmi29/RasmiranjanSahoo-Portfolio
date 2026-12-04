@@ -200,7 +200,7 @@ export default function Header() {
         variants={{ visible: { y: 0 }, hidden: { y: "-100%" } }}
         animate={isHidden && !isMenuOpen ? "hidden" : "visible"}
         transition={{ duration: 0.35, ease: "easeInOut" }}
-        className="fixed top-0 left-0 right-0 z-50 flex h-20 items-center border-b border-white/5 bg-black/60 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 flex h-20 items-center border-b border-white/5 bg-black/90 md:bg-black/60 md:backdrop-blur-md"
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6">
           {/* aria-label: on phones the name text is hidden and the logo image

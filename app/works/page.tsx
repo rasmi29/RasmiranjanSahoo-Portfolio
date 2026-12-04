@@ -64,7 +64,7 @@ export default function WorksIndexPage() {
 
       <nav
         aria-label="Breadcrumb"
-        className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/60 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/90 md:bg-black/60 md:backdrop-blur-md"
       >
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
           <Link
