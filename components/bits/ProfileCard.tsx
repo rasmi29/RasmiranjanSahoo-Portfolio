@@ -195,7 +195,7 @@ const SHADE_STYLE: CSSProperties = {
 
 const ROOT = 'relative max-w-full touch-pan-y [perspective:1000px] [-webkit-tap-highlight-color:transparent]';
 const BODY =
-  'relative flex flex-col gap-[10px] rounded-[calc(var(--pc-radius)+10px)] p-[10px] backdrop-blur-[20px] backdrop-saturate-[1.6] will-change-transform [background:var(--pc-frame)] [box-shadow:var(--pc-frame-shadow)] [transform:rotateX(var(--pc-rotate-x))_rotateY(var(--pc-rotate-y))]';
+  'relative flex flex-col gap-[10px] rounded-[calc(var(--pc-radius)+10px)] p-[10px] will-change-transform [background:var(--pc-frame)] [box-shadow:var(--pc-frame-shadow)] [transform:rotateX(var(--pc-rotate-x))_rotateY(var(--pc-rotate-y))]';
 const TILE =
   'relative isolate aspect-[3/4] overflow-hidden rounded-[var(--pc-radius)] [background:var(--pc-backdrop)] [box-shadow:var(--pc-tile-shadow)]';
 const LAYER = 'pointer-events-none absolute inset-0 rounded-[inherit]';

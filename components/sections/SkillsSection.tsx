@@ -174,8 +174,8 @@ export default function SkillsSection() {
   return (
     <section id="skills" aria-labelledby="skills-heading" className="relative overflow-hidden bg-black py-20 text-white md:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-[-10%] left-[-10%] h-[500px] w-[500px] rounded-full bg-purple-900/20 blur-[120px]" />
-        <div className="absolute right-[-10%] bottom-[-10%] h-[600px] w-[600px] rounded-full bg-blue-900/10 blur-[120px]" />
+        <div className="absolute top-[calc(-10%-120px)] left-[calc(-10%-120px)] h-[740px] w-[740px] bg-[radial-gradient(closest-side,rgba(88,28,135,0.2),transparent)]" />
+        <div className="absolute right-[calc(-10%-120px)] bottom-[calc(-10%-120px)] h-[840px] w-[840px] bg-[radial-gradient(closest-side,rgba(30,58,138,0.1),transparent)]" />
       </div>
       <GrainOverlay opacity="opacity-[0.15]" />
 
@@ -258,8 +258,8 @@ export default function SkillsSection() {
               >
               <div
                 aria-hidden="true"
-                className="absolute -top-20 -right-20 h-48 w-48 rounded-full opacity-10 blur-3xl transition-opacity duration-700 group-hover:opacity-25"
-                style={{ backgroundColor: c.color }}
+                className="absolute -top-32 -right-32 h-72 w-72 opacity-10 transition-opacity duration-700 group-hover:opacity-25"
+                style={{ background: `radial-gradient(closest-side, ${c.color}, transparent)` }}
               />
               <div className="relative">
                 <div className="flex items-baseline justify-between gap-4">

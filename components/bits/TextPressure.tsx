@@ -173,9 +173,12 @@ const TextPressure = ({
       const maxDist = Math.max(titleRect.width * o.radius, 1);
       const spread = Math.max(o.radius * 2, 0.2);
 
+      // Measure every letter first, then write: each write changes a letter's
+      // width, so measuring between writes forced a layout per letter.
+      const rects = spans.map((span) => span?.getBoundingClientRect());
       spans.forEach((span, i) => {
-        if (!span) return;
-        const rect = span.getBoundingClientRect();
+        const rect = rects[i];
+        if (!span || !rect) return;
         const cx = rect.x + rect.width / 2;
         const cy = rect.y + rect.height / 2;
         const near = clamp01(1 - Math.hypot(mouse.x - cx, mouse.y - cy) / maxDist);
@@ -195,13 +198,29 @@ const TextPressure = ({
         }
       });
 
-      if (visible && !document.hidden) rafId = requestAnimationFrame(tick);
+      if (visible && !scrolling && !document.hidden) rafId = requestAnimationFrame(tick);
       else last = 0;
     };
 
     const wake = () => {
-      if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(tick);
+      if (!rafId && visible && !scrolling && !document.hidden) rafId = requestAnimationFrame(tick);
     };
+    // The wave holds still while the page scrolls, so the frames go to the
+    // scroll; it picks up 150ms after scrolling stops.
+    let scrolling = false;
+    let scrollTimer = 0;
+    const onScroll = () => {
+      scrolling = true;
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      last = 0;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+        wake();
+      }, 150);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
     const track = (x: number, y: number) => {
       cursor.x = x;
       cursor.y = y;
@@ -232,6 +251,8 @@ const TextPressure = ({
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollTimer);
+      window.removeEventListener('scroll', onScroll);
       observer.disconnect();
       window.removeEventListener('mousemove', onMouse);
       window.removeEventListener('touchstart', onTouch);

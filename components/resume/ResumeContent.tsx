@@ -94,7 +94,7 @@ export default function ResumeContent({
           <li
             key={h}
             style={at(0.45 + i * 0.07)}
-            className="hero-in flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-3.5 py-1.5 font-mono text-[11px] text-neutral-300 backdrop-blur-sm"
+            className="hero-in flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-3.5 py-1.5 font-mono text-[11px] text-neutral-300"
           >
             <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -136,7 +136,7 @@ export default function ResumeContent({
         animate={{ y: 0 }}
         exit={{ y: "110%", transition: reduce ? instant : { duration: 0.3, ease: EASE.inOut } }}
         transition={reduce ? instant : { duration: 0.6, delay: base + 0.6, ease: EASE.out }}
-        className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-white/10 bg-black/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-white/10 bg-black/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
       >
         <DownloadButton className="flex-1" />
         <OpenPdfLink className="shrink-0 px-4!" />

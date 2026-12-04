@@ -40,7 +40,7 @@ export function stackCardScrollTop(list: HTMLElement, i: number) {
  * Positions are measured from the list, never from the cards: a stuck card's
  * box is wherever it is pinned, which would throw ScrollTrigger's maths off.
  * As each card slides up into place its screenshot settles from a slight
- * zoom and its text rises a little behind it, so the card seems to arrive
+ * zoom and its text block rises a little behind it, so the card seems to arrive
  * rather than scroll.
  *
  * Under prefers-reduced-motion the cards still pin, without any of this.
@@ -51,11 +51,14 @@ export default function ProjectStack({ projects }: { projects: Project[] }) {
   useLazyGsap(ref, ({ gsap }, list) => {
     const slots = Array.from(list.children) as HTMLElement[];
 
-    // Arrival: from the card entering the screen to it pinning.
+    // Arrival: from the card entering the screen to it pinning. force3D keeps
+    // every scrubbed element on its own GPU layer for good: GSAP's default
+    // drops the layer whenever a scrub reaches either end, and Chrome then
+    // rebuilds its layer tree on the next frame, which is costly on phones.
     slots.forEach((slot, i) => {
       gsap
         .timeline({
-          defaults: { ease: "none" },
+          defaults: { ease: "none", force3D: true },
           scrollTrigger: {
             trigger: list,
             start: () => `top+=${flowTop(list, i)} bottom`,
@@ -65,12 +68,7 @@ export default function ProjectStack({ projects }: { projects: Project[] }) {
           },
         })
         .fromTo(slot.querySelector("[data-stack-zoom]"), { scale: 1.16 }, { scale: 1, duration: 1 }, 0)
-        .fromTo(
-          slot.querySelectorAll("[data-stack-text] > *"),
-          { y: 44 },
-          { y: 0, duration: 0.7, stagger: 0.06 },
-          0.1,
-        );
+        .fromTo(slot.querySelector("[data-stack-text]"), { y: 48 }, { y: 0, duration: 0.8 }, 0.1);
     });
 
     // Covered: shrink and dim as the next card slides over.
@@ -78,7 +76,7 @@ export default function ProjectStack({ projects }: { projects: Project[] }) {
       const next = slots[i + 1];
       gsap
         .timeline({
-          defaults: { ease: "none" },
+          defaults: { ease: "none", force3D: true },
           scrollTrigger: {
             trigger: list,
             // From the next card entering the screen to it pinning on top.
