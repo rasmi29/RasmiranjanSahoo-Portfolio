@@ -7,7 +7,8 @@ import RevealHeading from "@/components/ui/RevealHeading";
 import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { ProjectCard } from "@/components/work/ProjectCards";
-import ProjectStack from "@/components/work/ProjectStack";
+import ProjectStack, { stackCardScrollTop, stackSlotId } from "@/components/work/ProjectStack";
+import { scrollToTarget } from "@/lib/smoothScroll";
 import { ledByMe, projects } from "@/lib/projects";
 import { AUTHOR, STUDIO } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
@@ -27,6 +28,59 @@ const personal = projects.filter((p) => p.engagement === "Personal").length;
 const stacked = projects.filter(ledByMe);
 const more = projects.filter((p) => !ledByMe(p));
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * The five led platforms as a numbered index beside the heading (large
+ * screens, where that space was empty). Each entry jumps to its card in the
+ * stack below, at the point where that card has just pinned on top, then
+ * moves focus to the card's link. Plain #anchors without JavaScript.
+ */
+function StackIndex() {
+  const jump = (e: React.MouseEvent<HTMLAnchorElement>, slug: string, i: number) => {
+    const slot = document.getElementById(stackSlotId(slug));
+    const list = slot?.parentElement;
+    if (!slot || !list) return;
+    // Keep SmoothScroll's #hash handler from scrolling to the stuck card's box.
+    e.preventDefault();
+    e.stopPropagation();
+    scrollToTarget(stackCardScrollTop(list, i));
+    slot.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+  };
+  return (
+    <nav aria-labelledby="stack-index-label" className="hidden lg:col-span-5 lg:block">
+      <p id="stack-index-label" className="mb-4 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+        Lead developer on
+      </p>
+      <Reveal as="ol" items stagger={0.06} y={16} className="border-t border-white/10">
+        {stacked.map((p, i) => (
+          <li key={p.slug}>
+            <a
+              href={`#${stackSlotId(p.slug)}`}
+              onClick={(e) => jump(e, p.slug, i)}
+              className="group/index flex items-center gap-4 border-b border-white/10 px-2 py-3.5 transition-colors hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400"
+            >
+              <span className="font-mono text-xs text-neutral-500">{pad(i + 1)}</span>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover/index:scale-150"
+                style={{ backgroundColor: p.accent ?? "#34d399" }}
+              />
+              <span className="flex-1 text-lg font-medium tracking-tight text-neutral-200 transition-colors group-hover/index:text-white">
+                {p.title}
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{p.type}</span>
+              <span aria-hidden="true" className="text-neutral-600 transition-[color,translate] duration-300 group-hover/index:translate-y-0.5 group-hover/index:text-white">
+                ↓
+              </span>
+            </a>
+          </li>
+        ))}
+      </Reveal>
+    </nav>
+  );
+}
+
 export default function WorksSection() {
   const rowRef = useRef<HTMLDivElement>(null);
   const activeCard = useSnapIndex(rowRef, more.length);
@@ -43,19 +97,22 @@ export default function WorksSection() {
       <GrainOverlay />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="mb-10 md:mb-16">
-          <Eyebrow>01 / PORTFOLIO</Eyebrow>
-          <RevealHeading
-            id="works-heading"
-            className="text-5xl font-bold tracking-tighter text-white md:text-7xl"
-            lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
-          />
-          <Reveal as="p" className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
-            {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
-            {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
-            {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
-            {personal === 1 ? "build" : "builds"}. Every card says which.
-          </Reveal>
+        <div className="mb-10 md:mb-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <Eyebrow>01 / PORTFOLIO</Eyebrow>
+            <RevealHeading
+              id="works-heading"
+              className="text-5xl font-bold tracking-tighter text-white md:text-7xl"
+              lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
+            />
+            <Reveal as="p" className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
+              {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
+              {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
+              {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
+              {personal === 1 ? "build" : "builds"}. Every card says which.
+            </Reveal>
+          </div>
+          <StackIndex />
         </div>
 
         <ProjectStack projects={stacked} />

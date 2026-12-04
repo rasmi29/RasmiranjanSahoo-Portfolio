@@ -47,6 +47,12 @@ export interface Project {
   };
   cover: { src: string; alt: string; illustration?: boolean };
   /**
+   * The product's own colour, taken from its interface, for the cards that
+   * pile up on the homepage: their light, glow, label and call to action.
+   * The site's emerald when left out.
+   */
+  accent?: string;
+  /**
    * True for projects with a full, hand-built case study here (their own
    * folder under app/works). Every other project still gets a page at
    * /works/[slug] — a summary of the role and outcomes that links to the full
@@ -63,6 +69,7 @@ export const ledByMe = (p: Pick<Project, "role">) => /^(Lead|Sole) developer/.te
 export const projects: Project[] = [
   {
     slug: "zyrilo",
+    accent: "#fbbf24",
     title: "Zyrilo Creator App",
     tagline: "Zyrilo — Creator-Led Food Discovery App",
     metaDescription:
@@ -101,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bookiee",
+    accent: "#fb7a52",
     title: "Bookiee Bus Booking",
     tagline: "Bookiee — Bus Booking App, Operator & Admin Portals",
     metaDescription:
@@ -133,6 +141,7 @@ export const projects: Project[] = [
   },
   {
     slug: "restaurant-delivery",
+    accent: "#fb7185",
     title: "Devee Kitchen",
     tagline: "Devee Kitchen — A Restaurant’s Own Delivery Platform",
     metaDescription:
@@ -201,6 +210,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vedrastores",
+    accent: "#60a5fa",
     title: "Vedrastores Ecosystem",
     tagline: "Vedrastores — 4-Platform E-Commerce Ecosystem with M-Pesa for Kenya",
     metaDescription:
@@ -243,6 +253,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bidyasagar",
+    accent: "#34d399",
     title: "Bidyasagar Classes",
     tagline: "Bidyasagar — Online Coaching & Exam Platform",
     metaDescription:
