@@ -8,6 +8,8 @@ import { DUR } from "@/lib/motion";
 import Reveal from "@/components/ui/Reveal";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 
+const EMERALD = "#34d399";
+
 const ENGAGEMENT: Record<Project["engagement"], string> = {
   Gravitones: "Built at Gravitones",
   Freelance: "Freelance client",
@@ -23,10 +25,13 @@ const ENGAGEMENT: Record<Project["engagement"], string> = {
 function CardLink({
   project,
   className = "",
+  accent = EMERALD,
   children,
 }: {
   project: Project;
   className?: string;
+  /** Colour of the cursor light and border glow. */
+  accent?: string;
   children: React.ReactNode;
 }) {
   const href = projectHref(project);
@@ -34,7 +39,7 @@ function CardLink({
 
   return (
     <SpotlightCard
-      spotlightColor="#34d399"
+      spotlightColor={accent}
       intensity={0.14}
       spotlightSize={340}
       borderGlow={0.85}
@@ -51,17 +56,24 @@ function CardLink({
   );
 }
 
-export function ProjectMeta({ project }: { project: Project }) {
+/**
+ * Year, type and who it was built for. `accent` colours the type label;
+ * `status: false` leaves out the "In development" pill for a card that shows
+ * the status elsewhere.
+ */
+export function ProjectMeta({ project, accent, status = true }: { project: Project; accent?: string; status?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-300">
         {project.year}
       </span>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400">{project.type}</span>
+      <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400" style={accent ? { color: accent } : undefined}>
+        {project.type}
+      </span>
       <span className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-neutral-400">
         {ENGAGEMENT[project.engagement]}
       </span>
-      {project.status === "In development" && (
+      {status && project.status === "In development" && (
         <span className="rounded-full border border-amber-400/30 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-amber-300">
           In development
         </span>
@@ -70,9 +82,12 @@ export function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
-function Cta({ project }: { project: Project }) {
+function Cta({ project, accent }: { project: Project; accent?: string }) {
   return (
-    <span className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors group-hover:text-emerald-400">
+    <span
+      className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors group-hover:text-emerald-400"
+      style={accent ? { color: accent } : undefined}
+    >
       {project.hasCaseStudy ? "Read case study" : "View project"}
       <svg aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -125,39 +140,91 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** "Live" with a beating dot, or "In development", in the card's colour. */
+function StatusBadge({ project, accent }: { project: Project; accent: string }) {
+  const live = project.status === "Live";
+  return (
+    <span
+      className="inline-flex items-center gap-2 rounded-full border bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-md"
+      style={{ borderColor: `${accent}55`, color: live ? accent : "#d4d4d4" }}
+    >
+      <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+        {live && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ backgroundColor: accent }} />}
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: live ? accent : "#737373" }} />
+      </span>
+      {project.status}
+    </span>
+  );
+}
+
 /**
  * A card in the homepage's stack (components/work/ProjectStack.tsx): the same
  * image-first layout as the featured card, at a fixed height set by the stack
  * so every card fits on screen while it is pinned. On phones the image takes
  * whatever height the text leaves.
+ *
+ * Each card wears its product's colour (`project.accent`): the cursor light,
+ * a line along the top edge, a glow behind the text, the type label and the
+ * call to action. `data-stack-zoom` and `data-stack-text` are what the stack
+ * animates as the card slides into place.
  */
 export function StackCard({ project, index, total }: { project: Project; index: number; total: number }) {
+  const accent = project.accent ?? EMERALD;
   return (
-    <CardLink project={project} className="flex-col lg:flex-row">
+    <CardLink project={project} accent={accent} className="flex-col lg:flex-row">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 z-[2] h-px"
+        style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
+      />
       <div className="relative min-h-0 flex-1 overflow-hidden border-b border-white/10 lg:w-[58%] lg:flex-none lg:border-r lg:border-b-0">
-        <Image
-          src={project.cover.src}
-          alt={project.cover.alt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 58vw"
-          className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        {/* A wrapper takes the stack's zoom, so the image keeps its own hover scale. */}
+        <div data-stack-zoom="" className="absolute inset-0">
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+          />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-70 mix-blend-soft-light"
+          style={{ background: `radial-gradient(120% 90% at 0% 100%, ${accent}, transparent 60%)` }}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         <span
           aria-hidden="true"
-          className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-widest text-neutral-200 backdrop-blur-md lg:top-6 lg:left-6"
+          className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] tracking-widest text-neutral-200 backdrop-blur-md lg:top-6 lg:left-6"
         >
           {pad(index + 1)} / {pad(total)}
         </span>
+        <span className="absolute top-4 right-4 lg:top-6 lg:right-6">
+          <StatusBadge project={project} accent={accent} />
+        </span>
       </div>
-      <div className="relative flex shrink-0 flex-col justify-center gap-4 bg-black/40 p-6 sm:p-8 lg:w-[42%] lg:gap-5 lg:p-10 xl:p-12">
-        <ProjectMeta project={project} />
-        <h3 className="text-3xl font-bold leading-[0.95] tracking-tighter text-white lg:text-5xl">{project.title}</h3>
-        <p className="line-clamp-2 text-sm font-light leading-relaxed text-neutral-300 sm:line-clamp-3 lg:line-clamp-4 lg:text-base">
-          {project.description}
-        </p>
-        <Outcomes project={project} count={4} phoneCount={2} />
-        <Cta project={project} />
+      <div className="relative flex shrink-0 flex-col justify-center overflow-hidden bg-black/40 p-6 sm:p-8 lg:w-[42%] lg:p-10 xl:p-12">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -right-28 h-80 w-80 rounded-full opacity-[0.18] blur-3xl transition-opacity duration-700 group-hover:opacity-30"
+          style={{ backgroundColor: accent }}
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-6 right-3 select-none font-mono text-[6.5rem] font-bold leading-none tracking-tighter text-white/[0.035] lg:-bottom-8 lg:right-6 lg:text-[11rem]"
+        >
+          {pad(index + 1)}
+        </span>
+        <div data-stack-text="" className="relative flex flex-col gap-4 lg:gap-5">
+          <ProjectMeta project={project} accent={accent} status={false} />
+          <h3 className="text-3xl font-bold leading-[0.95] tracking-tighter text-white lg:text-5xl">{project.title}</h3>
+          <p className="line-clamp-2 text-sm font-light leading-relaxed text-neutral-300 sm:line-clamp-3 lg:line-clamp-4 lg:text-base">
+            {project.description}
+          </p>
+          <Outcomes project={project} count={4} phoneCount={2} />
+          <Cta project={project} accent={accent} />
+        </div>
       </div>
     </CardLink>
   );

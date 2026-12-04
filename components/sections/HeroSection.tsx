@@ -172,13 +172,22 @@ export default function HeroSection() {
                 </span>
               ))}
             </span>
+            {/* Solid letters lit from above, as if by the rays behind them:
+                mint at the top, fading into the dark at the foot. It was a
+                hairline outline, faint on phones, and on this variable font a
+                text stroke also drew each glyph's overlapping inner contours
+                (the box inside the H). Each letter lifts toward the cursor. */}
             <span
               aria-hidden="true"
               data-hero-line="last"
-              className="block mt-2 whitespace-nowrap outline-text hover:text-white/5 transition-colors duration-700 cursor-default"
+              className="hero-last block mt-2 whitespace-nowrap cursor-default"
             >
               {LAST_NAME.map((ch, i) => (
-                <span key={i} style={{ "--i": i } as React.CSSProperties} className="hero-spread">
+                <span
+                  key={i}
+                  style={{ "--i": i } as React.CSSProperties}
+                  className="hero-spread hero-lit text-transparent bg-clip-text bg-gradient-to-b from-emerald-100 via-emerald-400 to-emerald-900/25"
+                >
                   {ch}
                 </span>
               ))}
@@ -255,18 +264,19 @@ export default function HeroSection() {
       </div>
 
       <style jsx global>{`
-        .outline-text {
-          -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.15);
-          color: transparent;
-          letter-spacing: 0.05em;
+        .hero-last {
+          letter-spacing: 0.02em;
+          filter: drop-shadow(0 0 36px rgba(16, 185, 129, 0.28));
         }
-        @media (min-width: 768px) {
-          .outline-text {
-            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2);
-          }
+        /* The translate property, not transform: the entrance animation holds transform. */
+        .hero-lit {
+          transition:
+            translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+            filter 0.5s;
         }
-        .outline-text:hover {
-          -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
+        .hero-lit:hover {
+          translate: 0 -0.06em;
+          filter: brightness(1.3);
         }
       `}</style>
     </section>
