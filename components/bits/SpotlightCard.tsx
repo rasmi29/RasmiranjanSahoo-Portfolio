@@ -140,7 +140,7 @@ const SpotlightCard = ({
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const state = { x: 0, y: 0, presence: 0, flare: 0, time: Math.random() * 60, pressed: false, visible: true };
     const pointer = { x: 0, y: 0, active: false };
-    const drawn = { light: '', edge: '', noise: '' };
+    const drawn = { light: '', edge: '', noise: '', dark: false };
     let focus: Element | null = null;
     let raf = 0;
     let last = 0;
@@ -220,7 +220,16 @@ const SpotlightCard = ({
       const press = state.pressed && s.flare && !reduce ? 1 : 0;
       state.flare += (press - state.flare) * (1 - Math.exp(-dt / (press ? 0.05 : 0.28)));
       if (Math.abs(press - state.flare) < 0.002) state.flare = press;
-      paint(s);
+      // Local change: a card whose light is fully off writes nothing, so cards
+      // far from the pointer cost no style or paint work while the page scrolls.
+      const dark = state.presence === 0 && target === 0 && state.flare === 0;
+      if (!dark) paint(s);
+      else if (!drawn.dark) {
+        light.style.opacity = '0';
+        edge.style.opacity = '0';
+        noise.style.opacity = '0';
+      }
+      drawn.dark = dark;
       const moving = Math.abs(tx - state.x) > 0.1 || Math.abs(ty - state.y) > 0.1;
       const settled = !moving && state.presence === target && state.flare === press;
       if (!settled || (s.ambient && state.visible && !reduce)) raf = requestAnimationFrame(tick);
@@ -269,8 +278,9 @@ const SpotlightCard = ({
       focus = null;
       wake();
     };
+    // Local change: only a card on screen follows the pointer through a scroll.
     const onScroll = () => {
-      if (pointer.active || state.presence > 0) wake();
+      if (state.visible && (pointer.active || state.presence > 0)) wake();
     };
 
     const observer = new IntersectionObserver(entries => {

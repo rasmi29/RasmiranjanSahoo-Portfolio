@@ -101,7 +101,8 @@ export default function HeroSection() {
     const q = (sel: string) => hero.querySelector(sel);
     gsap
       .timeline({
-        defaults: { ease: "none" },
+        // force3D: the scrubbed layers stay on the GPU for good (see ProjectStack).
+        defaults: { ease: "none", force3D: true },
         scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
       })
       .to(q("[data-hero-content]"), { yPercent: 35, scale: 0.9 }, 0)
@@ -134,7 +135,7 @@ export default function HeroSection() {
             plays as the intro curtain lifts instead of hidden beneath it. */}
         <div
           style={delay(0)}
-          className="hero-in inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-xl shadow-2xl hover:border-emerald-500/30 transition-colors duration-500"
+          className="hero-in inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:backdrop-blur-xl shadow-2xl hover:border-emerald-500/30 transition-colors duration-500"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />

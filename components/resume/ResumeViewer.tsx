@@ -101,7 +101,7 @@ export default function ResumeViewer() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.3, delay: 0.1 } }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-200 overflow-x-hidden overflow-y-auto overscroll-contain bg-black/85 text-white backdrop-blur-xl"
+          className="fixed inset-0 z-200 overflow-x-hidden overflow-y-auto overscroll-contain bg-black/95 text-white md:bg-black/85 md:backdrop-blur-xl"
         >
           {/* Atmosphere: grain and two slow emerald glows, fixed behind the scroll. */}
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -124,7 +124,7 @@ export default function ResumeViewer() {
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "-100%", transition: { duration: 0.3, ease: EASE.inOut } }}
             transition={{ duration: 0.5, ease: EASE.out }}
-            className="sticky top-0 z-30 border-b border-white/5 bg-black/60 backdrop-blur-md"
+            className="sticky top-0 z-30 border-b border-white/5 bg-black/90 md:bg-black/60 md:backdrop-blur-md"
           >
             <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
               <div className="flex min-w-0 items-center gap-3 font-mono text-xs text-neutral-400">

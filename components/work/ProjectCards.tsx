@@ -145,7 +145,7 @@ function StatusBadge({ project, accent }: { project: Project; accent: string }) 
   const live = project.status === "Live";
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full border bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-md"
+      className="inline-flex items-center gap-2 rounded-full border bg-black/75 px-3 py-1 font-mono text-[10px] uppercase tracking-widest"
       style={{ borderColor: `${accent}55`, color: live ? accent : "#d4d4d4" }}
     >
       <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
@@ -196,7 +196,7 @@ export function StackCard({ project, index, total }: { project: Project; index: 
         />
         <span
           aria-hidden="true"
-          className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] tracking-widest text-neutral-200 backdrop-blur-md lg:top-6 lg:left-6"
+          className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono text-[10px] tracking-widest text-neutral-200 lg:top-6 lg:left-6"
         >
           {pad(index + 1)} / {pad(total)}
         </span>
@@ -207,8 +207,8 @@ export function StackCard({ project, index, total }: { project: Project; index: 
       <div className="relative flex shrink-0 flex-col justify-center overflow-hidden bg-black/40 p-6 sm:p-8 lg:w-[42%] lg:p-10 xl:p-12">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -right-28 h-80 w-80 rounded-full opacity-[0.18] blur-3xl transition-opacity duration-700 group-hover:opacity-30"
-          style={{ backgroundColor: accent }}
+          className="pointer-events-none absolute -top-48 -right-48 h-[28rem] w-[28rem] opacity-[0.2] transition-opacity duration-700 group-hover:opacity-30"
+          style={{ background: `radial-gradient(closest-side, ${accent}, transparent)` }}
         />
         <span
           aria-hidden="true"

@@ -233,7 +233,7 @@ const WebPlatformCard = ({
           className={`lg:col-span-7 flex flex-col aspect-video rounded-3xl overflow-hidden border border-white/10 bg-neutral-900 shadow-2xl ${i % 2 === 0 ? "lg:order-1" : "lg:order-2"}`}
         >
           {/* Browser Bar */}
-          <div className="h-8 bg-black/40 backdrop-blur-md border-b border-white/10 flex items-center px-4 gap-2 z-20 shrink-0">
+          <div className="h-8 bg-black/60 border-b border-white/10 flex items-center px-4 gap-2 z-20 shrink-0">
             <div className="w-2 h-2 rounded-full bg-red-500/50" />
             <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
             <div className="w-2 h-2 rounded-full bg-green-500/50" />
@@ -360,7 +360,7 @@ const AppCard = ({ app }: { app: (typeof mobileApps)[0] }) => {
   return (
     <Reveal
       y={30}
-      className="group flex flex-col p-8 md:p-12 rounded-[3rem] border border-white/5 bg-neutral-900/40 backdrop-blur-md relative overflow-hidden"
+      className="group flex flex-col p-8 md:p-12 rounded-[3rem] border border-white/5 bg-neutral-900/50 relative overflow-hidden"
     >
       {/* Background Radial Glow */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 blur-[120px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none z-0" />
@@ -488,7 +488,7 @@ export default function VedrastoresCaseStudy() {
       <GrainOverlay />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/50 backdrop-blur-md">
+      <nav className="fixed top-0 left-0 right-0 z-50 h-20 border-b border-white/5 bg-black/90 md:bg-black/50 md:backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-6 flex items-center justify-between">
           <Link
             href="/#works"

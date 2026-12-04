@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { projectHref, projects } from "@/lib/projects";
 import { useLazyGsap } from "@/lib/useLazyGsap";
 
@@ -42,8 +42,19 @@ export default function ProjectReel() {
     return () => gsap.set(tilt, { clearProps: "transform" });
   });
 
+  // The drift stops once the reel has scrolled away, so an endless animation
+  // isn't restyled on every frame of the rest of the page.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(([entry]) => root.toggleAttribute("data-offscreen", !entry.isIntersecting));
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="reel relative w-full" aria-label="Selected projects">
+    <div ref={rootRef} className="reel relative w-full" aria-label="Selected projects">
       <div ref={tiltRef} className="reel-tilt">
         {/* Spacing sits on each item, not as a gap, so one copy is exactly half
             the track and the -50% loop has no seam. */}
@@ -97,6 +108,9 @@ export default function ProjectReel() {
         .reel-track {
           transform: rotateX(12deg) rotateZ(-1.5deg);
           animation: reel 70s linear infinite;
+        }
+        .reel[data-offscreen] .reel-track {
+          animation-play-state: paused;
         }
         /* Pause on hover (pointer devices only, so a tap on a phone opens). */
         @media (hover: hover) {

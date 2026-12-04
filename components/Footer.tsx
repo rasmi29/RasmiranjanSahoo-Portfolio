@@ -91,7 +91,7 @@ const BackToTop = () => {
           exit={{ opacity: 0, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 md:bottom-8 md:right-8 md:h-14 md:w-14 md:rounded-none bg-neutral-900/80 backdrop-blur-md text-white shadow-2xl transition-colors hover:border-emerald-500 hover:text-emerald-500"
+          className="fixed bottom-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 md:bottom-8 md:right-8 md:h-14 md:w-14 md:rounded-none bg-neutral-900/95 md:bg-neutral-900/80 md:backdrop-blur-md text-white shadow-2xl transition-colors hover:border-emerald-500 hover:text-emerald-500"
           aria-label="Back to top"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -277,7 +277,7 @@ export default function Footer() {
       <BackToTop />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 h-[520px] w-[1000px] -translate-x-1/2 rounded-full bg-emerald-500/[0.08] blur-[120px]"
+        className="pointer-events-none absolute -top-[19rem] left-1/2 h-[760px] w-[1240px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(16,185,129,0.08),transparent)]"
       />
 
       {/* What I build, in two rows (React Bits' Scroll Velocity) that run

@@ -4,8 +4,9 @@
  * Replaces the 10 separate copies of an <img> pulling
  * https://grainy-gradients.vercel.app/noise.svg — a third-party deployment
  * we don't control that sat on top of the entire visual identity.
- * The texture is now an inline data-URI in globals.css (`.grain-texture`),
- * so it costs zero network requests and works offline.
+ * The texture is now a self-hosted 11 KB tile (public/grain.webp, used by
+ * `.grain-texture` in globals.css) with the noise's contrast baked in, so
+ * no filter runs on these section-sized layers while the page scrolls.
  */
 export default function GrainOverlay({
   className = "",

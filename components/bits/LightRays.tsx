@@ -13,6 +13,11 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
  * (the light has no fine detail) and dithered, so the dark gradient doesn't
  * band. It pauses off-screen and in background tabs, and draws a single
  * still frame under prefers-reduced-motion.
+ *
+ * Kept light for low-end devices: the light holds still while the page is
+ * scrolling (the drift is slow, so a pause isn't seen, and the frames go to
+ * the scroll), and on touch screens or devices with few cores or little
+ * memory it draws at 30 fps and a lower resolution.
  */
 export interface LightRaysProps {
   /** Ray colour. */
@@ -164,6 +169,14 @@ export default function LightRays({
     let uniforms: Record<string, WebGLUniformLocation | null> | null = null;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+    const throttled = lowEnd || !finePointer.matches;
+    const minFrame = throttled ? 1000 / 30 - 2 : 0;
+    const resolution = lowEnd ? 0.65 : 1;
+    let scrolling = false;
+    let scrollTimer = 0;
+    let lastDraw = 0;
 
     let width = 1;
     let height = 1;
@@ -178,7 +191,7 @@ export default function LightRays({
 
     const resize = () => {
       const s = settingsRef.current;
-      const scale = Math.min(window.devicePixelRatio || 1, s.dpr) * s.quality;
+      const scale = Math.min(window.devicePixelRatio || 1, s.dpr) * s.quality * resolution;
       width = container.clientWidth;
       height = container.clientHeight;
       canvas.width = Math.max(1, Math.round(width * scale));
@@ -235,6 +248,11 @@ export default function LightRays({
 
     const frame = (now: number) => {
       raf = 0;
+      if (now - lastDraw < minFrame) {
+        wake();
+        return;
+      }
+      lastDraw = now;
       const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
       const s = settingsRef.current;
@@ -252,7 +270,7 @@ export default function LightRays({
     };
 
     const wake = () => {
-      if (!raf && uniforms && visible && !document.hidden && !reduced.matches) {
+      if (!raf && uniforms && visible && !scrolling && !document.hidden && !reduced.matches) {
         raf = requestAnimationFrame(frame);
       }
     };
@@ -274,6 +292,18 @@ export default function LightRays({
     };
     const onLeave = () => {
       aim.pointer = false;
+    };
+    // Hold the light still while the page scrolls; pick up 150ms after it stops.
+    const onScroll = () => {
+      if (!scrolling) {
+        scrolling = true;
+        sleep();
+      }
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+        wake();
+      }, 150);
     };
 
     const ro = new ResizeObserver(resize);
@@ -307,6 +337,7 @@ export default function LightRays({
       ro.observe(container);
       io.observe(container);
       window.addEventListener('pointermove', onPointer, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       document.documentElement.addEventListener('pointerleave', onLeave);
       document.addEventListener('visibilitychange', onVisibility);
       reduced.addEventListener('change', onMotionChange);
@@ -319,6 +350,8 @@ export default function LightRays({
     return () => {
       sleep();
       window.clearTimeout(poll);
+      window.clearTimeout(scrollTimer);
+      window.removeEventListener('scroll', onScroll);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener('pointermove', onPointer);
