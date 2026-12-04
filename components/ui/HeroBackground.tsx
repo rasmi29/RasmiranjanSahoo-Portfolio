@@ -4,17 +4,20 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { onIntroDone } from "@/lib/intro";
 
-const DarkVeil = dynamic(() => import("@/components/bits/DarkVeil"), { ssr: false });
+const LightRays = dynamic(() => import("@/components/bits/LightRays"), { ssr: false });
 
 /**
- * The hero's background: React Bits' Dark Veil, tinted emerald.
+ * The hero's background: emerald light rays falling from above the name
+ * (components/bits/LightRays), leaning toward the cursor on a mouse and
+ * swaying slowly on touch screens. The light sits on the name and fades out
+ * before the copy, so the text keeps its contrast.
  *
- * A CSS glow paints with the HTML and stays as the fallback (no WebGL, or
- * before the veil arrives). The WebGL veil mounts once the first-visit intro
- * curtain has lifted and the browser is idle, so it never competes with first
- * paint, and it fades in over the glow as it starts. Dark Veil pauses itself
- * off-screen and in background tabs, and draws one still frame under
- * prefers-reduced-motion.
+ * A CSS cone of the same light paints with the HTML and stays as the fallback
+ * (no WebGL, or before the rays arrive). The WebGL rays mount once the
+ * first-visit intro curtain has lifted and the browser is idle, so they never
+ * compete with first paint, and fade in over the cone. Above both: a faint
+ * glow along the foot for the project reel to sit on, and a vignette that
+ * keeps the edges dark.
  */
 export default function HeroBackground() {
   const [mounted, setMounted] = useState(false);
@@ -37,21 +40,10 @@ export default function HeroBackground() {
 
   return (
     <div aria-hidden="true" data-hero-bg="" className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-neutral-950">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_25%_45%,rgba(16,185,129,0.16),transparent_70%)]" />
-      {/* dpr 1 and a lower field resolution: the veil is soft light with no
-          fine detail, so on 2–3× screens it looks the same and draws a
-          quarter of the pixels or fewer. */}
-      {mounted && (
-        <DarkVeil
-          color="#10b981"
-          speed={0.4}
-          glow={0.35}
-          grain={0.04}
-          brightness={0.85}
-          dpr={1}
-          quality={0.4}
-        />
-      )}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_70%_at_50%_-12%,rgba(52,211,153,0.2),rgba(16,185,129,0.06)_45%,transparent_75%)]" />
+      {mounted && <LightRays color="#34d399" background="#0a0a0a" speed={0.8} spread={0.5} length={0.9} intensity={0.95} mouseInfluence={0.18} quality={0.6} dpr={1} />}
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(ellipse_60%_55%_at_50%_100%,rgba(16,185,129,0.1),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_75%_at_50%_40%,transparent_55%,rgba(0,0,0,0.55))]" />
     </div>
   );
 }

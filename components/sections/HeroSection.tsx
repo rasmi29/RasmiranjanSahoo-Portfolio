@@ -1,13 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
-import {
-  motion,
-  useSpring,
-  useMotionValue,
-  useReducedMotion,
-  type MotionValue,
-} from "framer-motion";
+import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import HeroBackground from "@/components/ui/HeroBackground";
 import { useLazyGsap } from "@/lib/useLazyGsap";
@@ -31,30 +25,6 @@ const LAST_NAME = "SAHOO".split("");
 
 /** Stagger for the CSS entrance: sets the `--d` delay that `.hero-in` reads. */
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
-
-const Spotlight = ({
-  mouseX,
-  mouseY,
-}: {
-  mouseX: MotionValue<number>;
-  mouseY: MotionValue<number>;
-}) => (
-  <motion.div
-    className="pointer-events-none absolute z-10 -inset-px overflow-hidden rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-    aria-hidden="true"
-  >
-    <motion.div
-      className="absolute h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_70%)] blur-2xl"
-      style={{
-        x: mouseX,
-        y: mouseY,
-        translateX: "-50%",
-        translateY: "-50%",
-        willChange: "transform",
-      }}
-    />
-  </motion.div>
-);
 
 /** Genuinely magnetic — the button now follows the cursor within its bounds. */
 const MagneticButton = ({
@@ -122,7 +92,7 @@ export default function HeroSection() {
   /*
    * Scroll-out, scrubbed from the hero's top leaving the screen to its bottom
    * leaving: the content sinks at a third of the scroll speed and shrinks,
-   * the two name lines slide apart, and the veil drifts and dims, so the
+   * the two name lines slide apart, and the light drifts and dims, so the
    * Works sheet (which overlaps the hero's foot) seems to ride up over it.
    * The hero's overflow-hidden clips whatever sinks below its edge.
    * Nothing moves under prefers-reduced-motion.
@@ -142,30 +112,17 @@ export default function HeroSection() {
       .to(q("[data-hero-reel]"), { yPercent: 40, opacity: 0.3 }, 0);
   });
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { damping: 25, stiffness: 150, mass: 0.5 };
-  const smoothX = useSpring(mouseX, springConfig);
-  const smoothY = useSpring(mouseY, springConfig);
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
   return (
     <section
       ref={containerRef}
       id="home"
-      onMouseMove={handleMouseMove}
       // pb: the Works sheet overlaps the hero's foot by -mt-10 / md:-mt-14.
       // isolate: keeps the z-30 layers inside the hero, under that sheet.
       className="group relative isolate min-h-[100svh] pt-20 md:pt-24 pb-12 md:pb-16 w-full flex flex-col overflow-hidden bg-neutral-950 text-white selection:bg-white/30"
     >
-      <GrainOverlay />
+      {/* Light grain: on the near-black around the rays, more read as grey dust. */}
+      <GrainOverlay opacity="opacity-[0.07]" />
       <HeroBackground />
-      <Spotlight mouseX={smoothX} mouseY={smoothY} />
 
       <div className="relative z-30 flex w-full flex-1 items-center justify-center">
       <div
