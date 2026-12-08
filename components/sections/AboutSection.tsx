@@ -11,6 +11,7 @@ import WordReveal from "@/components/ui/WordReveal";
 import ResumeLink from "@/components/resume/ResumeLink";
 import EducationScores from "@/components/ui/EducationScores";
 import ProfileCard from "@/components/bits/ProfileCard";
+import GravitonesIdCard from "@/components/ui/GravitonesIdCard";
 import { useLazyGsap } from "@/lib/useLazyGsap";
 import { useReveal } from "@/lib/useReveal";
 import { AVAILABILITY, PORTRAIT, STATS, STUDIO } from "@/lib/site";
@@ -172,31 +173,39 @@ export default function AboutSection() {
                   under the header on a laptop: the card frame and the rest of
                   the column take about 18rem, plus 6rem above it and a margin
                   below. */}
-              <figure className="m-0 flex items-end gap-4 sm:block">
-                <ProfileCard
-                  name="Rasmiranjan Sahoo"
-                  title="Full-stack & React Native developer"
-                  infoClassName="max-sm:hidden"
-                  tileClassName="lg:max-h-[max(16rem,calc(100svh-25.5rem))]"
-                  radius={18}
-                  holo={0.35}
-                  glare={0.45}
-                  tiltStrength={10}
-                  parallax={10}
-                  className="group w-36 shrink-0 sm:w-full sm:max-w-md"
-                >
-                  <Image
-                    src={PORTRAIT.portrait.src}
-                    alt={PORTRAIT.alt}
-                    fill
-                    sizes="(max-width: 640px) 144px, (max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-[50%_25%] grayscale transition-[filter] duration-700 group-hover:grayscale-0"
-                  />
-                </ProfileCard>
-                <figcaption className="max-w-md text-xs leading-relaxed text-neutral-400 sm:mt-3">
-                  {PORTRAIT.caption}
-                </figcaption>
-              </figure>
+              {/* On large, capable screens the photo becomes a Gravitones ID card
+                  hanging on a lanyard; the server HTML and everyone else keep
+                  the photo below. */}
+              <GravitonesIdCard
+                className="-mx-8 h-[max(28rem,calc(100svh-19rem))] [mask-image:linear-gradient(to_bottom,transparent,black_16%,black_92%,transparent)]"
+                fallback={
+                  <figure className="m-0 flex items-end gap-4 sm:block">
+                    <ProfileCard
+                      name="Rasmiranjan Sahoo"
+                      title="Full-stack & React Native developer"
+                      infoClassName="max-sm:hidden"
+                      tileClassName="lg:max-h-[max(16rem,calc(100svh-25.5rem))]"
+                      radius={18}
+                      holo={0.35}
+                      glare={0.45}
+                      tiltStrength={10}
+                      parallax={10}
+                      className="group w-36 shrink-0 sm:w-full sm:max-w-md"
+                    >
+                      <Image
+                        src={PORTRAIT.portrait.src}
+                        alt={PORTRAIT.alt}
+                        fill
+                        sizes="(max-width: 640px) 144px, (max-width: 1024px) 100vw, 40vw"
+                        className="object-cover object-[50%_25%] grayscale transition-[filter] duration-700 group-hover:grayscale-0"
+                      />
+                    </ProfileCard>
+                    <figcaption className="max-w-md text-xs leading-relaxed text-neutral-400 sm:mt-3">
+                      {PORTRAIT.caption}
+                    </figcaption>
+                  </figure>
+                }
+              />
 
               {/* Phones skip this row: the hero already shows the same three
                   numbers one scroll up. */}
