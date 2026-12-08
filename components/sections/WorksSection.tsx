@@ -8,33 +8,38 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import SwipeDots, { useSnapIndex } from "@/components/ui/SwipeDots";
 import { ProjectCard } from "@/components/work/ProjectCards";
 import ProjectStack, { stackCardScrollTop, stackSlotId } from "@/components/work/ProjectStack";
+import ShowcaseGallery from "@/components/work/ShowcaseGallery";
 import { scrollToTarget } from "@/lib/smoothScroll";
-import { ledByMe, projects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
+import { showcase } from "@/lib/showcase";
 import { AUTHOR, STUDIO } from "@/lib/site";
 import Reveal from "@/components/ui/Reveal";
 
-const atGravitones = projects.filter((p) => p.engagement === "Gravitones");
-const ledAtGravitones = atGravitones.filter(ledByMe).length;
-/* The rest of the Gravitones work, e.g. Hike Cinema, where the role is frontend. */
-const frontendAtGravitones = atGravitones.length - ledAtGravitones;
-const freelance = projects.filter((p) => p.engagement === "Freelance").length;
-const personal = projects.filter((p) => p.engagement === "Personal").length;
-
 /*
- * The platforms you led pile up as big cards; everything else sits below.
- * The old category filter is gone: nine projects in six categories left most
- * filters showing one or two cards. /works still lists every project.
+ * Three kinds of work, each in its own part of the section:
+ *   1. UI showcase: live sites, judged by their interface (lib/showcase.ts).
+ *   2. Products & freelance: my own products and my own client's work.
+ *   3. Company projects: platforms built at Gravitones, piled up as big cards.
+ * Wayline and QuickBite are UI builds, so they live in the showcase only.
+ * /works still lists every project.
  */
-const stacked = projects.filter(ledByMe);
-const more = projects.filter((p) => !ledByMe(p));
+const UI_BUILDS = new Set(["wayline-landing", "quickbite-landing"]);
+const company = projects.filter((p) => p.engagement === "Gravitones");
+const products = projects.filter((p) => p.engagement !== "Gravitones" && !UI_BUILDS.has(p.slug));
+
+const parts = [
+  { id: "works-showcase", title: "UI showcase", count: showcase.length },
+  { id: "works-products", title: "Products & freelance", count: products.length },
+  { id: "works-company", title: "Company projects", count: company.length },
+];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The five led platforms as a numbered index beside the heading (large
- * screens, where that space was empty). Each entry jumps to its card in the
- * stack below, at the point where that card has just pinned on top, then
- * moves focus to the card's link. Plain #anchors without JavaScript.
+ * The company platforms as a numbered index beside their heading (large
+ * screens). Each entry jumps to its card in the stack below, at the point
+ * where that card has just pinned on top, then moves focus to the card's
+ * link. Plain #anchors without JavaScript.
  */
 function StackIndex() {
   const jump = (e: React.MouseEvent<HTMLAnchorElement>, slug: string, i: number) => {
@@ -48,17 +53,17 @@ function StackIndex() {
     slot.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
   };
   return (
-    <nav aria-labelledby="stack-index-label" className="hidden lg:col-span-5 lg:block">
+    <nav aria-labelledby="stack-index-label" className="hidden lg:block">
       <p id="stack-index-label" className="mb-4 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-        Lead developer on
+        At Gravitones
       </p>
       <Reveal as="ol" items stagger={0.06} y={16} className="border-t border-white/10">
-        {stacked.map((p, i) => (
+        {company.map((p, i) => (
           <li key={p.slug}>
             <a
               href={`#${stackSlotId(p.slug)}`}
               onClick={(e) => jump(e, p.slug, i)}
-              className="group/index flex items-center gap-4 border-b border-white/10 px-2 py-3.5 transition-colors hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400"
+              className="group/index flex items-center gap-4 border-b border-white/10 px-2 py-3 transition-colors hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400"
             >
               <span className="font-mono text-xs text-neutral-500">{pad(i + 1)}</span>
               <span
@@ -81,9 +86,23 @@ function StackIndex() {
   );
 }
 
+function PartHeader({ n, id, kicker, title, children }: { n: number; id: string; kicker: string; title: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-8 md:mb-12">
+      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-emerald-400">
+        {pad(n)} / {kicker}
+      </p>
+      <h3 id={id} className="text-3xl font-bold tracking-tighter text-white md:text-5xl">
+        {title}
+      </h3>
+      <p className="mt-4 max-w-2xl text-base font-light leading-relaxed text-neutral-300 md:text-lg">{children}</p>
+    </div>
+  );
+}
+
 export default function WorksSection() {
   const rowRef = useRef<HTMLDivElement>(null);
-  const activeCard = useSnapIndex(rowRef, more.length);
+  const activeCard = useSnapIndex(rowRef, products.length);
 
   return (
     /* A sheet that rides up over the hero (see HeroSection's scroll-out).
@@ -97,7 +116,7 @@ export default function WorksSection() {
       <GrainOverlay />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="mb-10 md:mb-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+        <div className="mb-16 md:mb-24 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
             <Eyebrow>01 / PORTFOLIO</Eyebrow>
             <RevealHeading
@@ -106,32 +125,74 @@ export default function WorksSection() {
               lines={[{ text: "Selected" }, { text: "Works.", className: "text-neutral-500" }]}
             />
             <Reveal as="p" className="mt-6 max-w-xl text-lg font-light leading-relaxed text-neutral-300">
-              {projects.length} products from the last year — {ledAtGravitones} as lead developer at Gravitones,{" "}
-              {frontendAtGravitones > 0 && <>{frontendAtGravitones} as frontend developer there, </>}
-              {freelance} for my own {freelance === 1 ? "client" : "clients"} and {personal} personal{" "}
-              {personal === 1 ? "build" : "builds"}. Every card says which.
+              Three kinds of work: live sites to judge the interface by, products of my own and for my own
+              client, and the platforms I build as a developer at Gravitones.
             </Reveal>
           </div>
-          <StackIndex />
+          <nav aria-label="Parts of this section" className="mt-10 lg:col-span-5 lg:mt-0">
+            <Reveal as="ol" items stagger={0.06} y={16} className="border-t border-white/10">
+              {parts.map((part, i) => (
+                <li key={part.id}>
+                  <a
+                    href={`#${part.id}`}
+                    className="group/part flex items-center gap-4 border-b border-white/10 px-2 py-3.5 transition-colors hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400"
+                  >
+                    <span className="font-mono text-xs text-neutral-500">{pad(i + 1)}</span>
+                    <span className="flex-1 text-lg font-medium tracking-tight text-neutral-200 transition-colors group-hover/part:text-white">
+                      {part.title}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">{part.count}</span>
+                    <span aria-hidden="true" className="text-neutral-600 transition-[color,translate] duration-300 group-hover/part:translate-y-0.5 group-hover/part:text-white">
+                      ↓
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </Reveal>
+          </nav>
         </div>
 
-        <ProjectStack projects={stacked} />
+        {/* 1. UI showcase */}
+        <section aria-labelledby="works-showcase" className="scroll-mt-24">
+          <PartHeader n={1} id="works-showcase" kicker="Interface" title="UI showcase">
+            Live sites built with motion and an eye for detail. Open any of them: they are the real thing.
+          </PartHeader>
+          <ShowcaseGallery />
+        </section>
 
-        <div className="mt-20 mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 md:mt-32 md:mb-10">
-          <h3 className="text-2xl font-bold tracking-tighter text-white md:text-4xl">More work</h3>
-          <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Frontend, freelance &amp; personal</p>
-        </div>
-        {/* Phones: a row to swipe through (cards peek in from the right);
-            from md up, the grid. */}
-        <div
-          ref={rowRef}
-          className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
-        >
-          {more.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
-          ))}
-        </div>
-        <SwipeDots count={more.length} active={activeCard} />
+        {/* 2. Products & freelance */}
+        <section aria-labelledby="works-products" className="mt-24 scroll-mt-24 md:mt-36">
+          <PartHeader n={2} id="works-products" kicker="Own work" title="Products & freelance">
+            Products I designed and run myself, and software for my own client, from the first idea to the
+            live site.
+          </PartHeader>
+          {/* Phones: a row to swipe through; from md up, the grid. */}
+          <div
+            ref={rowRef}
+            className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+          >
+            {products.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
+          </div>
+          <SwipeDots count={products.length} active={activeCard} />
+        </section>
+
+        {/* 3. Company projects */}
+        <section aria-labelledby="works-company" className="mt-24 scroll-mt-24 md:mt-36">
+          <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-7">
+              <PartHeader n={3} id="works-company" kicker="Gravitones" title="Company projects">
+                Platforms built at Gravitones: apps, portals and the APIs behind them, in use by real
+                customers. Each card says what my role was.
+              </PartHeader>
+            </div>
+            <div className="mb-12 lg:col-span-5">
+              <StackIndex />
+            </div>
+          </div>
+          <ProjectStack projects={company} />
+        </section>
 
         <div className="mt-16 flex flex-col items-center justify-center gap-8 border-t border-white/10 pt-12 sm:flex-row md:mt-24 md:pt-16">
           <Link

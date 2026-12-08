@@ -178,7 +178,7 @@ export const projects: Project[] = [
     metaDescription:
       "An interview-prep platform I designed and built solo: 4,600+ questions over 31 topics, roadmaps, flashcards and mock interviews. Static Next.js, offline PWA.",
     description:
-      "4,600+ interview questions across 31 topics — each with a quick answer, a diagram and code — plus roadmaps, flashcards and mock interviews. No server, no login.",
+      "4,660 interview questions across 31 topics — each with a quick answer, a diagram and code — plus roadmaps, flashcards and mock interviews. No server, no login.",
     year: "2026",
     type: "Web",
     engagement: "Personal",
