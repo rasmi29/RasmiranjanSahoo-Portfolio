@@ -34,6 +34,8 @@ export interface BuildStory {
 }
 
 const W = "/Projects/wayline";
+const P = "/Projects/paisaroz";
+const N = "/Projects/nextround";
 
 export const buildStories: BuildStory[] = [
   {
@@ -154,6 +156,236 @@ export const buildStories: BuildStory[] = [
     ],
     credit:
       "A personal project: brand, design and front-end by me. Wayline is a concept — the site is a design and front-end showcase, and the app it advertises is not a real product.",
+  },
+  {
+    slug: "paisaroz",
+    intro:
+      "Paisaroz is my own product: a daily spend tracker built for how people in India actually pay — GPay, PhonePe, Paytm, cards and cash, often all in one day. You type '250 swiggy gpay' and it is logged. The app answers one question on its front screen: how much can I safely spend today?",
+    chapters: [
+      {
+        eyebrow: "01 / The problem",
+        title: "Built for how India pays.",
+        body: [
+          "Most money apps ask to read your SMS inbox, push credit offers, or need ten taps to add one expense. So people stop logging by the second week.",
+          "Paisaroz goes the other way: no SMS access, no bank linking, no ads, no loans. Every entry carries the payment method, because 'how much went out through GPay this month?' is a question people really ask.",
+        ],
+        image: {
+          src: `${P}/today.webp`,
+          alt: "The Paisaroz Today screen: ₹303 safe to spend today, the quick-add box with '250 swiggy gpay', and today's entries with their payment methods",
+          width: 1600,
+          height: 1000,
+          caption: "The Today screen: one number, one input, and today's list.",
+        },
+      },
+      {
+        eyebrow: "02 / Quick add",
+        title: "One line, about five seconds.",
+        body: [
+          "The quick-add parser reads plain words. '250 swiggy gpay' becomes ₹250, the Food delivery category and GPay. '+52000 salary' is income. Words like 'yesterday' set the date.",
+          "The parser lives in a shared package that the web app and the API both use, along with the rest of the money rules: amounts stored as whole paise so rupees never pick up rounding errors, and dates worked out in Indian time.",
+        ],
+        image: {
+          src: `${P}/entries.webp`,
+          alt: "The Entries screen for December 2026: ₹530 spent, ₹52,000 income, and five entries each tagged with a category and GPay, PhonePe or Cash",
+          width: 1600,
+          height: 1000,
+        },
+      },
+      {
+        eyebrow: "03 / Safe to spend",
+        title: "A number you can act on.",
+        body: [
+          "A monthly budget is hard to feel on the 9th. So Paisaroz turns it into a daily figure: what is left of the budget, spread over the days left, minus what you spent today. The month can start on payday instead of the 1st.",
+        ],
+        points: [
+          {
+            title: "Budgets that start on payday",
+            body: "One everyday budget, with optional limits per category. Rent, bills and EMIs are kept out of the daily number.",
+            image: {
+              src: `${P}/budgets.webp`,
+              alt: "The Budgets screen: a ₹20,000 everyday budget with ₹530 spent, and category rows for Food & dining, Food delivery and Transport",
+              width: 1600,
+              height: 1000,
+            },
+          },
+          {
+            title: "Where it went, and how you paid",
+            body: "Reports split the month by category and by payment method, with a day-by-day view underneath.",
+            image: {
+              src: `${P}/reports.webp`,
+              alt: "The Reports screen: spending split by category and by payment method — GPay 58%, PhonePe 34%, Cash 8%",
+              width: 1600,
+              height: 1000,
+            },
+          },
+          {
+            title: "A free calculator, no sign-up",
+            body: "The same maths as a public tool page, so people can try the idea before they open the app.",
+            image: {
+              src: `${P}/tool.webp`,
+              alt: "The free 'How much can I spend today?' calculator showing ₹391 safe to spend, with the working shown line by line",
+              width: 1600,
+              height: 1000,
+            },
+          },
+        ],
+      },
+      {
+        eyebrow: "04 / Offline first",
+        title: "It works with no network.",
+        body: [
+          "Entries are saved on the phone first, in IndexedDB, so the app opens and logs instantly in a metro tunnel. You can use it as a guest; signing in with Google only adds sync and backup.",
+          "Sync is where bugs hide, so it is built carefully: ids that sort by time (UUIDv7), a per-account lock so two devices cannot sync over each other, a sequence number on every change, and a guard against phones whose clocks are wrong. The API is Express and MongoDB, with backups to S3.",
+        ],
+        figures: [
+          { label: "Automated tests", value: "396" },
+          { label: "Test files", value: "31" },
+          { label: "Code shared by app and API", value: "One package" },
+        ],
+      },
+      {
+        eyebrow: "05 / Trust",
+        title: "Private by design, not by promise.",
+        body: [
+          "Money data is personal, so the privacy rules are part of the build. No SMS permission is ever asked for. The sign-in cookie stays first-party because the site forwards API calls through its own address. Data can be exported as CSV at any time.",
+          "In production the API runs with security headers, rate limits and structured logs, and errors go to Sentry.",
+        ],
+      },
+      {
+        eyebrow: "06 / On the phone",
+        title: "Made for one thumb.",
+        body: [
+          "Paisaroz is a web app you can install on your phone. Quick add sits at the top of Today, a single + button opens it from anywhere, and the whole app follows reduced-motion settings.",
+        ],
+        image: {
+          src: `${P}/mobile.webp`,
+          alt: "Three phone screens of Paisaroz: Today with ₹303 safe to spend, the Entries list, and Reports by category and payment method",
+          width: 1600,
+          height: 1000,
+        },
+      },
+    ],
+    credit:
+      "My own product, in free beta: idea, design, web app and API by me. Paisaroz does not read SMS or connect to bank accounts; every entry is typed in by the user.",
+  },
+  {
+    slug: "nextround",
+    intro:
+      "NextRound is my own interview-prep platform for web, backend and mobile developers: 4,660 questions over 31 topics, from HTML to system design. Every answer has the same shape — a 30-second version, a plain-English deep dive, a real-life example, a diagram and code — and the whole site runs with no server, no database and no login.",
+    chapters: [
+      {
+        eyebrow: "01 / The problem",
+        title: "A place to study, not to scroll.",
+        body: [
+          "Most prep sites are long pages of copied answers, broken up by ads and sign-up walls. I wanted the opposite: one question per page, a fixed structure, and the short answer you would actually say in the first 30 seconds of an interview right at the top.",
+        ],
+        image: {
+          src: `${N}/question.webp`,
+          alt: "A NextRound question page, 'What is a closure in JavaScript?', with Save, Mark as done and Copy quick answer buttons and an 'On this page' section list",
+          width: 1600,
+          height: 1000,
+          caption: "A question page. The section list follows you as you read.",
+        },
+      },
+      {
+        eyebrow: "02 / Content as code",
+        title: "4,660 pages, one template.",
+        body: [
+          "Every question is an MDX file with typed front matter: difficulty, level, type, tags and companies. A schema checks all of it at build time, so a page with a missing field or a wrong topic never reaches the site.",
+          "Diagrams are written as Mermaid text inside the file and drawn in the browser only when one scrolls near, themed for dark and light.",
+        ],
+        image: {
+          src: `${N}/diagram.webp`,
+          alt: "A Mermaid flowchart on a NextRound page showing how makeCounter() creates and keeps a closure",
+          width: 1600,
+          height: 1000,
+        },
+        figures: [
+          { label: "Questions", value: "4,660" },
+          { label: "Topics", value: "31" },
+          { label: "Minimum per topic", value: "150" },
+        ],
+        note: "The answers were drafted with AI under a strict template. The build rejects any page that breaks it, and a question is only marked 'asked in a real interview' with a real source.",
+      },
+      {
+        eyebrow: "03 / Beyond reading",
+        title: "Plans, practice and progress.",
+        body: [
+          "Reading is only half of preparing, so the questions feed several ways to study.",
+        ],
+        points: [
+          {
+            title: "Topic hubs with filters",
+            body: "Search, difficulty, level, type and progress filters. The filter state lives in the address, so a filtered list can be shared.",
+            image: {
+              src: `${N}/topic.webp`,
+              alt: "The React topic hub: 150 questions, a progress bar, a search box and filters, and question rows with a save button",
+              width: 1600,
+              height: 1000,
+            },
+          },
+          {
+            title: "Roadmaps",
+            body: "Four roles, each with 7, 30 and 90-day plans built from real questions. Ticking a question anywhere moves the plan forward.",
+            image: {
+              src: `${N}/roadmap.webp`,
+              alt: "The Frontend 30-day plan: 360 questions over 30 days, listed day by day with HTML and CSS first",
+              width: 1600,
+              height: 1000,
+            },
+          },
+          {
+            title: "Practice",
+            body: "Flashcards with spaced repetition, a 'guess the output' quiz and a timed mock interview where you rate yourself.",
+            image: {
+              src: `${N}/practice.webp`,
+              alt: "The Practice page with Flashcards, Output quiz and Mock interview tabs, showing a JavaScript flashcard",
+              width: 1600,
+              height: 1000,
+            },
+          },
+        ],
+      },
+      {
+        eyebrow: "04 / No server",
+        title: "Everything static, everything yours.",
+        body: [
+          "Every page is generated at build time. Search uses an index built at the same time and loaded only when you open it. Saved questions, progress, notes and streaks stay in your browser, with a versioned backup file you can export and import.",
+          "A hand-written service worker keeps visited and saved pages readable offline. Long lists of links now prefetch only when you hover or touch one, instead of every link that scrolls past — which cut the hosting traffic a single topic page could cause.",
+        ],
+        figures: [
+          { label: "Server or database", value: "None" },
+          { label: "Prefetched while scrolling a topic hub", value: "~5 MB → hover only" },
+        ],
+      },
+      {
+        eyebrow: "05 / Fast on a phone",
+        title: "A showcase landing, a calm study mode.",
+        body: [
+          "The landing page uses 3D, GSAP scroll scenes and React Bits effects; study pages stay quiet so reading comes first. The 3D scene is skipped on small screens and loads only when the browser is idle. One effect, a logo marquee, cost about 700 ms of main-thread time on mobile, so it was replaced with plain CSS.",
+        ],
+        figures: [
+          { label: "Lighthouse Performance, mobile landing", value: "51 → 91" },
+          { label: "Lighthouse Performance, mobile question page", value: "73 → 98" },
+        ],
+        note: "Lighthouse mobile runs on the production build, before and after the performance work.",
+      },
+      {
+        eyebrow: "06 / On the phone",
+        title: "Installable, and built for thumbs.",
+        body: [
+          "Phones get a bottom navigation bar, a collapsible section list on question pages, and a design checked at 360 px. The site installs as an app, and every animation respects reduced-motion settings.",
+        ],
+        image: {
+          src: `${N}/mobile.webp`,
+          alt: "Three phone screens of NextRound: the landing hero, the event-loop question page and the Practice page",
+          width: 1600,
+          height: 1000,
+        },
+      },
+    ],
+    credit:
+      "My own product: idea, design, content system and code by me. Free to use, with no login.",
   },
 ];
 

@@ -243,6 +243,42 @@ export const workInventory: WorkEntry[] = [
     ],
   },
   {
+    id: "paisaroz",
+    name: "Paisaroz",
+    summary: "UPI-first daily spend tracker: type '250 swiggy gpay' to log it, see what is safe to spend today. My own product, in free beta.",
+    role: "Sole developer — product, design, web app and API",
+    period: "Nov 2026 – present",
+    engagement: "Personal",
+    stack: "Next.js, TypeScript, IndexedDB, Express, MongoDB",
+    projectSlug: "paisaroz",
+    surfaces: [
+      {
+        name: "Web app (installable)",
+        kind: "Web",
+        status: "Live",
+        links: [{ label: "paisaroz.vercel.app", href: "https://paisaroz.vercel.app" }],
+      },
+    ],
+  },
+  {
+    id: "nextround",
+    name: "NextRound",
+    summary: "Interview-prep platform: 4,660 questions over 31 topics, with roadmaps, flashcards and mock interviews. My own product.",
+    role: "Sole developer — product, design, content system and build",
+    period: "Dec 2026",
+    engagement: "Personal",
+    stack: "Next.js 16, TypeScript, MDX, Tailwind CSS, GSAP",
+    projectSlug: "nextround",
+    surfaces: [
+      {
+        name: "Website (installable)",
+        kind: "Web",
+        status: "Live",
+        links: [{ label: "interview.rasmiranjan.in", href: "https://interview.rasmiranjan.in" }],
+      },
+    ],
+  },
+  {
     id: "wayline",
     name: "Wayline",
     summary: "Bus-booking brand site with a live seat-lock demo. A personal UI build, not a client product.",
