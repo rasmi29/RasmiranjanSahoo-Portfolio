@@ -62,8 +62,8 @@ export default function GravitonesIdCard({ className }: { className?: string }) 
             cardColor="#0b0d0c"
             finish="glossy"
             metal="graphite"
-            size={0.78}
-            strapLength={0.5}
+            size={0.72}
+            strapLength={0.38}
             cornerRadius={0.25}
             className="h-full w-full cursor-grab active:cursor-grabbing"
           />

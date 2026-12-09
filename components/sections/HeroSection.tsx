@@ -128,12 +128,13 @@ export default function HeroSection() {
       <GrainOverlay opacity="opacity-[0.07]" />
       <HeroBackground />
 
-      <div className="relative z-30 flex w-full flex-1 items-center justify-center">
+      {/* lg and up: two columns inside the header's max-w-7xl container,
+          the copy left-aligned on the left and the ID card on the right, so
+          both line up with the logo and the Resume button above them. */}
+      <div className="relative z-30 flex w-full flex-1 items-center justify-center lg:mx-auto lg:max-w-7xl lg:justify-start lg:px-6">
       <div
         data-hero-content=""
-        // lg: nudged left (the translate property, so GSAP's scroll-out transform
-        // still applies on top) to make room for the ID card on the right.
-        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 lg:-translate-x-[9vw]"
+        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 lg:mx-0 lg:w-[calc(100%-min(34vw,32rem)-2rem)] lg:max-w-none lg:items-start lg:px-0 lg:text-left"
       >
         {/* The entrance is CSS (`hero-in` & co. in globals.css), not JS: the
             hero is in the HTML and visible without waiting for React, and it
@@ -169,7 +170,7 @@ export default function HeroSection() {
           keywords too.
         */}
         <div className="relative">
-          <h1 className="text-[13vw] sm:text-[11vw] lg:text-[7.2vw] leading-[0.85] font-black tracking-tighter">
+          <h1 className="text-[13vw] sm:text-[11vw] lg:text-[min(7.2vw,5.6rem)] leading-[0.85] font-black tracking-tighter">
             <span className="sr-only">
               Rasmiranjan Sahoo — Full-Stack and React Native Developer
             </span>
@@ -233,7 +234,7 @@ export default function HeroSection() {
             answer engine can cite — instead of "engineering digital excellence". */}
         <p
           style={delay(700)}
-          className="hero-in text-base md:text-xl font-light text-neutral-300 max-w-3xl lg:max-w-[50vw] leading-relaxed mt-1"
+          className="hero-in text-base md:text-xl font-light text-neutral-300 max-w-3xl lg:max-w-[40rem] leading-relaxed mt-1"
         >
           {/* The counts live in the stats row below, so they are not said twice.
               Job-first: the studio stays in About and the footer, not here. */}
@@ -273,22 +274,23 @@ export default function HeroSection() {
           ))}
         </dl>
       </div>
-      </div>
 
-      {/* The Gravitones ID card, hanging on the right, lg and up. It hangs
-          from just under the fixed header (top-20), so the strap's wordmark
-          shows. Above the content layer (z-40) so it can be dragged; it stops
-          short of the project reel. The light in HeroBackground points at it. */}
+      {/* The Gravitones ID card, the right column, lg and up. It starts just
+          under the fixed header (-top-6), so the strap's wordmark shows, and
+          ends at this row's foot; the reel's lg:mt-12 keeps it clear of the card. Above
+          the copy (z-40) so it can be dragged. The light in HeroBackground
+          points at it. */}
       <div
         data-hero-id=""
         style={delay(900)}
-        className="hero-in absolute right-[2vw] top-20 bottom-[12.5rem] z-40 hidden w-[26vw] lg:block"
+        className="hero-in absolute -top-6 bottom-0 right-6 z-40 hidden w-[min(34vw,32rem)] lg:block"
       >
         <GravitonesIdCard className="h-full w-full" />
       </div>
+      </div>
 
       {/* The work itself, on the first screen. */}
-      <div data-hero-reel="" style={delay(1080)} className="hero-in relative z-30 mt-2 w-full md:mt-4">
+      <div data-hero-reel="" style={delay(1080)} className="hero-in relative z-30 mt-2 w-full md:mt-4 lg:mt-12">
         <ProjectReel />
       </div>
 

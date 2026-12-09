@@ -16,7 +16,7 @@ const subscribeWide = (onChange: () => void) => {
 };
 const isWide = () => window.matchMedia(WIDE).matches;
 const CORNER = [0.97, -0.12] as const;
-const PHOTO = [0.83, 0.45] as const;
+const PHOTO = [0.78, 0.5] as const;
 
 /**
  * The hero's background: emerald light rays falling from above the name
