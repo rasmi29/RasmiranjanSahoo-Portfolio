@@ -1,20 +1,18 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import Image from "next/image";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { onIntroDone } from "@/lib/intro";
 
 const Lanyard = dynamic(() => import("@/components/bits/Lanyard"), { ssr: false });
 
 const noop = () => () => {};
-/**
- * The hanging card is for large screens with a capable device and motion
- * allowed. Everyone else, and the server HTML, gets `fallback`: the plain
- * photo, which is also what search engines read.
- */
+/** A capable device with motion allowed gets the hanging card; others the still picture. */
 function capable() {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   return (
-    window.matchMedia("(min-width: 1024px)").matches &&
+    window.matchMedia("(min-width: 1280px)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     (nav.hardwareConcurrency ?? 8) > 4 &&
     !nav.connection?.saveData
@@ -22,53 +20,65 @@ function capable() {
 }
 
 /**
- * A Gravitones ID card on a lanyard (React Bits' Lanyard): drag it, throw it,
- * flip it to read the back. three.js loads only once the card's slot nears
- * the screen, so the homepage's first load does not pay for it.
+ * The Gravitones ID card in the hero, right of the name, xl screens only (the
+ * parent hides it below 1280px). On a capable device it hangs from the top of
+ * the hero on a lanyard (React Bits' Lanyard): drag it, throw it, flip it to
+ * read the back. three.js waits until the intro has lifted and the browser is
+ * idle, so it never competes with the hero's first paint. Everyone else, and
+ * the server HTML, sees the card's front as a still picture.
  */
-export default function GravitonesIdCard({ fallback, className }: { fallback: ReactNode; className?: string }) {
+export default function GravitonesIdCard({ className }: { className?: string }) {
   const ok = useSyncExternalStore(noop, capable, () => false);
-  const slotRef = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const slot = slotRef.current;
-    if (!ok || !slot) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    io.observe(slot);
-    return () => io.disconnect();
+    if (!ok) return;
+    const hasIdle = "requestIdleCallback" in window;
+    let handle = 0;
+    const stop = onIntroDone(() => {
+      handle = hasIdle
+        ? window.requestIdleCallback(() => setReady(true), { timeout: 2000 })
+        : window.setTimeout(() => setReady(true), 300);
+    });
+    return () => {
+      stop();
+      if (hasIdle) window.cancelIdleCallback(handle);
+      else window.clearTimeout(handle);
+    };
   }, [ok]);
 
-  if (!ok) return <>{fallback}</>;
-
   return (
-    <div ref={slotRef} className={className}>
+    <div className={className}>
       <p className="sr-only">
-        Rasmiranjan Sahoo&apos;s Gravitones ID card: Software Development Engineer since October 2025. Drag the card to
-        swing it.
+        Rasmiranjan Sahoo&apos;s Gravitones ID card: Software Development Engineer since October 2025.
       </p>
-      {near && (
-        <Lanyard
-          frontImage="/id-card/front.webp"
-          backImage="/id-card/back.webp"
-          strapImage="/id-card/strap.webp"
-          strapColor="#0b0d0c"
-          cardColor="#0b0d0c"
-          finish="glossy"
-          metal="graphite"
-          size={0.62}
-          strapLength={0.45}
-          cornerRadius={0.25}
-          className="h-full w-full cursor-grab active:cursor-grabbing"
-        />
+      {ok ? (
+        ready && (
+          <Lanyard
+            frontImage="/id-card/front.webp"
+            backImage="/id-card/back.webp"
+            strapImage="/id-card/strap.webp"
+            strapColor="#0b0d0c"
+            cardColor="#0b0d0c"
+            finish="glossy"
+            metal="graphite"
+            size={0.78}
+            strapLength={0.42}
+            cornerRadius={0.25}
+            className="h-full w-full cursor-grab active:cursor-grabbing"
+          />
+        )
+      ) : (
+        <div className="flex h-full items-center justify-center pt-16">
+          <Image
+            src="/id-card/front.webp"
+            alt=""
+            width={1024}
+            height={1440}
+            sizes="(min-width: 1280px) 22vw, 1px"
+            className="w-[min(78%,300px)] rounded-[22px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.08)]"
+          />
+        </div>
       )}
     </div>
   );

@@ -8,7 +8,7 @@ import { useLazyGsap } from "@/lib/useLazyGsap";
 import { AVAILABILITY, STATS } from "@/lib/site";
 import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
-import HeroProfileCard from "@/components/ui/HeroProfileCard";
+import GravitonesIdCard from "@/components/ui/GravitonesIdCard";
 
 /** Proof on the first screen, from the same sources the rest of the site uses. */
 const heroStats = [
@@ -110,6 +110,7 @@ export default function HeroSection() {
       .to(q("[data-hero-content]"), { opacity: 0, ease: "power1.in", duration: 0.65 }, 0)
       .to(q('[data-hero-line="first"]'), { xPercent: -14 }, 0)
       .to(q('[data-hero-line="last"]'), { xPercent: 14 }, 0)
+      .to(q("[data-hero-id]"), { opacity: 0, ease: "power1.in", duration: 0.65 }, 0)
       .to(q("[data-hero-bg]"), { yPercent: 30, opacity: 0.35 }, 0)
       .to(q("[data-hero-reel]"), { yPercent: 40, opacity: 0.3 }, 0);
   });
@@ -129,7 +130,9 @@ export default function HeroSection() {
       <div className="relative z-30 flex w-full flex-1 items-center justify-center">
       <div
         data-hero-content=""
-        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6"
+        // xl: nudged left (the translate property, so GSAP's scroll-out transform
+        // still applies on top) to make room for the ID card on the right.
+        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 xl:-translate-x-[5vw]"
       >
         {/* The entrance is CSS (`hero-in` & co. in globals.css), not JS: the
             hero is in the HTML and visible without waiting for React, and it
@@ -257,17 +260,18 @@ export default function HeroSection() {
             </div>
           ))}
         </dl>
-
-        {/* React Bits ProfileCard just right of this column, xl only. Inside
-            the column, so the scroll-out moves, shrinks and fades it too. */}
-        <div
-          data-hero-card=""
-          style={delay(1000)}
-          className="hero-in absolute left-full top-1/2 ml-[2vw] hidden w-[clamp(190px,15vw,250px)] -translate-y-1/2 text-left xl:block"
-        >
-          <HeroProfileCard />
-        </div>
       </div>
+      </div>
+
+      {/* The Gravitones ID card, hanging from the top on the right, xl only.
+          Above the content layer (z-40) so it can be dragged; it stops short
+          of the project reel. The light in HeroBackground points at it. */}
+      <div
+        data-hero-id=""
+        style={delay(900)}
+        className="hero-in absolute right-[2vw] top-0 bottom-[12.5rem] z-40 hidden w-[26vw] xl:block"
+      >
+        <GravitonesIdCard className="h-full w-full" />
       </div>
 
       {/* The work itself, on the first screen. */}

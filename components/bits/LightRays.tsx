@@ -38,8 +38,15 @@ export interface LightRaysProps {
   /** Fraction of the CSS-pixel size the canvas renders at. */
   quality?: number;
   dpr?: number;
+  /** Where the light comes from, as fractions of the width and height (y below 0 is above the top edge). */
+  origin?: readonly [number, number];
+  /** Where the rays point at rest, as fractions of the width and height. */
+  target?: readonly [number, number];
   className?: string;
 }
+
+const TOP_CENTRE = [0.5, -0.18] as const;
+const STRAIGHT_DOWN = [0.5, 1] as const;
 
 type Settings = Required<Omit<LightRaysProps, 'className'>>;
 
@@ -116,15 +123,17 @@ export default function LightRays({
   mouseInfluence = 0.15,
   quality = 0.6,
   dpr = 1,
+  origin = TOP_CENTRE,
+  target = STRAIGHT_DOWN,
   className = '',
 }: LightRaysProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings>({
-    color, background, speed, spread, length, intensity, distortion, followMouse, mouseInfluence, quality, dpr,
+    color, background, speed, spread, length, intensity, distortion, followMouse, mouseInfluence, quality, dpr, origin, target,
   });
   useLayoutEffect(() => {
     settingsRef.current = {
-      color, background, speed, spread, length, intensity, distortion, followMouse, mouseInfluence, quality, dpr,
+      color, background, speed, spread, length, intensity, distortion, followMouse, mouseInfluence, quality, dpr, origin, target,
     };
   });
 
@@ -198,8 +207,8 @@ export default function LightRays({
       canvas.height = Math.max(1, Math.round(height * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
       if (!aim.ready) {
-        aim.x = aim.tx = width / 2;
-        aim.y = aim.ty = height;
+        aim.x = aim.tx = width * s.target[0];
+        aim.y = aim.ty = height * s.target[1];
         aim.ready = true;
       }
       if (!raf) draw();
@@ -209,11 +218,15 @@ export default function LightRays({
       if (!uniforms) return;
       const s = settingsRef.current;
       const k = canvas.width / Math.max(width, 1);
-      const ox = width / 2;
-      const oy = -0.18 * height;
-      // Straight down, turned part of the way toward the aim point.
-      let dx = 0;
-      let dy = 1;
+      const ox = width * s.origin[0];
+      const oy = height * s.origin[1];
+      // Toward the resting target (straight down by default), turned part of
+      // the way toward the aim point.
+      let dx = width * s.target[0] - ox;
+      let dy = height * s.target[1] - oy;
+      const tl = Math.hypot(dx, dy) || 1;
+      dx /= tl;
+      dy /= tl;
       const influence = s.followMouse ? s.mouseInfluence : 0;
       if (influence > 0) {
         const mx = aim.x - ox;
@@ -259,8 +272,8 @@ export default function LightRays({
       time += dt * s.speed;
       // No mouse (touch, or the cursor is elsewhere): drift slowly side to side.
       if (!aim.pointer) {
-        aim.tx = width * (0.5 + 0.22 * Math.sin(time * 0.18));
-        aim.ty = height;
+        aim.tx = width * (s.target[0] + 0.22 * Math.sin(time * 0.18));
+        aim.ty = height * s.target[1];
       }
       const ease = 1 - Math.exp(-dt * 3);
       aim.x += (aim.tx - aim.x) * ease;
