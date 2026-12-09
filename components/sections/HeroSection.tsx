@@ -8,6 +8,7 @@ import { useLazyGsap } from "@/lib/useLazyGsap";
 import { AVAILABILITY, STATS } from "@/lib/site";
 import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
+import HeroProfileCard from "@/components/ui/HeroProfileCard";
 
 /** Proof on the first screen, from the same sources the rest of the site uses. */
 const heroStats = [
@@ -256,6 +257,16 @@ export default function HeroSection() {
             </div>
           ))}
         </dl>
+
+        {/* React Bits ProfileCard just right of this column, xl only. Inside
+            the column, so the scroll-out moves, shrinks and fades it too. */}
+        <div
+          data-hero-card=""
+          style={delay(1000)}
+          className="hero-in absolute left-full top-1/2 ml-[2vw] hidden w-[clamp(190px,15vw,250px)] -translate-y-1/2 text-left xl:block"
+        >
+          <HeroProfileCard />
+        </div>
       </div>
       </div>
 
