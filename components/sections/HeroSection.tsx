@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import HeroBackground from "@/components/ui/HeroBackground";
@@ -130,13 +131,24 @@ export default function HeroSection() {
       <div className="relative z-30 flex w-full flex-1 items-center justify-center">
       <div
         data-hero-content=""
-        // xl: nudged left (the translate property, so GSAP's scroll-out transform
+        // lg: nudged left (the translate property, so GSAP's scroll-out transform
         // still applies on top) to make room for the ID card on the right.
-        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 xl:-translate-x-[5vw]"
+        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 lg:-translate-x-[9vw]"
       >
         {/* The entrance is CSS (`hero-in` & co. in globals.css), not JS: the
             hero is in the HTML and visible without waiting for React, and it
             plays as the intro curtain lifts instead of hidden beneath it. */}
+        {/* Below lg there is no room beside the name, so the ID card sits
+            above it as a still picture; lg and up it hangs on the right. */}
+        <Image
+          src="/id-card/front.webp"
+          alt="Rasmiranjan Sahoo's Gravitones ID card: Software Development Engineer, MERN and React Native"
+          width={1024}
+          height={1440}
+          sizes="(min-width: 768px) 176px, (min-width: 640px) 144px, 112px"
+          style={delay(0)}
+          className="hero-in w-28 rounded-2xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 sm:w-36 md:w-44 lg:hidden"
+        />
         <div
           style={delay(0)}
           className="hero-in inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:backdrop-blur-xl shadow-2xl hover:border-emerald-500/30 transition-colors duration-500"
@@ -221,7 +233,7 @@ export default function HeroSection() {
             answer engine can cite — instead of "engineering digital excellence". */}
         <p
           style={delay(700)}
-          className="hero-in text-base md:text-xl font-light text-neutral-300 max-w-3xl leading-relaxed mt-1"
+          className="hero-in text-base md:text-xl font-light text-neutral-300 max-w-3xl lg:max-w-[50vw] leading-relaxed mt-1"
         >
           {/* The counts live in the stats row below, so they are not said twice.
               Job-first: the studio stays in About and the footer, not here. */}
@@ -263,13 +275,14 @@ export default function HeroSection() {
       </div>
       </div>
 
-      {/* The Gravitones ID card, hanging from the top on the right, xl only.
-          Above the content layer (z-40) so it can be dragged; it stops short
-          of the project reel. The light in HeroBackground points at it. */}
+      {/* The Gravitones ID card, hanging on the right, lg and up. It hangs
+          from just under the fixed header (top-20), so the strap's wordmark
+          shows. Above the content layer (z-40) so it can be dragged; it stops
+          short of the project reel. The light in HeroBackground points at it. */}
       <div
         data-hero-id=""
         style={delay(900)}
-        className="hero-in absolute right-[2vw] top-0 bottom-[12.5rem] z-40 hidden w-[26vw] xl:block"
+        className="hero-in absolute right-[2vw] top-20 bottom-[12.5rem] z-40 hidden w-[26vw] lg:block"
       >
         <GravitonesIdCard className="h-full w-full" />
       </div>

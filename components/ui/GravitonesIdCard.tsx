@@ -12,7 +12,7 @@ const noop = () => () => {};
 function capable() {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   return (
-    window.matchMedia("(min-width: 1280px)").matches &&
+    window.matchMedia("(min-width: 1024px)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
     (nav.hardwareConcurrency ?? 8) > 4 &&
     !nav.connection?.saveData
@@ -20,10 +20,10 @@ function capable() {
 }
 
 /**
- * The Gravitones ID card in the hero, right of the name, xl screens only (the
- * parent hides it below 1280px). On a capable device it hangs from the top of
- * the hero on a lanyard (React Bits' Lanyard): drag it, throw it, flip it to
- * read the back. three.js waits until the intro has lifted and the browser is
+ * The Gravitones ID card in the hero, right of the name, lg screens and up
+ * (below 1024px the parent hides it and shows a still picture instead). On a
+ * capable device it hangs on a lanyard (React Bits' Lanyard): drag it, throw
+ * it, flip it to read the back. three.js waits until the intro has lifted and the browser is
  * idle, so it never competes with the hero's first paint. Everyone else, and
  * the server HTML, sees the card's front as a still picture.
  */
@@ -63,7 +63,7 @@ export default function GravitonesIdCard({ className }: { className?: string }) 
             finish="glossy"
             metal="graphite"
             size={0.78}
-            strapLength={0.42}
+            strapLength={0.5}
             cornerRadius={0.25}
             className="h-full w-full cursor-grab active:cursor-grabbing"
           />
@@ -75,7 +75,7 @@ export default function GravitonesIdCard({ className }: { className?: string }) 
             alt=""
             width={1024}
             height={1440}
-            sizes="(min-width: 1280px) 22vw, 1px"
+            sizes="(min-width: 1024px) 22vw, 1px"
             className="w-[min(78%,300px)] rounded-[22px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.08)]"
           />
         </div>
