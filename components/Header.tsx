@@ -76,7 +76,7 @@ export default function Header() {
   );
 
   useEffect(() => {
-    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    if (!window.matchMedia("(max-width: 1023px)").matches) return;
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
     const id = idle(() => void loadGsap());
@@ -226,7 +226,7 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.section;
               return (
@@ -267,7 +267,7 @@ export default function Header() {
             aria-label="Open menu"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="group flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+            className="group flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
             <span className="h-px w-6 bg-white transition-all group-hover:w-8 group-hover:bg-emerald-400" />
             <span className="h-px w-6 bg-white transition-all group-hover:w-4 group-hover:bg-emerald-400" />

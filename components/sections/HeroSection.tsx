@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import HeroBackground from "@/components/ui/HeroBackground";
@@ -9,6 +8,7 @@ import { useLazyGsap } from "@/lib/useLazyGsap";
 import { AVAILABILITY, STATS } from "@/lib/site";
 import { ledByMe, projects } from "@/lib/projects";
 import ProjectReel from "@/components/ui/ProjectReel";
+import HangingIdCard from "@/components/ui/HangingIdCard";
 import GravitonesIdCard from "@/components/ui/GravitonesIdCard";
 
 /** Proof on the first screen, from the same sources the rest of the site uses. */
@@ -70,10 +70,10 @@ const MagneticButton = ({
       onMouseMove={onMove}
       onMouseLeave={reset}
       style={{ x: sx, y: sy }}
-      className="group relative inline-block"
+      className="group relative block sm:inline-block"
     >
       <span
-        className={`relative z-10 flex items-center justify-center px-8 py-4 text-sm font-medium tracking-widest uppercase transition-colors duration-300 ${
+        className={`relative z-10 flex items-center justify-center px-4 py-3.5 text-xs font-medium tracking-[0.16em] uppercase transition-colors duration-300 sm:px-8 sm:py-4 sm:text-sm sm:tracking-widest ${
           primary
             ? "text-neutral-950 bg-white hover:bg-emerald-400"
             : "text-white border border-white/25 hover:border-white/60 hover:bg-white/5"
@@ -134,33 +134,39 @@ export default function HeroSection() {
       <div className="relative z-30 flex w-full flex-1 items-center justify-center lg:mx-auto lg:max-w-7xl lg:justify-start lg:px-6">
       <div
         data-hero-content=""
-        className="relative px-6 text-center max-w-7xl mx-auto flex flex-col items-center gap-5 md:gap-6 lg:mx-0 lg:w-[calc(100%-min(34vw,32rem)-2rem)] lg:max-w-none lg:items-start lg:px-0 lg:text-left"
+        className="relative w-full px-6 text-left max-w-7xl mx-auto flex flex-col items-start gap-5 md:gap-6 lg:mx-0 lg:w-[calc(100%-min(34vw,32rem)-2rem)] lg:max-w-none lg:px-0"
       >
         {/* The entrance is CSS (`hero-in` & co. in globals.css), not JS: the
             hero is in the HTML and visible without waiting for React, and it
             plays as the intro curtain lifts instead of hidden beneath it. */}
-        {/* Below lg there is no room beside the name, so the ID card sits
-            above it as a still picture; lg and up it hangs on the right. */}
-        <Image
-          src="/id-card/front.webp"
-          alt="Rasmiranjan Sahoo's Gravitones ID card: Software Development Engineer, MERN and React Native"
-          width={1024}
-          height={1440}
-          sizes="(min-width: 768px) 176px, (min-width: 640px) 144px, 112px"
-          style={delay(0)}
-          className="hero-in w-28 rounded-2xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 sm:w-36 md:w-44 lg:hidden"
-        />
+        {/* Below lg: a top row, the status and role on the left and the ID
+            card hanging on the right from a strap under the header (tap to
+            flip it). From lg the row is just the status pill; the 3D card
+            hangs in its own column. */}
+        <div className="flex w-full items-start justify-between gap-4 lg:block lg:w-auto">
+        <div className="flex min-w-0 flex-col items-start gap-3 pt-[4.5rem] sm:pt-24 lg:block lg:pt-0">
         <div
           style={delay(0)}
-          className="hero-in inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 md:backdrop-blur-xl shadow-2xl hover:border-emerald-500/30 transition-colors duration-500"
+          className="hero-in inline-flex items-center gap-2 sm:gap-3 rounded-full border border-white/10 bg-white/5 px-3 sm:px-4 py-2 md:backdrop-blur-xl shadow-2xl hover:border-emerald-500/30 transition-colors duration-500"
         >
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span className="text-[10px] font-mono text-neutral-300 tracking-[0.2em] uppercase">
+          <span className="text-[10px] font-mono text-neutral-300 tracking-[0.12em] sm:tracking-[0.2em] uppercase">
             {AVAILABILITY.status}
           </span>
+        </div>
+        <p
+          style={delay(80)}
+          className="hero-in pl-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-neutral-400 sm:text-xs lg:hidden"
+        >
+          Software Development Engineer
+          <br />
+          <span className="text-emerald-400">@ Gravitones</span>
+        </p>
+        </div>
+        <HangingIdCard className="hero-in mt-[4.5rem] w-[clamp(84px,24vw,112px)] shrink-0 sm:mt-24 sm:w-32 md:w-40 lg:hidden" />
         </div>
 
         {/*
@@ -170,7 +176,7 @@ export default function HeroSection() {
           keywords too.
         */}
         <div className="relative">
-          <h1 className="text-[13vw] sm:text-[11vw] lg:text-[min(7.2vw,5.6rem)] leading-[0.85] font-black tracking-tighter">
+          <h1 className="text-[12vw] sm:text-[11vw] lg:text-[min(7.2vw,5.6rem)] leading-[0.85] font-black tracking-tighter">
             <span className="sr-only">
               Rasmiranjan Sahoo — Full-Stack and React Native Developer
             </span>
@@ -248,10 +254,11 @@ export default function HeroSection() {
 
         <div
           style={delay(820)}
-          className="hero-in flex flex-col sm:flex-row gap-4 sm:gap-6"
+          className="hero-in grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:gap-6"
         >
           <MagneticButton href="#works" primary>
-            View Case Studies
+            <span className="sm:hidden">Case Studies</span>
+            <span className="hidden sm:inline">View Case Studies</span>
           </MagneticButton>
           {/* The résumé is in the header; this goes to the contact form. */}
           <MagneticButton href="#contact" trackAs="hire_click">
@@ -262,7 +269,7 @@ export default function HeroSection() {
         {/* The numbers that used to wait deep in About. */}
         <dl
           style={delay(940)}
-          className="hero-in grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03]"
+          className="hero-in grid w-full grid-cols-3 divide-x divide-white/10 rounded-2xl sm:w-auto border border-white/10 bg-white/[0.03]"
         >
           {heroStats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse px-3 py-3 sm:px-7">
