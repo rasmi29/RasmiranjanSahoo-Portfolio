@@ -24,6 +24,18 @@ interface PathLike {
   bezierCurveTo(c1x: number, c1y: number, c2x: number, c2y: number, x: number, y: number): unknown;
 }
 
+/**
+ * Adapted: where the card hangs inside a larger canvas, in CSS pixels of the
+ * canvas. `x` is the strap's centre line, `top` and `height` the box the card
+ * is framed in (as if the canvas were only that tall). The strap then runs up
+ * to the canvas's top edge, so the card can be dragged anywhere in the canvas.
+ */
+export interface LanyardFrame {
+  x: number;
+  top: number;
+  height: number;
+}
+
 export interface LanyardProps {
   frontImage?: string;
   backImage?: string;
@@ -45,6 +57,12 @@ export interface LanyardProps {
   breeze?: number;
   interactive?: boolean;
   intro?: boolean;
+  /** Adapted: see LanyardFrame. */
+  frame?: LanyardFrame;
+  /** Adapted: the canvas lets pointer events through except over the card. */
+  passThrough?: boolean;
+  /** Adapted: called when a drag starts and ends. */
+  onGrabChange?: (grabbing: boolean) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -70,6 +88,9 @@ interface Settings {
   breeze: number;
   interactive: boolean;
   intro: boolean;
+  frame?: LanyardFrame;
+  passThrough: boolean;
+  onGrabChange?: (grabbing: boolean) => void;
 }
 
 interface Images {
@@ -894,6 +915,9 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  frame,
+  passThrough = false,
+  onGrabChange,
   className = '',
   style
 }: LanyardProps) => {
@@ -924,7 +948,10 @@ const Lanyard = ({
       elasticity,
       breeze,
       interactive,
-      intro
+      intro,
+      frame,
+      passThrough,
+      onGrabChange
     };
   });
 
@@ -1093,6 +1120,9 @@ const Lanyard = ({
       let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
       const minimumWidth = layout.width / 0.72;
       if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
+      // Adapted: with a frame, CSS pixels per world unit come from the frame's height.
+      const frameScale = s.frame && s.frame.height > 0 ? (clamp(s.size, 0.15, 0.9) * s.frame.height) / layout.height : 0;
+      if (frameScale) viewHeight = view.height / frameScale;
       const viewWidth = viewHeight * aspect;
       camera.aspect = aspect;
       camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
@@ -1102,9 +1132,16 @@ const Lanyard = ({
       foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
-      const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
+      let anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
       const anchorY = viewHeight / 2 + 0.2;
-      const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+      let cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+      if (frameScale) {
+        // Adapted: the card is placed and sized by `frame` (CSS px), not by the canvas.
+        const f = s.frame!;
+        anchorX = (f.x - view.width / 2) / frameScale;
+        const frameTop = (view.height / 2 - f.top) / frameScale;
+        cardTop = frameTop - (f.height / frameScale) * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+      }
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
       configureSimulation(sim, layout, anchorY - hangTop);
@@ -1130,7 +1167,8 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framing = s.frame ? `${s.frame.x}|${s.frame.top}|${s.frame.height}` : '';
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${framing}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -1186,6 +1224,7 @@ const Lanyard = ({
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
       canvas.style.touchAction = s.interactive ? 'pan-y' : 'auto';
+      if (!sim.grab) canvas.style.pointerEvents = s.passThrough && !hovering ? 'none' : 'auto';
 
       applied = { layoutKey, framingKey, imageKey, faceKey, strapColor: s.strapColor, strapScale };
       start();
@@ -1351,6 +1390,13 @@ const Lanyard = ({
       if (canvas.style.cursor !== value) canvas.style.cursor = value;
     };
 
+    // Adapted: with passThrough the canvas only takes the pointer over the card.
+    const setHover = (value: boolean) => {
+      hovering = value;
+      if (settingsRef.current!.passThrough && !sim.grab) canvas.style.pointerEvents = value ? 'auto' : 'none';
+      setCursor(value ? 'grab' : '');
+    };
+
     const flip = (point: THREE.Vector3) => {
       const body = sim.body;
       const up = scratch.a.set(0, 1, 0).applyQuaternion(body.quaternion);
@@ -1378,6 +1424,7 @@ const Lanyard = ({
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
       canvas.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
+      settingsRef.current!.onGrabChange?.(true);
       event.preventDefault();
       start();
     };
@@ -1392,8 +1439,7 @@ const Lanyard = ({
         return;
       }
       if (event.pointerType === 'touch') return;
-      hovering = !!pickCard();
-      setCursor(hovering ? 'grab' : '');
+      setHover(!!pickCard());
     };
 
     const onPointerUp = (event: PointerEvent) => {
@@ -1402,7 +1448,12 @@ const Lanyard = ({
       if (press && event.type === 'pointerup' && performance.now() - press.time < 450) flip(press.point);
       press = null;
       canvas.releasePointerCapture?.(event.pointerId);
-      setCursor(hovering && event.pointerType !== 'touch' ? 'grab' : '');
+      settingsRef.current!.onGrabChange?.(false);
+      if (event.pointerType === 'touch') setHover(false);
+      else {
+        toPointer(event);
+        setHover(!!pickCard());
+      }
       start();
     };
 
@@ -1418,6 +1469,14 @@ const Lanyard = ({
     canvas.addEventListener('pointercancel', onPointerUp);
     canvas.addEventListener('lostpointercapture', onPointerUp);
     canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    // Adapted: with passThrough the canvas ignores the pointer until it is over
+    // the card, so the page watches for that.
+    const onWindowMove = (event: PointerEvent) => {
+      if (!settingsRef.current!.passThrough || sim.grab || event.target === canvas || event.pointerType === 'touch') return;
+      toPointer(event);
+      setHover(!!pickCard());
+    };
+    window.addEventListener('pointermove', onWindowMove, { passive: true });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1456,6 +1515,7 @@ const Lanyard = ({
       canvas.removeEventListener('pointercancel', onPointerUp);
       canvas.removeEventListener('lostpointercapture', onPointerUp);
       canvas.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('pointermove', onWindowMove);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
