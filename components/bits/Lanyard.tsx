@@ -63,6 +63,10 @@ export interface LanyardProps {
   passThrough?: boolean;
   /** Adapted: called when a drag starts and ends. */
   onGrabChange?: (grabbing: boolean) => void;
+  /** Adapted: called once the first frame is drawn (shaders, environment and faces ready). */
+  onReady?: () => void;
+  /** Adapted: the canvas's device-pixel-ratio cap. */
+  maxPixelRatio?: number;
   className?: string;
   style?: CSSProperties;
 }
@@ -91,6 +95,8 @@ interface Settings {
   frame?: LanyardFrame;
   passThrough: boolean;
   onGrabChange?: (grabbing: boolean) => void;
+  onReady?: () => void;
+  maxPixelRatio: number;
 }
 
 interface Images {
@@ -393,7 +399,10 @@ const loadImage = (
     const image = new Image();
     image.crossOrigin = 'anonymous';
     image.decoding = 'async';
-    image.onload = () => resolve(image);
+    // Adapted: decoded off the main thread before it is drawn to the face canvas.
+    image.onload = () => {
+      (image.decode ? image.decode() : Promise.resolve()).catch(() => undefined).then(() => resolve(image));
+    };
     image.onerror = () => resolve(null);
     image.src = url;
   });
@@ -918,6 +927,8 @@ const Lanyard = ({
   frame,
   passThrough = false,
   onGrabChange,
+  onReady,
+  maxPixelRatio = 2,
   className = '',
   style
 }: LanyardProps) => {
@@ -951,7 +962,9 @@ const Lanyard = ({
       intro,
       frame,
       passThrough,
-      onGrabChange
+      onGrabChange,
+      onReady,
+      maxPixelRatio
     };
   });
 
@@ -980,8 +993,8 @@ const Lanyard = ({
 
     const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
-    const environment = buildEnvironment(renderer);
-    scene.environment = environment.texture;
+    // Adapted: built in an idle callback after setup (see warm-up below), not here.
+    let environment: ReturnType<typeof buildEnvironment> | null = null;
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(-2.5, 4, 6);
@@ -1079,6 +1092,10 @@ const Lanyard = ({
     let time = 0;
     let visible = true;
     let alive = true;
+    // Adapted: nothing is drawn until the shaders, environment and faces are ready.
+    let ready = false;
+    let compiled = false;
+    let facesReady = false;
     let placed = false;
     let hovering = false;
     let press: Press | null = null;
@@ -1193,6 +1210,8 @@ const Lanyard = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          facesReady = true;
+          maybeReady();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
@@ -1310,6 +1329,7 @@ const Lanyard = ({
     };
 
     const render = () => {
+      if (!ready) return;
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
@@ -1410,7 +1430,7 @@ const Lanyard = ({
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (!settingsRef.current!.interactive || event.button > 0) return;
+      if (!ready || !settingsRef.current!.interactive || event.button > 0) return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
@@ -1472,7 +1492,7 @@ const Lanyard = ({
     // Adapted: with passThrough the canvas ignores the pointer until it is over
     // the card, so the page watches for that.
     const onWindowMove = (event: PointerEvent) => {
-      if (!settingsRef.current!.passThrough || sim.grab || event.target === canvas || event.pointerType === 'touch') return;
+      if (!ready || !settingsRef.current!.passThrough || sim.grab || event.target === canvas || event.pointerType === 'touch') return;
       toPointer(event);
       setHover(!!pickCard());
     };
@@ -1481,7 +1501,7 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, settingsRef.current!.maxPixelRatio));
       renderer.setSize(view.width, view.height, false);
       apply();
       render();
@@ -1502,8 +1522,40 @@ const Lanyard = ({
     applyRef.current = apply;
     resize();
 
+    /*
+     * Adapted: a warm-up that keeps the first frame from stalling the page.
+     * Linking the physical-material shaders synchronously took over a second
+     * on a laptop GPU, and the environment ~0.5 s. Now the environment is
+     * built in an idle callback, the shaders compile in parallel
+     * (compileAsync, KHR_parallel_shader_compile) without blocking, the faces
+     * wait for their decoded images, and only then is the first frame drawn.
+     */
+    function maybeReady() {
+      if (!alive || ready || !compiled || !facesReady) return;
+      renderer.initTexture(frontTexture);
+      renderer.initTexture(backTexture);
+      renderer.initTexture(strapTexture);
+      ready = true;
+      render();
+      start();
+      settingsRef.current!.onReady?.();
+    }
+    const hasIdle = 'requestIdleCallback' in window;
+    const warmUp = () => {
+      if (!alive) return;
+      environment = buildEnvironment(renderer);
+      scene.environment = environment.texture;
+      renderer.compileAsync(scene, camera).then(() => {
+        compiled = true;
+        maybeReady();
+      });
+    };
+    const warmHandle = hasIdle ? window.requestIdleCallback(warmUp, { timeout: 1500 }) : window.setTimeout(warmUp, 50);
+
     return () => {
       alive = false;
+      if (hasIdle) window.cancelIdleCallback(warmHandle);
+      else window.clearTimeout(warmHandle);
       cancelAnimationFrame(raf);
       applyRef.current = null;
       resizeObserver.disconnect();
@@ -1519,7 +1571,7 @@ const Lanyard = ({
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
-      environment.dispose();
+      environment?.dispose();
       renderer.dispose();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
