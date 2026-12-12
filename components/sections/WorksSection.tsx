@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import RevealHeading from "@/components/ui/RevealHeading";
@@ -34,6 +34,62 @@ const parts = [
 ];
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+/* md and up pile the company cards as you scroll; phones swipe through them. */
+const WIDE = "(min-width: 768px)";
+const subscribeWide = (onChange: () => void) => {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const isWide = () => window.matchMedia(WIDE).matches;
+
+/**
+ * The company platforms on phones: a row to swipe through, like the other two
+ * parts. The scroll-pinned pile took a full screen per card there, about six
+ * screens of scrolling for one part of one section.
+ */
+function CompanyRow() {
+  const ref = useRef<HTMLDivElement>(null);
+  const active = useSnapIndex(ref, company.length);
+  return (
+    <>
+      <div
+        ref={ref}
+        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {company.map((project, i) => (
+          <ProjectCard key={project.slug} project={project} index={i} />
+        ))}
+      </div>
+      <SwipeDots count={company.length} active={active} />
+    </>
+  );
+}
+
+/** A link in the row under the section: a list row on phones and tablets. */
+function MoreLink({ href, external, children }: { href: string; external?: boolean; children: React.ReactNode }) {
+  const className =
+    "group flex items-center justify-between gap-4 border-b border-white/10 py-5 text-lg font-light text-neutral-300 transition-colors hover:text-white lg:border-0 lg:py-0 lg:text-xl";
+  const inner = (
+    <>
+      <span className="whitespace-nowrap">{children}</span>
+      <span aria-hidden="true" className={`text-neutral-500 transition-[color,translate] duration-300 group-hover:translate-x-1 group-hover:text-white ${external ? "lg:-ml-2" : "lg:hidden"}`}>
+        {external ? "↗" : "→"}
+      </span>
+      <span className="hidden h-px w-12 bg-neutral-600 transition-all duration-300 group-hover:w-24 group-hover:bg-white lg:block" />
+    </>
+  );
+  return external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {inner}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {inner}
+    </Link>
+  );
+}
 
 /**
  * The company platforms as a numbered index beside their heading (large
@@ -103,6 +159,9 @@ function PartHeader({ n, id, kicker, title, children }: { n: number; id: string;
 export default function WorksSection() {
   const rowRef = useRef<HTMLDivElement>(null);
   const activeCard = useSnapIndex(rowRef, products.length);
+  // The server renders the pile (wide screens, no JavaScript); phones swap
+  // to the row on hydration, far below the fold.
+  const wide = useSyncExternalStore(subscribeWide, isWide, () => true);
 
   return (
     /* A sheet that rides up over the hero (see HeroSection's scroll-out).
@@ -191,35 +250,17 @@ export default function WorksSection() {
               <StackIndex />
             </div>
           </div>
-          <ProjectStack projects={company} />
+          {wide ? <ProjectStack projects={company} /> : <CompanyRow />}
         </section>
 
-        <div className="mt-16 flex flex-col items-center justify-center gap-8 border-t border-white/10 pt-12 sm:flex-row md:mt-24 md:pt-16">
-          <Link
-            href="/works"
-            className="group flex items-center gap-4 text-xl font-light text-neutral-300 transition-colors hover:text-white"
-          >
-            <span>All case studies</span>
-            <span className="block h-px w-12 bg-neutral-600 transition-all duration-300 group-hover:w-24 group-hover:bg-white" />
-          </Link>
-          <a
-            href={`${STUDIO.url}/work`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 text-xl font-light text-neutral-300 transition-colors hover:text-white"
-          >
-            <span>Full write-ups at Rathaworks ↗</span>
-            <span className="block h-px w-12 bg-neutral-600 transition-all duration-300 group-hover:w-24 group-hover:bg-white" />
-          </a>
-          <a
-            href={AUTHOR.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 text-xl font-light text-neutral-300 transition-colors hover:text-white"
-          >
-            <span>More on GitHub</span>
-            <span className="block h-px w-12 bg-neutral-600 transition-all duration-300 group-hover:w-24 group-hover:bg-white" />
-          </a>
+        <div className="mt-16 border-t border-white/10 md:mt-24 lg:flex lg:items-center lg:justify-center lg:gap-12 lg:pt-16">
+          <MoreLink href="/works">All case studies</MoreLink>
+          <MoreLink href={`${STUDIO.url}/work`} external>
+            Full write-ups at Rathaworks
+          </MoreLink>
+          <MoreLink href={AUTHOR.github} external>
+            More on GitHub
+          </MoreLink>
         </div>
       </div>
     </section>

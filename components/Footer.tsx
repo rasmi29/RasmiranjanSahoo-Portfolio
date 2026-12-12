@@ -302,7 +302,7 @@ export default function Footer() {
           duration={0.8}
           className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12 md:gap-10"
         >
-          <div className="col-span-2 md:col-span-5">
+          <div className="col-span-2 md:col-span-6 lg:col-span-5">
             <p className="max-w-sm text-xl font-light leading-relaxed text-neutral-200 md:text-2xl">
               Full-stack and React Native developer: marketplaces, booking and delivery platforms,
               mobile apps and business software.
@@ -339,7 +339,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3 lg:col-span-2">
             <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-neutral-500">/ Elsewhere</h2>
             <ul>
               {socialLinks.map((link) => (
@@ -359,7 +359,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="col-span-2 flex justify-center md:col-span-2 md:justify-end">
+          {/* Its own row until lg: in a two-column slot it covered the links. */}
+          <div className="col-span-2 flex justify-center md:col-span-12 lg:col-span-2 lg:justify-end">
             <SpinBadge />
           </div>
         </Reveal>

@@ -53,7 +53,7 @@ export default function CertificatesParallax() {
       <GrainOverlay opacity="opacity-[0.12]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-6 md:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>05 / LEARNING</Eyebrow>
             <RevealHeading
