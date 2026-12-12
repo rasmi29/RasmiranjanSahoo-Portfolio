@@ -35,7 +35,7 @@ const jsonLd = jsonLdScript([
  * repeat visits, no hero animation wasted underneath it on the first.
  * See the "Intro → hero choreography" block in globals.css.
  */
-const INTRO_SCRIPT = `(function(){var m="play";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("intro-seen")==="1")m="skip";sessionStorage.setItem("intro-seen","1")}catch(e){}document.documentElement.dataset.intro=m})();`;
+const INTRO_SCRIPT = `(function(){var m="play";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("reduce-motion")==="1"||sessionStorage.getItem("intro-seen")==="1")m="skip";sessionStorage.setItem("intro-seen","1")}catch(e){}document.documentElement.dataset.intro=m})();`;
 
 export default function Home() {
   return (

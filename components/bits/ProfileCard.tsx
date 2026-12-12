@@ -12,6 +12,7 @@
  * - settings are written to the ref after render (react-hooks/refs).
  */
 import { memo, useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { reducedMotion, useReducedMotionPref } from '@/lib/motionPreference';
 
 type Palette = 'dark' | 'light';
 
@@ -247,11 +248,12 @@ const ProfileCard = ({
     settingsRef.current = settings;
   });
 
+  const motion = useReducedMotionPref();
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     const size = { width: root.offsetWidth, height: root.offsetHeight };
     const x = { p: 0, v: 0, target: 0 };
     const y = { p: 0, v: 0, target: 0 };
@@ -403,7 +405,7 @@ const ProfileCard = ({
       root.removeEventListener('pointercancel', onUp);
       engineRef.current = null;
     };
-  }, []);
+  }, [motion]);
 
   useEffect(() => {
     engineRef.current?.write();

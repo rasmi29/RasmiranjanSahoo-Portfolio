@@ -2,7 +2,8 @@
 
 import { Fragment } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import { RESUME, STATS } from "@/lib/site";
 import { EASE } from "@/lib/motion";
 import ResumeSheet from "@/components/resume/ResumeSheet";
@@ -39,7 +40,7 @@ export default function ResumeContent({
   /** Called before an in-site link navigates away — the overlay closes itself. */
   onNavigate?: () => void;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const Heading = mode === "page" ? "h1" : "h2";
   const base = mode === "dialog" ? 0.1 : 0.2;
 

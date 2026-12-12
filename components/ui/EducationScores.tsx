@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import { EDUCATION } from "@/lib/site";
 import { EASE } from "@/lib/motion";
 import Reveal from "@/components/ui/Reveal";
@@ -93,7 +94,7 @@ function ScoreRing({ score }: { score: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const numRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10%" });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const gradientId = useId();
 
   // Reset to 0 on mount, before the card is in view, so the count-up never

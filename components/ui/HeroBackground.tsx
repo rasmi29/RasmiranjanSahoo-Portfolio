@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { onIntroDone } from "@/lib/intro";
+import { whenSetupsSettled } from "@/lib/setupQueue";
 
 const LightRays = dynamic(() => import("@/components/bits/LightRays"), { ssr: false });
 
@@ -26,8 +27,9 @@ const PHOTO = [0.78, 0.5] as const;
  *
  * A CSS cone of the same light paints with the HTML and stays as the fallback
  * (no WebGL, or before the rays arrive). The WebGL rays mount once the
- * first-visit intro curtain has lifted and the browser is idle, so they never
- * compete with first paint, and fade in over the cone. Above both: a faint
+ * first-visit intro curtain has lifted, the page's animation setups have run
+ * (lib/setupQueue.ts) and the browser is idle, so they never compete with
+ * first paint or a first scroll, and fade in over the cone. Above both: a faint
  * glow along the foot for the project reel to sit on, and a vignette that
  * keeps the edges dark.
  */
@@ -39,12 +41,17 @@ export default function HeroBackground() {
     // Safari has no requestIdleCallback.
     const hasIdle = "requestIdleCallback" in window;
     let handle = 0;
+    let alive = true;
     const stopWaiting = onIntroDone(() => {
-      handle = hasIdle
-        ? window.requestIdleCallback(() => setMounted(true), { timeout: 1500 })
-        : window.setTimeout(() => setMounted(true), 200);
+      whenSetupsSettled().then(() => {
+        if (!alive) return;
+        handle = hasIdle
+          ? window.requestIdleCallback(() => setMounted(true), { timeout: 1500 })
+          : window.setTimeout(() => setMounted(true), 200);
+      });
     });
     return () => {
+      alive = false;
       stopWaiting();
       if (hasIdle) window.cancelIdleCallback(handle);
       else window.clearTimeout(handle);

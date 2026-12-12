@@ -20,12 +20,12 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
-  useVelocity
+  useVelocity,
 } from 'framer-motion';
+import { useReducedMotionPref } from '@/lib/motionPreference';
 
 interface VelocityMapping {
   input: [number, number];
@@ -113,7 +113,7 @@ function VelocityText({
     velocityMapping?.output || [0, 5],
     { clamp: false }
   );
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionPref();
 
   const copyRef = useRef<HTMLSpanElement>(null);
   const copyWidth = useElementWidth(copyRef);

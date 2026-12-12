@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import { RESUME } from "@/lib/site";
 import { EASE } from "@/lib/motion";
 
@@ -19,7 +20,7 @@ export function DownloadButton({
   size?: "sm" | "lg";
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const [state, setState] = useState<State>("idle");
   const timers = useRef<number[]>([]);
 

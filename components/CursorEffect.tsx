@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 
 /**
  * Custom cursor.
@@ -13,6 +14,7 @@ import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motio
  *     their I-beam. The native cursor is now only hidden on the body/anchors,
  *     never on text-entry controls, and only once this component has actually
  *     mounted and decided to render.
+ *     The CSS lives in globals.css under html.custom-cursor, a class set here.
  *  2. The touch-device check ran during render (`typeof window !== undefined`),
  *     so the server rendered the cursor and a touch client rendered null —
  *     a hydration mismatch. It's now an effect.
@@ -30,19 +32,23 @@ export default function CursorEffect() {
   const smoothY = useSpring(cursorY, springConfig);
 
   // Only for precise pointers, and only when motion is welcome.
+  const reduce = useReducedMotionPref();
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
-    const noReduce = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const update = () => setEnabled(fine.matches && noReduce.matches);
+    const update = () => setEnabled(fine.matches && !reduce);
 
     update();
     fine.addEventListener("change", update);
-    noReduce.addEventListener("change", update);
-    return () => {
-      fine.removeEventListener("change", update);
-      noReduce.removeEventListener("change", update);
-    };
-  }, []);
+    return () => fine.removeEventListener("change", update);
+  }, [reduce]);
+
+  // Hide the native cursor (globals.css) only while this one is showing.
+  useEffect(() => {
+    if (!enabled) return;
+    const root = document.documentElement;
+    root.classList.add("custom-cursor");
+    return () => root.classList.remove("custom-cursor");
+  }, [enabled]);
 
   useEffect(() => {
     if (!enabled) return;
@@ -94,21 +100,6 @@ export default function CursorEffect() {
 
   return (
     <>
-      {/* Note: no `input, textarea, select` here, and no !important. */}
-      <style jsx global>{`
-        body,
-        a,
-        button {
-          cursor: none;
-        }
-        input,
-        textarea,
-        select,
-        [contenteditable] {
-          cursor: auto;
-        }
-      `}</style>
-
       <motion.div
         aria-hidden="true"
         className="fixed top-0 left-0 pointer-events-none z-9999 flex items-center justify-center mix-blend-difference"

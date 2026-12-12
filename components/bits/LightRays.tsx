@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import { onMotionChange as watchMotion, reducedMotion } from '@/lib/motionPreference';
 
 /**
  * Light rays falling from above the top edge, after React Bits' Light Rays,
@@ -12,7 +13,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
  * cheap fragment shader, drawn at a fraction of the screen's resolution
  * (the light has no fine detail) and dithered, so the dark gradient doesn't
  * band. It pauses off-screen and in background tabs, and draws a single
- * still frame under prefers-reduced-motion.
+ * still frame with reduced motion (the device setting or the site's switch).
  *
  * Kept light for low-end devices: the light holds still while the page is
  * scrolling (the drift is slow, so a pause isn't seen, and the frames go to
@@ -176,7 +177,6 @@ export default function LightRays({
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
     let uniforms: Record<string, WebGLUniformLocation | null> | null = null;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const nav = navigator as Navigator & { deviceMemory?: number };
     const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
@@ -195,6 +195,7 @@ export default function LightRays({
     let time = 8; // a pleasant spread of rays for the still frame
     let visible = true;
     let shown = false;
+    let stopWatchingMotion = () => {};
     // Where the rays aim, in CSS pixels of the container; eased toward the target.
     const aim = { x: 0, y: 0, tx: 0, ty: 0, pointer: false, ready: false };
 
@@ -283,7 +284,7 @@ export default function LightRays({
     };
 
     const wake = () => {
-      if (!raf && uniforms && visible && !scrolling && !document.hidden && !reduced.matches) {
+      if (!raf && uniforms && visible && !scrolling && !document.hidden && !reducedMotion()) {
         raf = requestAnimationFrame(frame);
       }
     };
@@ -326,7 +327,7 @@ export default function LightRays({
       else sleep();
     });
     const onVisibility = () => (document.hidden ? sleep() : wake());
-    const onMotionChange = () => (reduced.matches ? (sleep(), draw()) : wake());
+    const onMotionChange = () => (reducedMotion() ? (sleep(), draw()) : wake());
     const onLost = (e: Event) => {
       e.preventDefault();
       sleep();
@@ -353,7 +354,7 @@ export default function LightRays({
       window.addEventListener('scroll', onScroll, { passive: true });
       document.documentElement.addEventListener('pointerleave', onLeave);
       document.addEventListener('visibilitychange', onVisibility);
-      reduced.addEventListener('change', onMotionChange);
+      stopWatchingMotion = watchMotion(onMotionChange);
       canvas.addEventListener('webglcontextlost', onLost);
       resize();
       wake();
@@ -370,7 +371,7 @@ export default function LightRays({
       window.removeEventListener('pointermove', onPointer);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
-      reduced.removeEventListener('change', onMotionChange);
+      stopWatchingMotion();
       canvas.removeEventListener('webglcontextlost', onLost);
       gl.deleteShader(vertex);
       gl.deleteShader(fragment);

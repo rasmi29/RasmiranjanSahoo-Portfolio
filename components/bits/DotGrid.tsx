@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { reducedMotion, useReducedMotionPref } from '@/lib/motionPreference';
 
 const VERTEX = `#version 300 es
 precision highp float;
@@ -216,6 +217,7 @@ const DotGrid = ({
     settingsRef.current = settings;
   });
 
+  const motion = useReducedMotionPref();
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -261,7 +263,7 @@ const DotGrid = ({
     gl.vertexAttribDivisor(2, 1);
     gl.bindVertexArray(null);
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     const view = { width: 0, height: 0, left: 0, top: 0, ratio: 1 };
     const grid = { count: 0, cols: 1, rows: 1, cell: 1, centerX: 0, centerY: 0, reach: 1 };
     let rest = new Float32Array(0);
@@ -665,7 +667,7 @@ const DotGrid = ({
       gl.deleteProgram(program);
       engineRef.current = null;
     };
-  }, []);
+  }, [motion]);
 
   useEffect(() => {
     engineRef.current?.rebuild();

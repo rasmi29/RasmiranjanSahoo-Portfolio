@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { getLenis, scrollToTarget, setLenis } from "@/lib/smoothScroll";
+import { onMotionChange, reducedMotion } from "@/lib/motionPreference";
+import { whenSetupsSettled } from "@/lib/setupQueue";
 
 /** Same-page links to an element on the page, e.g. the hero's "#works". */
 function anchorTarget(e: MouseEvent): HTMLElement | null {
@@ -23,11 +25,14 @@ function anchorTarget(e: MouseEvent): HTMLElement | null {
  *
  * Lenis moves the page's real scroll position, so native scroll listeners
  * (framer-motion's useScroll, IntersectionObserver, position: sticky) keep
- * working unchanged. It leaves touch scrolling native, and under
- * prefers-reduced-motion it stops easing and jumps instead.
+ * working unchanged. It leaves touch scrolling native, and with reduced
+ * motion (the device setting or the site's switch) it doesn't run at all.
  *
- * Both libraries are loaded after hydration, so they never delay first paint.
- * Until then, and without JS, the CSS fallback in globals.css scrolls natively.
+ * It starts only once the page has settled: the animation setups have run
+ * (lib/setupQueue.ts), the browser has had an idle moment and the visitor
+ * isn't mid-scroll. Until then, and without JS, the page scrolls natively,
+ * which the browser does off the main thread, so a first scroll while the
+ * page is still busy setting up doesn't stutter.
  *
  * Low-end devices keep the browser's own scrolling. Lenis moves the page from
  * the main thread, so on a slow device every busy frame becomes a stutter in
@@ -45,21 +50,55 @@ function prefersNativeScroll() {
   } catch {}
   return (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData === true;
 }
+/** Resolves when the browser is idle (or after a while regardless). */
+function idle() {
+  return new Promise<void>((resolve) => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 1500 });
+    else setTimeout(resolve, 200);
+  });
+}
+
+/** Resolves once the page hasn't scrolled for `ms`, so Lenis never takes over mid-gesture. */
+function scrollQuiet(ms = 300) {
+  return new Promise<void>((resolve) => {
+    const done = () => {
+      window.removeEventListener("scroll", wait);
+      window.removeEventListener("wheel", wait);
+      resolve();
+    };
+    let timer = setTimeout(done, ms);
+    function wait() {
+      clearTimeout(timer);
+      timer = setTimeout(done, ms);
+    }
+    window.addEventListener("scroll", wait, { passive: true });
+    window.addEventListener("wheel", wait, { passive: true });
+  });
+}
+
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    let cancelled = false;
+    let alive = true;
+    let starting = false;
     let teardown: (() => void) | undefined;
+    const unwanted = () => prefersNativeScroll() || reducedMotion();
 
-    if (prefersNativeScroll()) return;
+    const stop = () => {
+      teardown?.();
+      teardown = undefined;
+    };
 
-    (async () => {
+    const begin = async () => {
       const [{ default: Lenis }, { gsap, ScrollTrigger }] = await Promise.all([
         import("lenis"),
         import("@/lib/gsap"),
       ]);
-      if (cancelled) return;
+      await whenSetupsSettled();
+      await idle();
+      await scrollQuiet();
+      if (!alive || teardown || unwanted()) return;
 
       const lenis = new Lenis({ autoRaf: false, stopInertiaOnNavigate: true });
       lenis.on("scroll", ScrollTrigger.update);
@@ -106,11 +145,24 @@ export default function SmoothScroll() {
         setLenis(null);
         lenis.destroy();
       };
-    })();
+    };
 
+    const start = async () => {
+      if (starting || teardown || unwanted()) return;
+      starting = true;
+      try {
+        await begin();
+      } finally {
+        starting = false;
+      }
+    };
+
+    start();
+    const offMotion = onMotionChange(() => (reducedMotion() ? stop() : start()));
     return () => {
-      cancelled = true;
-      teardown?.();
+      alive = false;
+      offMotion();
+      stop();
     };
   }, []);
 

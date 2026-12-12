@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { motion } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
+import { reducedMotion } from '@/lib/motionPreference';
 
 const FADE_FLOOR = 0.16;
 const FADE_PEAK = 0.62;
@@ -80,8 +81,7 @@ const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffec
 
 const isSpace = (char: string) => /\s/.test(char);
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+const prefersReducedMotion = () => typeof window !== 'undefined' && reducedMotion();
 
 const glyphWidths = new Map<string, Map<string, number>>();
 let measureContext: CanvasRenderingContext2D | null = null;

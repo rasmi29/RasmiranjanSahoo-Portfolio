@@ -1,4 +1,5 @@
 import type Lenis from "lenis";
+import { reducedMotion } from "@/lib/motionPreference";
 
 /**
  * The one place the rest of the site talks to smooth scrolling.
@@ -31,7 +32,7 @@ export function scrollToTarget(target: HTMLElement | number) {
     lenis.scrollTo(target, defaults);
     return;
   }
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = reducedMotion();
   const behavior: ScrollBehavior = reduce ? "auto" : "smooth";
   if (typeof target === "number") window.scrollTo({ top: target, behavior });
   else target.scrollIntoView({ behavior, block: "start" });

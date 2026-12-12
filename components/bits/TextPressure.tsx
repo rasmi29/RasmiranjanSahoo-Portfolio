@@ -21,6 +21,7 @@
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { reducedMotion, useReducedMotionPref } from '@/lib/motionPreference';
 
 interface TextPressureProps {
   lines: string[];
@@ -125,13 +126,14 @@ const TextPressure = ({
     };
   }, [fontFamily, text]);
 
+  const motion = useReducedMotionPref();
   useEffect(() => {
     const container = containerRef.current;
     const title = titleRef.current;
     if (!container || !title) return;
     const spans = spansRef.current;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotion()) {
       const { wdth: w, wght: g } = optionsRef.current;
       spans.forEach(span => span && (span.style.fontVariationSettings = settingsAt(w, g, 0.55)));
       return;
@@ -262,7 +264,7 @@ const TextPressure = ({
       document.documentElement.removeEventListener('mouseleave', onLeave);
       document.removeEventListener('visibilitychange', wake);
     };
-  }, []);
+  }, [motion]);
 
   return (
     <div ref={containerRef} aria-hidden="true" className={`relative w-full select-none ${className}`.trim()}>

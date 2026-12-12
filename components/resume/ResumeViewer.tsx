@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import { RESUME } from "@/lib/site";
 import { EASE } from "@/lib/motion";
@@ -22,7 +23,7 @@ import { lockScroll, unlockScroll } from "@/lib/smoothScroll";
  * must scroll it natively instead of being smoothed onto the page behind.
  */
 export default function ResumeViewer() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);

@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import ResumeViewer from "@/components/resume/ResumeViewer";
 import Analytics from "@/components/Analytics";
+import { MOTION_SCRIPT } from "@/lib/motionScript";
 import {
   AUTHOR,
   SAME_AS,
@@ -149,6 +150,9 @@ export default function RootLayout({
             __html: `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"&&location.hash)history.replaceState(history.state,"",location.pathname+location.search);var y=0;addEventListener("pagehide",function(){y=scrollY;scrollTo({top:0,left:0,behavior:"instant"})});addEventListener("pageshow",function(e){if(e.persisted)scrollTo({top:y,left:0,behavior:"instant"})})}catch(e){}})();`,
           }}
         />
+        {/* The visitor's "Reduce motion" switch, applied before the first paint so the CSS
+            entrances never start (lib/motionScript.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
         {/* rel="me" is the machine-readable half of identity verification.
             It only pays off once each profile links back here — see
             SEO-PLAYBOOK.md, step 3. */}

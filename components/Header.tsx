@@ -6,12 +6,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ResumeLink from "@/components/resume/ResumeLink";
+import MotionToggle from "@/components/ui/MotionToggle";
 import { NAV_ITEMS, RESUME } from "@/lib/site";
 import { lockScroll, scrollToTarget, unlockScroll } from "@/lib/smoothScroll";
+import { reducedMotion } from "@/lib/motionPreference";
 
 type Gsap = typeof import("gsap").gsap;
-
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /*
  * The phone menu opens the way React Bits' Staggered Menu does: two coloured
@@ -330,6 +330,7 @@ export default function Header() {
                   </a>
                 ))}
               </nav>
+              <MotionToggle className="mt-12 self-start" />
             </div>
 
             <div data-menu-foot="" className="relative z-30 flex gap-2 border-t border-white/10 p-6">

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useSpring, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useSpring, useMotionValue } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import HeroBackground from "@/components/ui/HeroBackground";
 import { useLazyGsap } from "@/lib/useLazyGsap";
@@ -42,7 +43,7 @@ const MagneticButton = ({
   trackAs?: string;
 }) => {
   const ref = useRef<HTMLAnchorElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 200, damping: 18, mass: 0.4 });
@@ -301,22 +302,6 @@ export default function HeroSection() {
         <ProjectReel />
       </div>
 
-      <style jsx global>{`
-        .hero-last {
-          letter-spacing: 0.02em;
-          filter: drop-shadow(0 0 36px rgba(16, 185, 129, 0.28));
-        }
-        /* The translate property, not transform: the entrance animation holds transform. */
-        .hero-lit {
-          transition:
-            translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-            filter 0.5s;
-        }
-        .hero-lit:hover {
-          translate: 0 -0.06em;
-          filter: brightness(1.3);
-        }
-      `}</style>
     </section>
   );
 }

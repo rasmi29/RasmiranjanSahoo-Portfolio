@@ -96,58 +96,6 @@ export default function ProjectReel() {
         </ul>
       </div>
 
-      <style jsx global>{`
-        .reel {
-          -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-          perspective: 1400px;
-        }
-        .reel-tilt {
-          transform-origin: 50% 50%;
-        }
-        .reel-track {
-          transform: rotateX(12deg) rotateZ(-1.5deg);
-          animation: reel 70s linear infinite;
-        }
-        .reel[data-offscreen] .reel-track {
-          animation-play-state: paused;
-        }
-        /* Pause on hover (pointer devices only, so a tap on a phone opens). */
-        @media (hover: hover) {
-          .reel:hover .reel-track {
-            animation-play-state: paused;
-          }
-        }
-        .reel-card {
-          transition:
-            transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.3s,
-            box-shadow 0.5s;
-        }
-        .reel-card:hover,
-        .reel-card:focus-visible {
-          transform: translateY(-10px) scale(1.04);
-          border-color: rgba(52, 211, 153, 0.45);
-          box-shadow: 0 24px 50px -20px rgba(16, 185, 129, 0.45);
-        }
-        @keyframes reel {
-          from {
-            transform: rotateX(12deg) rotateZ(-1.5deg) translateX(0);
-          }
-          to {
-            transform: rotateX(12deg) rotateZ(-1.5deg) translateX(-50%);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .reel {
-            overflow-x: auto;
-          }
-          .reel-track {
-            animation: none;
-            transform: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

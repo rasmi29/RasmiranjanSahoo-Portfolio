@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { reducedMotion } from "@/lib/motionPreference";
 import { onIntroDone } from "@/lib/intro";
 
 /** Fast start, long settle; close to "site.out" in lib/motion.ts. */
@@ -47,7 +48,7 @@ export default function CountUp({
     const el = ref.current;
     const text = el?.firstChild;
     if (!el || !(text instanceof Text) || value === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || onScreen(el)) return;
+    if (reducedMotion() || onScreen(el)) return;
 
     // Edit React's own text node rather than replacing it (textContent would):
     // Chrome counts every new text node as a fresh paint, which pushed the

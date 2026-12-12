@@ -26,16 +26,16 @@ export default function WordReveal({
     // Span pieces stay inline (SplitText only makes divs inline-block), so a
     // link's underline still runs unbroken under its words.
     const split = SplitText.create(el, { type: "words", tag: "span", wordsClass: "word-reveal", aria: "none" });
-    gsap.fromTo(
-      split.words,
-      { opacity: 0.2 },
-      {
-        opacity: 1,
-        ease: "none",
-        stagger: 0.05,
-        scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 65%", scrub: 0.6 },
-      },
-    );
+    // Dim first, then scrub up from there. A staggered fromTo on a scrubbed
+    // trigger sometimes never wrote its start state, leaving the whole bio
+    // lit at the top of the page (and re-rendering at 0 didn't bring it back).
+    gsap.set(split.words, { opacity: 0.2 });
+    gsap.to(split.words, {
+      opacity: 1,
+      ease: "none",
+      stagger: 0.05,
+      scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 65%", scrub: 0.6 },
+    });
     return () => split.revert();
   });
 

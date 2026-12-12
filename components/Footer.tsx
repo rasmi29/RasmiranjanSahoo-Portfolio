@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import localFont from "next/font/local";
@@ -11,6 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { AUTHOR, AVAILABILITY, PROFILES, RESUME, STUDIO } from "@/lib/site";
 import { openResume, preloadResume } from "@/components/resume/resumeEvents";
+import MotionToggle from "@/components/ui/MotionToggle";
 
 /* Real pages only. The old list linked to /#works-style fragments, which
    Google collapses into the homepage, so they never counted as site structure.
@@ -129,7 +131,7 @@ function LocalTime() {
  */
 function SpinBadge() {
   const ref = useRef<HTMLAnchorElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 220, damping: 16, mass: 0.5 });
@@ -371,22 +373,12 @@ export default function Footer() {
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-6 text-center font-mono md:py-8 md:text-left text-[11px] uppercase tracking-widest text-neutral-500 md:flex-row">
         <p>© {year} Rasmiranjan Sahoo. All rights reserved.</p>
+        <MotionToggle />
         <p>
           Designed &amp; built in <span className="text-neutral-200">Bhubaneswar, India</span>
         </p>
       </div>
 
-      <style jsx global>{`
-        .footer-outline {
-          -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
-          color: transparent;
-        }
-        @media (min-width: 768px) {
-          .footer-outline {
-            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.25);
-          }
-        }
-      `}</style>
     </footer>
   );
 }

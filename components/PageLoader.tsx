@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { reducedMotion } from "@/lib/motionPreference";
 import {
   motion,
   AnimatePresence,
@@ -82,7 +83,7 @@ export default function PageLoader() {
       } catch {
         // Storage blocked — just play it.
       }
-      mode = seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "skip" : "play";
+      mode = seen || reducedMotion() ? "skip" : "play";
       html.dataset.intro = mode;
     }
     /** Lets the hero's paused CSS entrance run (globals.css). */
@@ -91,10 +92,11 @@ export default function PageLoader() {
     };
 
     if (mode === "skip") {
+      // Nothing to release: "skip" already lets the hero run, and changing an
+      // attribute on <html> restyles the page just as it finishes loading.
       const frame = requestAnimationFrame(() => {
         setSkip(true);
         setIsLoading(false);
-        release();
       });
       return () => cancelAnimationFrame(frame);
     }

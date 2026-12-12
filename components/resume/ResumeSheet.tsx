@@ -6,10 +6,10 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotionPref } from "@/lib/motionPreference";
 import { RESUME } from "@/lib/site";
 import { EASE } from "@/lib/motion";
 
@@ -39,7 +39,7 @@ const hasFinePointer = () => window.matchMedia(FINE_POINTER).matches;
 const noPointerOnServer = () => false;
 
 export default function ResumeSheet({ delay = 0.2 }: { delay?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionPref();
   const [loaded, setLoaded] = useState(false);
   const [landed, setLanded] = useState(false);
   const [printed, setPrinted] = useState(false);

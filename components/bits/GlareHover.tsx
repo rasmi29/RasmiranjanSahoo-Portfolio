@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { reducedMotion, useReducedMotionPref } from '@/lib/motionPreference';
 
 type Variant = 'streak' | 'twin' | 'sheen';
 type Mode = 'hover' | 'follow' | 'loop' | 'click';
@@ -114,12 +115,13 @@ const GlareHover = ({
     settingsRef.current = { glareAngle, glareSize, transitionDuration, interval, playOnce, intro, introDelay };
   });
 
+  const motion = useReducedMotionPref();
   useEffect(() => {
     const root = rootRef.current;
     const glare = glareRef.current;
     if (!root || !glare) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = reducedMotion();
     const geometry = { band: 0, reach: 0, ux: 0, uy: -1, angle: 0 };
     const state = {
       pos: 0,
@@ -310,7 +312,7 @@ const GlareHover = ({
       root.removeEventListener('focusin', onFocus);
       engineRef.current = null;
     };
-  }, [mode]);
+  }, [mode, motion]);
 
   useEffect(() => {
     engineRef.current?.measure();
