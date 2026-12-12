@@ -2,16 +2,42 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import GrainOverlay from "@/components/ui/GrainOverlay";
 import ResumeLink from "@/components/resume/ResumeLink";
 import MotionToggle from "@/components/ui/MotionToggle";
+import { openCommandMenu, preloadCommandMenu } from "@/lib/commandMenu";
 import { NAV_ITEMS, RESUME } from "@/lib/site";
 import { lockScroll, scrollToTarget, unlockScroll } from "@/lib/smoothScroll";
 import { reducedMotion } from "@/lib/motionPreference";
 
 type Gsap = typeof import("gsap").gsap;
+
+const noSubscribe = () => () => {};
+const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+/** Opens the Ctrl+K / ⌘K quick menu (components/command). */
+function QuickMenuButton() {
+  const mac = useSyncExternalStore(noSubscribe, isMac, () => false);
+  return (
+    <button
+      type="button"
+      onClick={openCommandMenu}
+      onPointerEnter={preloadCommandMenu}
+      onFocus={preloadCommandMenu}
+      aria-label="Search the site"
+      aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
+      className="ml-2 flex items-center gap-2 border border-white/15 px-2.5 py-1.5 text-neutral-400 transition-colors hover:border-emerald-400/60 hover:text-white"
+    >
+      <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <circle cx="11" cy="11" r="7" />
+        <path strokeLinecap="round" d="m20 20-3.5-3.5" />
+      </svg>
+      <kbd className="font-mono text-[10px] tracking-widest">{mac ? "⌘K" : "CTRL K"}</kbd>
+    </button>
+  );
+}
 
 /*
  * The phone menu opens the way React Bits' Staggered Menu does: two coloured
@@ -251,7 +277,8 @@ export default function Header() {
                 </a>
               );
             })}
-            <ResumeLink className="group relative ml-4 overflow-hidden bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-black">
+            <QuickMenuButton />
+            <ResumeLink className="group relative overflow-hidden bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-black">
               <span
                 aria-hidden="true"
                 className="absolute inset-0 origin-bottom scale-y-0 bg-emerald-400 transition-transform duration-300 ease-out group-hover:scale-y-100"

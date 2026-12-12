@@ -758,3 +758,27 @@ html[data-motion="reduce"]::view-transition-new(*) {
   animation-duration: 0s !important;
   animation-delay: 0s !important;
 }
+
+/* The Ctrl+K quick menu (components/command/CommandPalette.tsx). */
+.command-backdrop {
+  animation: command-fade 0.18s ease-out backwards;
+}
+.command-panel {
+  animation: command-rise 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+/* The search field is the only thing in the panel that takes focus, and the
+   caret shows where it is, so it goes without the site-wide focus ring. */
+.command-panel input:focus-visible {
+  outline: none;
+}
+@keyframes command-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes command-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}

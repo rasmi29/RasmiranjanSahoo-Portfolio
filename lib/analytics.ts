@@ -34,6 +34,7 @@ declare global {
  * - hire_click: a Hire me / Get in touch button (props: label, page)
  * - contact_link: email, LinkedIn, GitHub… in the contact section (props: label, page)
  * - contact_submitted: the contact form was sent (props: reason)
+ * - command_menu: something was chosen in the Ctrl+K quick menu (props: action)
  */
 export function track(event: string, props?: Props) {
   if (typeof window === "undefined") return;
