@@ -122,7 +122,10 @@ export default function SmoothScroll() {
         teardown?.();
         teardown = undefined;
       };
-      gsap.ticker.add(watch);
+      // Not in an automated browser (the site checks in tests/site): its frame
+      // times say nothing about a visitor's device, and the checks need to know
+      // which kind of scrolling they are testing.
+      if (!navigator.webdriver) gsap.ticker.add(watch);
 
       /* Lenis's own `anchors` option doesn't cancel the browser's jump, so
          the page would snap to the section and then animate back to it.

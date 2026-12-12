@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Site checks
+
+Real Chrome against the static build, the way visitors get it: scrolling, the project stack, text effects, menus, the Ctrl+K quick menu and reduced motion. Each check prints PASS or FAIL, and screenshots go to `test-results/`.
+
+```bash
+npm run build
+npm run test:site                  # every suite
+npm run test:site -- stack features  # just these
+```
+
+It needs Google Chrome installed (or `CHROME_PATH` pointing at a Chromium). The same checks run on GitHub for every pull request and push to `main` (`.github/workflows/checks.yml`). The suites live in `tests/site/`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

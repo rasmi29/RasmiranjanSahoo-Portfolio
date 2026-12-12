@@ -1,0 +1,53 @@
+name: Site checks
+
+# Real Chrome against the static build, the way visitors get it: scrolling,
+# the project stack, text effects, menus, the quick menu, reduced motion
+# (tests/site/run.mjs). Runs for every pull request and every push to main.
+# It doesn't hold up the deploy (deploy.yml): a red run here means look
+# before the next push. Screenshots from each run are kept for a week.
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      # Google Chrome comes with GitHub's Ubuntu runners.
+      - name: Run the site checks
+        run: npm run test:site
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-check-screenshots
+          path: test-results/
+          retention-days: 7
