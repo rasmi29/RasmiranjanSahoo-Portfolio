@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { getLenis, scrollToTarget, setLenis } from "@/lib/smoothScroll";
 import { onMotionChange, reducedMotion } from "@/lib/motionPreference";
@@ -165,6 +165,37 @@ export default function SmoothScroll() {
       stop();
     };
   }, []);
+
+  // Back and Forward return you to your place on the page; links start the
+  // new page at its top (below).
+  const popped = useRef(false);
+  useEffect(() => {
+    const onPop = () => {
+      popped.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  // A link (or the quick menu) to another page: start it at the top. Next.js
+  // means to, but it skips the scroll when the new page's top already looks
+  // visible, and a page whose first element is a fixed overlay (the grain)
+  // always does, so the new page opened as far down as the old one had been
+  // scrolled. A layout effect, so it lands in the same commit as the page:
+  // before the first paint, and before a view transition measures the
+  // page's cover for its morph.
+  const firstLayout = useRef(true);
+  useLayoutEffect(() => {
+    if (firstLayout.current) {
+      firstLayout.current = false;
+      return;
+    }
+    const fromHistory = popped.current;
+    popped.current = false;
+    if (fromHistory || window.location.hash) return;
+    getLenis()?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
 
   // A new page: measure its height and recalculate scroll-linked animations
   // (with native scrolling too, so not only when Lenis is running).

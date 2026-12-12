@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import ResumeViewer from "@/components/resume/ResumeViewer";
 import Analytics from "@/components/Analytics";
+import PageTransitions from "@/components/PageTransitions";
 import { MOTION_SCRIPT } from "@/lib/motionScript";
 import {
   AUTHOR,
@@ -174,6 +175,7 @@ export default function RootLayout({
         <SmoothScroll />
         <ScrollProgress />
         <CursorEffect />
+        <PageTransitions />
         {/* PageLoader is deliberately NOT here any more.
             In the App Router the root layout mounts fresh on every *direct*
             hit, so a loader at this level ran its 2.5s boot sequence over

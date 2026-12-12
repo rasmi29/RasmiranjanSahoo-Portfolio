@@ -9,6 +9,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealHeading from "@/components/ui/RevealHeading";
 import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
+import CoverTransition from "@/components/work/CoverTransition";
 
 /**
  * A "how I built it" page for a design-led project: the idea, the signature
@@ -125,7 +126,9 @@ export default function BuildStory({ project, story }: { project: Project; story
       </header>
 
       <div style={enterDelay(620)} className="rise-in mx-auto max-w-6xl px-6">
-        <Shot image={{ src: project.cover.src, alt: project.cover.alt, width: 1600, height: 1000 }} priority />
+        <CoverTransition slug={project.slug}>
+          <Shot image={{ src: project.cover.src, alt: project.cover.alt, width: 1600, height: 1000 }} priority />
+        </CoverTransition>
       </div>
 
       {/* Chapters */}

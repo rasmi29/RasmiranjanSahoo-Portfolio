@@ -7,6 +7,7 @@ import { projectHref, type Project } from "@/lib/projects";
 import { DUR } from "@/lib/motion";
 import Reveal from "@/components/ui/Reveal";
 import SpotlightCard from "@/components/bits/SpotlightCard";
+import CoverTransition from "@/components/work/CoverTransition";
 
 const EMERALD = "#34d399";
 
@@ -115,17 +116,19 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
   return (
     <Reveal y={32} duration={DUR.hero}>
       <CardLink project={project} className="flex-col lg:min-h-[480px] lg:flex-row">
-        <div className="relative h-[260px] overflow-hidden border-b border-white/10 sm:h-[340px] lg:h-auto lg:w-[60%] lg:border-r lg:border-b-0">
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-        </div>
+        <CoverTransition slug={project.slug}>
+          <div className="relative h-[260px] overflow-hidden border-b border-white/10 sm:h-[340px] lg:h-auto lg:w-[60%] lg:border-r lg:border-b-0">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+          </div>
+        </CoverTransition>
         <div className="relative flex flex-col justify-center gap-6 bg-black/40 p-8 lg:w-[40%] lg:p-12">
           <ProjectMeta project={project} />
           <h3 className="text-4xl font-bold leading-[0.95] tracking-tighter text-white lg:text-5xl">{project.title}</h3>
@@ -177,6 +180,7 @@ export function StackCard({ project, index, total }: { project: Project; index: 
         className="pointer-events-none absolute inset-x-10 top-0 z-[2] h-px"
         style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
       />
+      <CoverTransition slug={project.slug}>
       <div className="relative min-h-0 flex-1 overflow-hidden border-b border-white/10 lg:w-[58%] lg:flex-none lg:border-r lg:border-b-0">
         {/* A wrapper takes the stack's zoom, so the image keeps its own hover scale. */}
         <div data-stack-zoom="" className="absolute inset-0">
@@ -204,6 +208,7 @@ export function StackCard({ project, index, total }: { project: Project; index: 
           <StatusBadge project={project} accent={accent} />
         </span>
       </div>
+      </CoverTransition>
       <div className="relative flex shrink-0 flex-col justify-center overflow-hidden bg-black/40 p-6 sm:p-8 lg:w-[42%] lg:p-10 xl:p-12">
         <span
           aria-hidden="true"
@@ -235,15 +240,17 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
   return (
     <Reveal y={32} delay={(index % 3) * 0.08} className="h-full w-[85%] shrink-0 snap-start md:w-auto">
       <CardLink project={project} className="h-full flex-col">
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-neutral-950">
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
-          />
-        </div>
+        <CoverTransition slug={project.slug}>
+          <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-neutral-950">
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
+            />
+          </div>
+        </CoverTransition>
         <div className="relative flex flex-1 flex-col gap-5 p-7">
           <ProjectMeta project={project} />
           <div>

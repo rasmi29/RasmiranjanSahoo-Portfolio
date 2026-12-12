@@ -19,6 +19,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import RevealHeading from "@/components/ui/RevealHeading";
 import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
+import CoverTransition from "@/components/work/CoverTransition";
 
 /*
  * One page per project that has no hand-built case study here.
@@ -262,16 +263,18 @@ export default async function ProjectPage({ params }: Props) {
       {/* ---------- Cover ---------- */}
       <div className="mx-auto max-w-6xl px-6">
         <figure style={enterDelay(620)} className="rise-in m-0">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              fill
-              priority
-              sizes="(max-width: 1152px) 100vw, 1104px"
-              className="object-cover object-top"
-            />
-          </div>
+          <CoverTransition slug={project.slug}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
+              <Image
+                src={project.cover.src}
+                alt={project.cover.alt}
+                fill
+                priority
+                sizes="(max-width: 1152px) 100vw, 1104px"
+                className="object-cover object-top"
+              />
+            </div>
+          </CoverTransition>
           {project.cover.illustration && (
             <figcaption className="mt-3 text-sm text-neutral-500">
               Illustration of {project.title}, not a screenshot.

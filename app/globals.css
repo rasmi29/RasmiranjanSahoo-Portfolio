@@ -708,3 +708,53 @@ html.custom-cursor select,
 html.custom-cursor [contenteditable] {
   cursor: auto;
 }
+
+/* ------------------------------------------------------------------
+   Page transitions. A project card's picture morphs into the cover of the
+   project's page (components/work/CoverTransition.tsx, React's
+   <ViewTransition> on the browser's View Transitions API) while the rest of
+   the page crossfades.
+   ------------------------------------------------------------------ */
+/* Clicks during the transition reach the new page instead of the overlay. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.morph) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Fill the morphing box rather than letterboxing when the shapes differ. */
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+}
+/* A cover that arrives by morphing is already in place, so its own rise
+   (.rise-in) is left out after any in-site navigation: the morph's end point
+   is measured as the page appears, and a rise still under way would make the
+   cover jump when the morph hands over. components/PageTransitions.tsx marks
+   <html data-nav="client"> before the first in-site navigation. */
+html[data-nav="client"] .rise-in {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+html[data-motion="reduce"]::view-transition-group(*),
+html[data-motion="reduce"]::view-transition-old(*),
+html[data-motion="reduce"]::view-transition-new(*) {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
