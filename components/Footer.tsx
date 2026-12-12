@@ -193,7 +193,7 @@ function ServicesRow({ items, offset = 0 }: { items: string[]; offset?: number }
       {items.map((s, i) => (
         <span key={s} className="flex items-center gap-8 md:gap-12">
           <span className={(i + offset) % 2 ? "footer-outline" : "text-white"}>{s}</span>
-          <span aria-hidden="true" className="text-2xl text-emerald-400 md:text-4xl">
+          <span aria-hidden="true" className="text-xl text-emerald-400 md:text-4xl">
             ✦
           </span>
         </span>
@@ -209,7 +209,7 @@ function ServicesRow({ items, offset = 0 }: { items: string[]; offset?: number }
  */
 function NameSignature() {
   return (
-    <div className="relative z-10 mx-auto max-w-7xl overflow-x-clip px-6 pt-12 pb-8 md:pt-20 md:pb-12">
+    <div className="relative z-10 mx-auto max-w-7xl overflow-x-clip px-6 pt-10 pb-6 md:pt-20 md:pb-12">
       <TextPressure
         lines={["RASMIRANJAN", "SAHOO"]}
         fontFamily={pressureFont.style.fontFamily}
@@ -282,32 +282,32 @@ export default function Footer() {
 
       {/* What I build, in two rows (React Bits' Scroll Velocity) that run
           faster and lean as you scroll, and turn round when you scroll up. */}
-      <div className="relative z-10 border-b border-white/10 py-7 md:py-10">
+      <div className="relative z-10 border-b border-white/10 py-5 md:py-10">
         <ScrollVelocity
           texts={[<ServicesRow key="a" items={SERVICES.slice(0, 4)} />, <ServicesRow key="b" items={SERVICES.slice(4)} offset={1} />]}
           velocity={40}
           numCopies={4}
           skewWithVelocity={8}
           fadeEdges
-          rowClassName="space-y-3 md:space-y-5"
-          scrollerClassName="text-4xl font-bold leading-tight tracking-tighter md:text-6xl"
+          rowClassName="space-y-2 md:space-y-5"
+          scrollerClassName="text-3xl font-bold leading-tight tracking-tighter md:text-6xl"
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 md:pt-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 md:pt-24">
         <Reveal
           items
           stagger={0.12}
           y={28}
           duration={0.8}
-          className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12 md:gap-10"
+          className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12 md:gap-10"
         >
           <div className="col-span-2 md:col-span-6 lg:col-span-5">
-            <p className="max-w-sm text-xl font-light leading-relaxed text-neutral-200 md:text-2xl">
+            <p className="max-w-sm text-lg font-light leading-relaxed text-neutral-200 md:text-2xl">
               Full-stack and React Native developer: marketplaces, booking and delivery platforms,
               mobile apps and business software.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -359,8 +359,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Its own row until lg: in a two-column slot it covered the links. */}
-          <div className="col-span-2 flex justify-center md:col-span-12 lg:col-span-2 lg:justify-end">
+          {/* From md only: on phones the contact section right above already
+              asks. Its own row until lg: in a two-column slot it covered the links. */}
+          <div className="hidden md:col-span-12 md:flex md:justify-center lg:col-span-2 lg:justify-end">
             <SpinBadge />
           </div>
         </Reveal>
@@ -368,7 +369,7 @@ export default function Footer() {
 
       <NameSignature />
 
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-8 font-mono text-[11px] uppercase tracking-widest text-neutral-500 md:flex-row">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-white/10 px-6 py-6 text-center font-mono md:py-8 md:text-left text-[11px] uppercase tracking-widest text-neutral-500 md:flex-row">
         <p>© {year} Rasmiranjan Sahoo. All rights reserved.</p>
         <p>
           Designed &amp; built in <span className="text-neutral-200">Bhubaneswar, India</span>
