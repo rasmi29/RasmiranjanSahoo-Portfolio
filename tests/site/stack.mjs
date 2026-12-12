@@ -91,12 +91,30 @@ for (const vp of [
   check(`${vp.name}: the sheet paints above the sinking hero`, under);
   check(`${vp.name}: Works rides over the hero with a rounded top`, sheet.overlap >= 39 && parseFloat(sheet.radius) >= 39, JSON.stringify(sheet));
 
-  // Stack: every card fits on screen while pinned.
-  const LT = await listTop(page);
-  const S = await step(page);
-  const n = (await stackState(page)).length;
+  // Phones swipe through the company projects instead of piling them up.
+  if (phone) {
+    await page.evaluate(() => document.getElementById("works-company").scrollIntoView({ block: "start" }));
+    await page.waitForTimeout(900);
+    const row = await page.evaluate(() => {
+      const part = document.getElementById("works-company").closest("section");
+      const el = [...part.querySelectorAll("div")].find((d) => getComputedStyle(d).scrollSnapType.startsWith("x"));
+      if (!el) return { stack: !!document.querySelector("[data-project-stack]"), row: false };
+      const before = el.scrollLeft;
+      el.scrollBy({ left: el.clientWidth, behavior: "instant" });
+      return { stack: !!document.querySelector("[data-project-stack]"), row: true, cards: el.children.length, swipes: el.scrollLeft > before };
+    });
+    check("phone: company projects are a row to swipe, not a pile", !row.stack && row.row && row.cards >= 5 && row.swipes, JSON.stringify(row));
+    await shot(page, "phone-company-row");
+  }
+
+  // Stack (md and up): every card fits on screen while pinned.
+  let LT = 0, S = 0, n = 0, lastPin = 0;
+  if (!phone) {
+  LT = await listTop(page);
+  S = await step(page);
+  n = (await stackState(page)).length;
   check(`${vp.name}: five led projects in the stack`, n === 5, `${n}`);
-  const lastPin = (await stackState(page))[n - 1].pin;
+  lastPin = (await stackState(page))[n - 1].pin;
   await go(LT + S * (n - 1) - lastPin + 40); // last card pinned, inside the hold
   await page.waitForTimeout(400);
   const end = await stackState(page);
@@ -115,6 +133,7 @@ for (const vp of [
   const mid = await stackState(page);
   check(`${vp.name}: mid-way, the covered card is part-way shrunk`, mid[1].scale < 1 && mid[1].scale > 1 - 0.035 * 3 - 0.001, mid.map((c) => c.scale).join(" "));
   await shot(page, `${vp.name}-stack-mid`);
+  }
 
   // After the stack, cards scroll away together; "More work" follows.
   await page.evaluate(() => document.querySelector("#works h3 + p, #works h3").scrollIntoView({ block: "center" }));

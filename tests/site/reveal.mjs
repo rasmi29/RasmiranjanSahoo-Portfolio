@@ -31,7 +31,7 @@ const hiddenLeft = (page) =>
   page.evaluate(() =>
     [...document.querySelectorAll("main *")]
       // The hero's content fades out on purpose as it scrolls away.
-      .filter((e) => e.style.opacity === "0" && !e.closest("[aria-hidden='true'], [data-hero-content]") && e.getBoundingClientRect().height > 0)
+      .filter((e) => e.style.opacity === "0" && !e.closest("[aria-hidden='true'], [data-hero-content], [data-hero-id]") && e.getBoundingClientRect().height > 0)
       .map((e) => `${e.tagName}.${(e.className.baseVal ?? e.className).toString().split(" ")[0]}`)
       .slice(0, 8),
   );

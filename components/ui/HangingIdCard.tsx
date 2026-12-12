@@ -11,21 +11,15 @@ const FACE = "absolute inset-0 overflow-hidden rounded-[6.4%/4.6%] [backface-vis
  * where the 3D lanyard card takes over). It hangs on a strap that runs up
  * under the header and sways a little; tap it to flip to the back.
  *
- * All CSS: the sway animates only `transform`, so it stays on the
- * compositor, and it stops with reduced motion (the device setting or the
- * site's switch, <html data-motion="reduce">).
+ * All CSS (.id-sway in globals.css): the sway animates only `transform`, so
+ * it stays on the compositor, and it stops with reduced motion (the device
+ * setting or the site's switch, <html data-motion="reduce">).
  */
 export default function HangingIdCard({ className = "" }: { className?: string }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
     <div className={className}>
-      <style>{`
-        @keyframes id-sway { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
-        .id-sway { transform-origin: 50% -7rem; animation: id-sway 5.5s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .id-sway { animation: none; } }
-        html[data-motion="reduce"] .id-sway { animation: none; }
-      `}</style>
       <div className="id-sway relative">
         {/* The strap, running up under the fixed header. */}
         <span

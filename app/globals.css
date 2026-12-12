@@ -683,6 +683,30 @@ html[data-motion="reduce"] .reel-track {
   transform: none;
 }
 
+/* The ID card hanging in the hero on phones and tablets
+   (components/ui/HangingIdCard.tsx): a slow sway from the strap. */
+.id-sway {
+  transform-origin: 50% -7rem;
+  animation: id-sway 5.5s ease-in-out infinite;
+}
+@keyframes id-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .id-sway {
+    animation: none;
+  }
+}
+html[data-motion="reduce"] .id-sway {
+  animation: none;
+}
+
 /* The footer's outlined name (components/Footer.tsx). */
 .footer-outline {
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
