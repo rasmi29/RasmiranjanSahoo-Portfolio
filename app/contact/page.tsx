@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactSection from "@/components/sections/ContactSection";
-import { AUTHOR, SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_CARD, SITE_URL } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
 
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/contact`,
     title: TITLE,
     description: DESCRIPTION,
+    images: [SITE_CARD],
   },
 };
 

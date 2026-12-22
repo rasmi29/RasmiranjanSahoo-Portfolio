@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FeaturedProjectCard, ProjectCard } from "@/components/work/ProjectCards";
 import { projects, projectHref } from "@/lib/projects";
-import { SITE_URL, STUDIO } from "@/lib/site";
+import { SITE_CARD, SITE_URL, STUDIO } from "@/lib/site";
 import Footer from "@/components/Footer";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     title: "Case Studies — Rasmiranjan Sahoo",
     description:
       "Marketplaces, booking and delivery platforms, React Native apps and business software — with the decisions and outcomes behind each build.",
+    images: [SITE_CARD],
   },
 };
 

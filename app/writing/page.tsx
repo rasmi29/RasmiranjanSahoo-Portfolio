@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { articles, INSIGHTS_URL } from "@/lib/writing";
 import { projectHref, projects } from "@/lib/projects";
-import { AUTHOR, SITE_URL, STUDIO } from "@/lib/site";
+import { AUTHOR, SITE_CARD, SITE_URL, STUDIO } from "@/lib/site";
 import { ID, breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/writing`,
     title: TITLE,
     description: DESCRIPTION,
+    images: [SITE_CARD],
   },
 };
 

@@ -12,6 +12,13 @@ export const SITE_NAME = "Rasmiranjan Sahoo";
 
 export const SITE_TAGLINE = "Full-Stack & React Native Developer";
 
+/**
+ * The site's link-preview card (public/og.jpg, built by `npm run og:site`).
+ * A page that sets its own `openGraph` replaces the layout's whole object,
+ * picture included, so pages without a picture of their own list this one.
+ */
+export const SITE_CARD = { url: "/og.jpg", width: 1200, height: 630, alt: `${SITE_NAME} — ${SITE_TAGLINE}` };
+
 export const SITE_DESCRIPTION =
   "Full-stack & React Native developer in Bhubaneswar, India, open to full-time roles. 24 websites and portals, 8 mobile apps — marketplaces, booking, delivery, EdTech.";
 

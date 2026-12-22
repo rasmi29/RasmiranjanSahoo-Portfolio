@@ -5,7 +5,7 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import Reveal from "@/components/ui/Reveal";
 import TitleLine, { enterDelay } from "@/components/ui/TitleLine";
 import { getProject, projectHref } from "@/lib/projects";
-import { SITE_URL } from "@/lib/site";
+import { SITE_CARD, SITE_URL } from "@/lib/site";
 import { inventoryTotals, workInventory, type SurfaceStatus } from "@/lib/workInventory";
 
 const title = "All Projects — Every App and Portal, With Links";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/projects" },
-  openGraph: { type: "website", url: `${SITE_URL}/projects`, title, description },
+  openGraph: { type: "website", url: `${SITE_URL}/projects`, title, description, images: [SITE_CARD] },
 };
 
 const jsonLd = {

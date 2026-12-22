@@ -9,6 +9,8 @@
     "lint": "eslint",
     "resume": "node scripts/build-resume.mjs",
     "og": "node scripts/build-og-images.mjs",
+    "og:recap": "node scripts/build-recap-og.mjs",
+    "og:site": "node scripts/build-site-og.mjs",
     "test:site": "node tests/site/run.mjs"
   },
   "dependencies": {

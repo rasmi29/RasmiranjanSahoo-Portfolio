@@ -2,17 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import RecapStory from "@/components/recap/RecapStory";
-import { SITE_URL } from "@/lib/site";
+import { AUTHOR, SITE_URL } from "@/lib/site";
 import { fmt, recap } from "@/lib/recap";
 
 const t = recap.totals;
+const shareAlt = `2026, in commits: ${fmt(t.commits)} commits, ${t.projects} products, ${t.activeDays} active days, drawn as a galaxy of commits`;
 const description = `2026 in commits: ${fmt(t.commits)} commits, ${t.activeDays} active days and ${t.projects} products built at Gravitones — websites, React Native apps and the APIs behind them, told from git history.`;
 
 export const metadata: Metadata = {
   title: "2026 Recap — A Year of Shipping, in Commits",
   description,
   alternates: { canonical: "/recap" },
-  openGraph: { type: "article", url: `${SITE_URL}/recap`, title: "2026 Recap — Rasmiranjan Sahoo", description },
+  // Without its own images, a page's openGraph replaces the site's and the
+  // preview loses its picture. public/og/recap.jpg: npm run og:recap.
+  openGraph: {
+    type: "article",
+    url: `${SITE_URL}/recap`,
+    title: "2026 Recap — Rasmiranjan Sahoo",
+    description,
+    images: [{ url: "/og/recap.jpg", width: 1200, height: 630, alt: shareAlt }],
+  },
+  twitter: { card: "summary_large_image", title: "2026 Recap — Rasmiranjan Sahoo", description, images: ["/og/recap.jpg"], creator: AUTHOR.twitter },
 };
 
 const jsonLd = {

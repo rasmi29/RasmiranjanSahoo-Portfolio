@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { RESUME, SITE_URL } from "@/lib/site";
+import { RESUME, SITE_CARD, SITE_URL } from "@/lib/site";
 import { breadcrumbSchema, jsonLdScript } from "@/lib/seo";
 import ResumeContent from "@/components/resume/ResumeContent";
 import GrainOverlay from "@/components/ui/GrainOverlay";
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/resume`,
     title: TITLE,
     description: DESCRIPTION,
+    images: [SITE_CARD],
   },
 };
 
