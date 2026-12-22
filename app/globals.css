@@ -806,3 +806,115 @@ html[data-motion="reduce"]::view-transition-new(*) {
     transform: translateY(-12px) scale(0.98);
   }
 }
+
+/* ---------- 2026 recap (/recap) ---------- */
+/* One tooltip for every chart; written by components/recap/RecapContext. */
+.recap-tip {
+  position: fixed;
+  z-index: 70;
+  display: none;
+  min-width: 150px;
+  pointer-events: none;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+  background: rgb(10 10 10 / 0.96);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+.recap-tip-title {
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  color: #a3a3a3;
+}
+.recap-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.6;
+}
+.recap-tip-row i {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  flex: none;
+  border-radius: 1px;
+}
+.recap-tip-row b {
+  min-width: 40px;
+  text-align: right;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.recap-tip-row span {
+  color: #a3a3a3;
+}
+.recap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  color: #d4d4d4;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+.recap-chip:hover {
+  border-color: rgb(255 255 255 / 0.3);
+  color: #fff;
+}
+.recap-chip[aria-pressed="true"] {
+  border-color: rgb(52 211 153 / 0.6);
+  background: rgb(52 211 153 / 0.1);
+  color: #fff;
+}
+.recap-chip:focus-visible,
+.recap-cell:focus-visible,
+.recap-bar:focus-visible,
+.recap-seg:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+.recap-cell {
+  transition: fill 0.4s, fill-opacity 0.4s;
+}
+.recap-cell:hover {
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+.recap-bar:hover,
+.recap-seg:hover {
+  filter: brightness(1.2);
+}
+/* The month chart pins while the year unrolls under a scrubbed scroll. The
+   track is only tall when motion is allowed; otherwise it is the chart. */
+.recap-river-track {
+  height: 260vh;
+}
+.recap-river-sticky {
+  position: sticky;
+  top: 8.5rem;
+  min-height: calc(100vh - 9rem);
+  padding-bottom: 2rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap-river-track {
+    height: auto;
+  }
+  .recap-river-sticky {
+    position: static;
+    min-height: 0;
+    padding: 6rem 1.5rem;
+  }
+}
+html[data-motion="reduce"] .recap-river-track {
+  height: auto;
+}
+html[data-motion="reduce"] .recap-river-sticky {
+  position: static;
+  min-height: 0;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}

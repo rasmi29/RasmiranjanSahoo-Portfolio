@@ -13,6 +13,7 @@ import { jsonLdScript, profilePageSchema } from "@/lib/seo";
  * that were previously loaded eagerly on first paint even though a visitor
  * has to scroll several viewport heights to reach any of them.
  */
+const RecapTeaser = dynamic(() => import("@/components/sections/RecapTeaser"));
 const SkillsSection = dynamic(() => import("@/components/sections/SkillsSection"));
 const WritingSection = dynamic(() => import("@/components/sections/WritingSection"));
 const CertificatesParallax = dynamic(() => import("@/components/sections/CertificatesParallax"));
@@ -52,6 +53,7 @@ export default function Home() {
       <main id="main">
         <HeroSection />
         <WorksSection />
+        <RecapTeaser />
         <AboutSection />
         {/* The two full-screen "philosophy" quote slides that sat here and
             after the certificates were cut: two screens with no information. */}

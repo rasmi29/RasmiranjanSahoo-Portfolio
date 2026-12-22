@@ -49,6 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: projects.map((p) => abs(p.cover.src)),
     },
     {
+      url: `${SITE_URL}/recap`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/projects`,
       lastModified,
       changeFrequency: "monthly",

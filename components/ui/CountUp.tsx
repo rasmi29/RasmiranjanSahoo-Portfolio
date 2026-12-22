@@ -30,18 +30,23 @@ function onScreen(el: HTMLElement) {
  * first scroll, and text that changes after the hero has faded in counts as
  * a new paint: a count-up in the hero moved the first-visit LCP from 2.4s to
  * 12s on Lighthouse's phone, after the intro and the whole count.
+ *
+ * `grouped` writes thousands with commas (5,100), during the count too.
  */
 export default function CountUp({
   value,
   suffix = "",
   duration = 1.6,
   className = "",
+  grouped = false,
 }: {
   value: number;
   suffix?: string;
   duration?: number;
   className?: string;
+  grouped?: boolean;
 }) {
+  const num = (n: number) => (grouped ? n.toLocaleString("en-US") : String(n));
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -54,7 +59,7 @@ export default function CountUp({
     // Chrome counts every new text node as a fresh paint, which pushed the
     // page's Largest Contentful Paint to the end of the hero count, and React
     // would lose track of its node.
-    const show = (n: number) => (text.data = `${n}${suffix}`);
+    const show = (n: number) => (text.data = `${num(n)}${suffix}`);
     show(0);
 
     let frame = 0;
@@ -84,11 +89,13 @@ export default function CountUp({
       cancelAnimationFrame(frame);
       show(value);
     };
-  }, [value, suffix, duration]);
+    // num only changes with grouped.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, suffix, duration, grouped]);
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      {`${value}${suffix}`}
+      {`${num(value)}${suffix}`}
     </span>
   );
 }

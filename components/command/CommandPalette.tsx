@@ -38,6 +38,7 @@ type Command = {
 const PAGES: Command[] = [
   ...NAV_ITEMS.map((item) => ({ id: `page-${item.section}`, group: "Pages" as const, label: item.name, href: item.href })),
   { id: "page-projects", group: "Pages", label: "All projects", detail: "Every site and app", href: "/projects" },
+  { id: "page-recap", group: "Pages", label: "2026 Recap", detail: "My year in commits", href: "/recap" },
   { id: "page-resume", group: "Pages", label: "Résumé", keywords: "resume cv", href: RESUME.page },
 ];
 
